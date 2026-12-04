@@ -1,0 +1,29 @@
+SatDesign Studio
+Copyright 2026 SatDesign Studio Contributors
+
+This product includes third-party open-source and public-domain assets:
+
+1. Earth Satellite Imagery Textures (`web/assets/`):
+   - `earth_day_8k.jpg`, `earth_night_8k.jpg`: Derived from NASA Visible Earth
+     Blue Marble & Black Marble imagery via Solar System Scope
+     (https://www.solarsystemscope.com/textures/), licensed under CC BY 4.0.
+   - `earth_clouds_8k.jpg`: Global satellite cloud composite derived from NASA
+     imagery via Matt Eason's Daily Cloud Maps
+     (https://matteason.github.io/daily-cloud-maps/).
+   - `earth_specular_2048.jpg`: NASA Visible Earth ocean/land mask.
+
+2. Open-Source Flight & OEM 3D Hardware CAD Meshes (`data/cad_models/`):
+   - OreSat Live Camera, Star Tracker Mount & Turnstile Antenna STL assemblies:
+     Portland State Aerospace Society (PSAS) OreSat Open-Source Satellite Project
+     (https://github.com/oresat), CERN-OHL / GPLv3 / Apache-2.0 open hardware.
+   - PyCubed-Mini Flight Computer STL:
+     Stanford Space Rendezvous Lab / PyCubed Open-Source Hardware
+     (https://github.com/pycubed).
+   - Reaction Wheel Flywheel STL:
+     Open Source Satellite Programme (https://www.opensourcesatellite.org/).
+
+3. Engineering Standards & Textbook References:
+   - David G. Gilmore, *Spacecraft Thermal Control Handbook* (2nd Ed.).
+   - ECSS-E-HB-31-01 (Spacecraft Thermal Design Handbook).
+   - J. Wertz et al., *Space Mission Engineering: The New SMAD*.
+   - ITU-R P.618 (Propagation data and prediction methods for Earth-space links).

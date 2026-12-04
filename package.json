@@ -1,0 +1,56 @@
+{
+  "name": "dsh-satdesign-studio",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness (DSH) AI4S Plugin for Commercial Small-Satellite Rapid Design, MDO, 16x16 WebGL CAE Thermal Contours, and 8K Earth 3D Workbench",
+  "type": "module",
+  "main": "dsh/index.js",
+  "license": "Apache-2.0",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "ai4s",
+    "aerospace",
+    "satellite",
+    "mdo",
+    "webgl",
+    "thermal",
+    "cad"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AstroUpLab/dsh-satdesign-studio.git"
+  },
+  "homepage": "https://github.com/AstroUpLab/dsh-satdesign-studio#readme",
+  "bugs": {
+    "url": "https://github.com/AstroUpLab/dsh-satdesign-studio/issues"
+  },
+  "files": [
+    "dsh/",
+    "satdesign/",
+    "data/",
+    "web/",
+    "cordis.patch.yml",
+    "pyproject.toml",
+    "README.md",
+    "README_ZH.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "start": "python3 -m satdesign.server --host 127.0.0.1 --port 8786",
+    "test": "SATDESIGN_DISABLE_LLM=1 python3 -m unittest discover -s tests -v",
+    "check": "node --check dsh/index.js && node --check dsh/client.js && node --check web/app.js && node --check web/pbr_renderer.js"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "entry": "./dsh/client.js"
+    }
+  }
+}

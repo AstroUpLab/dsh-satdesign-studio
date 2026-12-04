@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "satdesign-studio"
+version = "1.0.0"
+description = "Zero-dependency AI4S Commercial Small-Satellite Rapid Design Workbench (Phase 0/A MDO + ECSS/Gilmore 16x16 WebGL CAE Thermal + DeepSeek Harness Plugin)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "SatDesign Studio Contributors"}]
+keywords = ["aerospace", "satellite", "mdo", "ai4s", "webgl", "dsh-plugin", "deepseek"]
+dependencies = []
+
+[project.optional-dependencies]
+mdo = ["openmdao>=3.30", "numpy>=1.24", "scipy>=1.10"]
+cad = ["cadquery>=2.4"]
+
+[project.scripts]
+satdesign = "satdesign.cli:main"
+satdesign-web = "satdesign.server:main"
+
+[tool.setuptools.packages.find]
+include = ["satdesign*"]

@@ -1,0 +1,14 @@
+services:
+  satdesign-studio:
+    build: .
+    container_name: satdesign-studio
+    ports:
+      - "8786:8786"
+    environment:
+      - SATDESIGN_LLM_ENABLED=${SATDESIGN_LLM_ENABLED:-false}
+      - SATDESIGN_LLM_BASE_URL=${SATDESIGN_LLM_BASE_URL:-https://api.deepseek.com}
+      - SATDESIGN_LLM_MODEL=${SATDESIGN_LLM_MODEL:-deepseek-chat}
+      - SATDESIGN_LLM_API_KEY=${SATDESIGN_LLM_API_KEY:-}
+    volumes:
+      - ./outputs:/app/outputs
+    restart: unless-stopped

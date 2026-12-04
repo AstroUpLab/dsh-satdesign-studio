@@ -1,0 +1,338 @@
+solid ICEYE-X-SAR-COMPACT
+  facet normal 0.00000 0.00000 -1.00000
+    outer loop
+      vertex -160.000 -130.000 -115.000
+      vertex -160.000 130.000 -115.000
+      vertex 160.000 130.000 -115.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 -1.00000
+    outer loop
+      vertex -160.000 -130.000 -115.000
+      vertex 160.000 130.000 -115.000
+      vertex 160.000 -130.000 -115.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 1.00000
+    outer loop
+      vertex -160.000 -130.000 35.000
+      vertex 160.000 -130.000 35.000
+      vertex 160.000 130.000 35.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 1.00000
+    outer loop
+      vertex -160.000 -130.000 35.000
+      vertex 160.000 130.000 35.000
+      vertex -160.000 130.000 35.000
+    endloop
+  endfacet
+  facet normal 0.00000 -1.00000 0.00000
+    outer loop
+      vertex -160.000 -130.000 -115.000
+      vertex 160.000 -130.000 -115.000
+      vertex 160.000 -130.000 35.000
+    endloop
+  endfacet
+  facet normal 0.00000 -1.00000 0.00000
+    outer loop
+      vertex -160.000 -130.000 -115.000
+      vertex 160.000 -130.000 35.000
+      vertex -160.000 -130.000 35.000
+    endloop
+  endfacet
+  facet normal 0.00000 1.00000 0.00000
+    outer loop
+      vertex 160.000 130.000 -115.000
+      vertex -160.000 130.000 -115.000
+      vertex -160.000 130.000 35.000
+    endloop
+  endfacet
+  facet normal 0.00000 1.00000 -0.00000
+    outer loop
+      vertex 160.000 130.000 -115.000
+      vertex -160.000 130.000 35.000
+      vertex 160.000 130.000 35.000
+    endloop
+  endfacet
+  facet normal -1.00000 0.00000 0.00000
+    outer loop
+      vertex -160.000 -130.000 -115.000
+      vertex -160.000 -130.000 35.000
+      vertex -160.000 130.000 35.000
+    endloop
+  endfacet
+  facet normal -1.00000 0.00000 0.00000
+    outer loop
+      vertex -160.000 -130.000 -115.000
+      vertex -160.000 130.000 35.000
+      vertex -160.000 130.000 -115.000
+    endloop
+  endfacet
+  facet normal 1.00000 0.00000 0.00000
+    outer loop
+      vertex 160.000 -130.000 -115.000
+      vertex 160.000 130.000 -115.000
+      vertex 160.000 130.000 35.000
+    endloop
+  endfacet
+  facet normal 1.00000 0.00000 0.00000
+    outer loop
+      vertex 160.000 -130.000 -115.000
+      vertex 160.000 130.000 35.000
+      vertex 160.000 -130.000 35.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 -1.00000
+    outer loop
+      vertex -180.000 -150.000 52.000
+      vertex -180.000 150.000 52.000
+      vertex 180.000 150.000 52.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 -1.00000
+    outer loop
+      vertex -180.000 -150.000 52.000
+      vertex 180.000 150.000 52.000
+      vertex 180.000 -150.000 52.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 1.00000
+    outer loop
+      vertex -180.000 -150.000 98.000
+      vertex 180.000 -150.000 98.000
+      vertex 180.000 150.000 98.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 1.00000
+    outer loop
+      vertex -180.000 -150.000 98.000
+      vertex 180.000 150.000 98.000
+      vertex -180.000 150.000 98.000
+    endloop
+  endfacet
+  facet normal 0.00000 -1.00000 0.00000
+    outer loop
+      vertex -180.000 -150.000 52.000
+      vertex 180.000 -150.000 52.000
+      vertex 180.000 -150.000 98.000
+    endloop
+  endfacet
+  facet normal 0.00000 -1.00000 0.00000
+    outer loop
+      vertex -180.000 -150.000 52.000
+      vertex 180.000 -150.000 98.000
+      vertex -180.000 -150.000 98.000
+    endloop
+  endfacet
+  facet normal 0.00000 1.00000 0.00000
+    outer loop
+      vertex 180.000 150.000 52.000
+      vertex -180.000 150.000 52.000
+      vertex -180.000 150.000 98.000
+    endloop
+  endfacet
+  facet normal 0.00000 1.00000 -0.00000
+    outer loop
+      vertex 180.000 150.000 52.000
+      vertex -180.000 150.000 98.000
+      vertex 180.000 150.000 98.000
+    endloop
+  endfacet
+  facet normal -1.00000 0.00000 0.00000
+    outer loop
+      vertex -180.000 -150.000 52.000
+      vertex -180.000 -150.000 98.000
+      vertex -180.000 150.000 98.000
+    endloop
+  endfacet
+  facet normal -1.00000 0.00000 0.00000
+    outer loop
+      vertex -180.000 -150.000 52.000
+      vertex -180.000 150.000 98.000
+      vertex -180.000 150.000 52.000
+    endloop
+  endfacet
+  facet normal 1.00000 0.00000 0.00000
+    outer loop
+      vertex 180.000 -150.000 52.000
+      vertex 180.000 150.000 52.000
+      vertex 180.000 150.000 98.000
+    endloop
+  endfacet
+  facet normal 1.00000 0.00000 0.00000
+    outer loop
+      vertex 180.000 -150.000 52.000
+      vertex 180.000 150.000 98.000
+      vertex 180.000 -150.000 98.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 -1.00000
+    outer loop
+      vertex -127.500 -110.000 15.000
+      vertex -127.500 110.000 15.000
+      vertex -92.500 110.000 15.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 -1.00000
+    outer loop
+      vertex -127.500 -110.000 15.000
+      vertex -92.500 110.000 15.000
+      vertex -92.500 -110.000 15.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 1.00000
+    outer loop
+      vertex -127.500 -110.000 55.000
+      vertex -92.500 -110.000 55.000
+      vertex -92.500 110.000 55.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 1.00000
+    outer loop
+      vertex -127.500 -110.000 55.000
+      vertex -92.500 110.000 55.000
+      vertex -127.500 110.000 55.000
+    endloop
+  endfacet
+  facet normal 0.00000 -1.00000 0.00000
+    outer loop
+      vertex -127.500 -110.000 15.000
+      vertex -92.500 -110.000 15.000
+      vertex -92.500 -110.000 55.000
+    endloop
+  endfacet
+  facet normal 0.00000 -1.00000 0.00000
+    outer loop
+      vertex -127.500 -110.000 15.000
+      vertex -92.500 -110.000 55.000
+      vertex -127.500 -110.000 55.000
+    endloop
+  endfacet
+  facet normal 0.00000 1.00000 0.00000
+    outer loop
+      vertex -92.500 110.000 15.000
+      vertex -127.500 110.000 15.000
+      vertex -127.500 110.000 55.000
+    endloop
+  endfacet
+  facet normal 0.00000 1.00000 -0.00000
+    outer loop
+      vertex -92.500 110.000 15.000
+      vertex -127.500 110.000 55.000
+      vertex -92.500 110.000 55.000
+    endloop
+  endfacet
+  facet normal -1.00000 0.00000 0.00000
+    outer loop
+      vertex -127.500 -110.000 15.000
+      vertex -127.500 -110.000 55.000
+      vertex -127.500 110.000 55.000
+    endloop
+  endfacet
+  facet normal -1.00000 0.00000 0.00000
+    outer loop
+      vertex -127.500 -110.000 15.000
+      vertex -127.500 110.000 55.000
+      vertex -127.500 110.000 15.000
+    endloop
+  endfacet
+  facet normal 1.00000 0.00000 0.00000
+    outer loop
+      vertex -92.500 -110.000 15.000
+      vertex -92.500 110.000 15.000
+      vertex -92.500 110.000 55.000
+    endloop
+  endfacet
+  facet normal 1.00000 0.00000 0.00000
+    outer loop
+      vertex -92.500 -110.000 15.000
+      vertex -92.500 110.000 55.000
+      vertex -92.500 -110.000 55.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 -1.00000
+    outer loop
+      vertex 92.500 -110.000 15.000
+      vertex 92.500 110.000 15.000
+      vertex 127.500 110.000 15.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 -1.00000
+    outer loop
+      vertex 92.500 -110.000 15.000
+      vertex 127.500 110.000 15.000
+      vertex 127.500 -110.000 15.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 1.00000
+    outer loop
+      vertex 92.500 -110.000 55.000
+      vertex 127.500 -110.000 55.000
+      vertex 127.500 110.000 55.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 1.00000
+    outer loop
+      vertex 92.500 -110.000 55.000
+      vertex 127.500 110.000 55.000
+      vertex 92.500 110.000 55.000
+    endloop
+  endfacet
+  facet normal 0.00000 -1.00000 0.00000
+    outer loop
+      vertex 92.500 -110.000 15.000
+      vertex 127.500 -110.000 15.000
+      vertex 127.500 -110.000 55.000
+    endloop
+  endfacet
+  facet normal 0.00000 -1.00000 0.00000
+    outer loop
+      vertex 92.500 -110.000 15.000
+      vertex 127.500 -110.000 55.000
+      vertex 92.500 -110.000 55.000
+    endloop
+  endfacet
+  facet normal 0.00000 1.00000 0.00000
+    outer loop
+      vertex 127.500 110.000 15.000
+      vertex 92.500 110.000 15.000
+      vertex 92.500 110.000 55.000
+    endloop
+  endfacet
+  facet normal 0.00000 1.00000 -0.00000
+    outer loop
+      vertex 127.500 110.000 15.000
+      vertex 92.500 110.000 55.000
+      vertex 127.500 110.000 55.000
+    endloop
+  endfacet
+  facet normal -1.00000 0.00000 0.00000
+    outer loop
+      vertex 92.500 -110.000 15.000
+      vertex 92.500 -110.000 55.000
+      vertex 92.500 110.000 55.000
+    endloop
+  endfacet
+  facet normal -1.00000 0.00000 0.00000
+    outer loop
+      vertex 92.500 -110.000 15.000
+      vertex 92.500 110.000 55.000
+      vertex 92.500 110.000 15.000
+    endloop
+  endfacet
+  facet normal 1.00000 0.00000 0.00000
+    outer loop
+      vertex 127.500 -110.000 15.000
+      vertex 127.500 110.000 15.000
+      vertex 127.500 110.000 55.000
+    endloop
+  endfacet
+  facet normal 1.00000 0.00000 0.00000
+    outer loop
+      vertex 127.500 -110.000 15.000
+      vertex 127.500 110.000 55.000
+      vertex 127.500 -110.000 55.000
+    endloop
+  endfacet
+endsolid ICEYE-X-SAR-COMPACT

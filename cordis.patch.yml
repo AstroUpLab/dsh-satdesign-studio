@@ -1,0 +1,13 @@
+# DeepSeek Harness (DSH) Cordis Bundle Patch
+# Installed automatically via:
+#   dsh plugin --profile web add github:<YOUR_GITHUB_USERNAME>/dsh-satdesign-studio
+# or:
+#   dsh plugin --profile web add dsh-satdesign-studio
+- insert:
+    - id: satdesign-studio
+      name: dsh-satdesign-studio
+      config:
+        host: 127.0.0.1
+        port: 8786
+        pythonBin: python3
+        autoStart: true

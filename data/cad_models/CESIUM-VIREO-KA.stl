@@ -1,0 +1,254 @@
+solid CESIUM-VIREO-KA
+  facet normal 0.00000 0.00000 -1.00000
+    outer loop
+      vertex -127.000 -113.000 -110.000
+      vertex -127.000 113.000 -110.000
+      vertex 127.000 113.000 -110.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 -1.00000
+    outer loop
+      vertex -127.000 -113.000 -110.000
+      vertex 127.000 113.000 -110.000
+      vertex 127.000 -113.000 -110.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 1.00000
+    outer loop
+      vertex -127.000 -113.000 0.000
+      vertex 127.000 -113.000 0.000
+      vertex 127.000 113.000 0.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 1.00000
+    outer loop
+      vertex -127.000 -113.000 0.000
+      vertex 127.000 113.000 0.000
+      vertex -127.000 113.000 0.000
+    endloop
+  endfacet
+  facet normal 0.00000 -1.00000 0.00000
+    outer loop
+      vertex -127.000 -113.000 -110.000
+      vertex 127.000 -113.000 -110.000
+      vertex 127.000 -113.000 0.000
+    endloop
+  endfacet
+  facet normal 0.00000 -1.00000 0.00000
+    outer loop
+      vertex -127.000 -113.000 -110.000
+      vertex 127.000 -113.000 0.000
+      vertex -127.000 -113.000 0.000
+    endloop
+  endfacet
+  facet normal 0.00000 1.00000 0.00000
+    outer loop
+      vertex 127.000 113.000 -110.000
+      vertex -127.000 113.000 -110.000
+      vertex -127.000 113.000 0.000
+    endloop
+  endfacet
+  facet normal 0.00000 1.00000 -0.00000
+    outer loop
+      vertex 127.000 113.000 -110.000
+      vertex -127.000 113.000 0.000
+      vertex 127.000 113.000 0.000
+    endloop
+  endfacet
+  facet normal -1.00000 0.00000 0.00000
+    outer loop
+      vertex -127.000 -113.000 -110.000
+      vertex -127.000 -113.000 0.000
+      vertex -127.000 113.000 0.000
+    endloop
+  endfacet
+  facet normal -1.00000 0.00000 0.00000
+    outer loop
+      vertex -127.000 -113.000 -110.000
+      vertex -127.000 113.000 0.000
+      vertex -127.000 113.000 -110.000
+    endloop
+  endfacet
+  facet normal 1.00000 0.00000 0.00000
+    outer loop
+      vertex 127.000 -113.000 -110.000
+      vertex 127.000 113.000 -110.000
+      vertex 127.000 113.000 0.000
+    endloop
+  endfacet
+  facet normal 1.00000 0.00000 0.00000
+    outer loop
+      vertex 127.000 -113.000 -110.000
+      vertex 127.000 113.000 0.000
+      vertex 127.000 -113.000 0.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 -1.00000
+    outer loop
+      vertex -152.500 -110.000 19.000
+      vertex -152.500 110.000 19.000
+      vertex 2.500 110.000 19.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 -1.00000
+    outer loop
+      vertex -152.500 -110.000 19.000
+      vertex 2.500 110.000 19.000
+      vertex 2.500 -110.000 19.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 1.00000
+    outer loop
+      vertex -152.500 -110.000 91.000
+      vertex 2.500 -110.000 91.000
+      vertex 2.500 110.000 91.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 1.00000
+    outer loop
+      vertex -152.500 -110.000 91.000
+      vertex 2.500 110.000 91.000
+      vertex -152.500 110.000 91.000
+    endloop
+  endfacet
+  facet normal 0.00000 -1.00000 0.00000
+    outer loop
+      vertex -152.500 -110.000 19.000
+      vertex 2.500 -110.000 19.000
+      vertex 2.500 -110.000 91.000
+    endloop
+  endfacet
+  facet normal 0.00000 -1.00000 0.00000
+    outer loop
+      vertex -152.500 -110.000 19.000
+      vertex 2.500 -110.000 91.000
+      vertex -152.500 -110.000 91.000
+    endloop
+  endfacet
+  facet normal 0.00000 1.00000 0.00000
+    outer loop
+      vertex 2.500 110.000 19.000
+      vertex -152.500 110.000 19.000
+      vertex -152.500 110.000 91.000
+    endloop
+  endfacet
+  facet normal 0.00000 1.00000 -0.00000
+    outer loop
+      vertex 2.500 110.000 19.000
+      vertex -152.500 110.000 91.000
+      vertex 2.500 110.000 91.000
+    endloop
+  endfacet
+  facet normal -1.00000 0.00000 0.00000
+    outer loop
+      vertex -152.500 -110.000 19.000
+      vertex -152.500 -110.000 91.000
+      vertex -152.500 110.000 91.000
+    endloop
+  endfacet
+  facet normal -1.00000 0.00000 0.00000
+    outer loop
+      vertex -152.500 -110.000 19.000
+      vertex -152.500 110.000 91.000
+      vertex -152.500 110.000 19.000
+    endloop
+  endfacet
+  facet normal 1.00000 0.00000 0.00000
+    outer loop
+      vertex 2.500 -110.000 19.000
+      vertex 2.500 110.000 19.000
+      vertex 2.500 110.000 91.000
+    endloop
+  endfacet
+  facet normal 1.00000 0.00000 0.00000
+    outer loop
+      vertex 2.500 -110.000 19.000
+      vertex 2.500 110.000 91.000
+      vertex 2.500 -110.000 91.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 -1.00000
+    outer loop
+      vertex 20.000 -97.500 16.000
+      vertex 20.000 97.500 16.000
+      vertex 150.000 97.500 16.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 -1.00000
+    outer loop
+      vertex 20.000 -97.500 16.000
+      vertex 150.000 97.500 16.000
+      vertex 150.000 -97.500 16.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 1.00000
+    outer loop
+      vertex 20.000 -97.500 84.000
+      vertex 150.000 -97.500 84.000
+      vertex 150.000 97.500 84.000
+    endloop
+  endfacet
+  facet normal 0.00000 0.00000 1.00000
+    outer loop
+      vertex 20.000 -97.500 84.000
+      vertex 150.000 97.500 84.000
+      vertex 20.000 97.500 84.000
+    endloop
+  endfacet
+  facet normal 0.00000 -1.00000 0.00000
+    outer loop
+      vertex 20.000 -97.500 16.000
+      vertex 150.000 -97.500 16.000
+      vertex 150.000 -97.500 84.000
+    endloop
+  endfacet
+  facet normal 0.00000 -1.00000 0.00000
+    outer loop
+      vertex 20.000 -97.500 16.000
+      vertex 150.000 -97.500 84.000
+      vertex 20.000 -97.500 84.000
+    endloop
+  endfacet
+  facet normal 0.00000 1.00000 0.00000
+    outer loop
+      vertex 150.000 97.500 16.000
+      vertex 20.000 97.500 16.000
+      vertex 20.000 97.500 84.000
+    endloop
+  endfacet
+  facet normal 0.00000 1.00000 -0.00000
+    outer loop
+      vertex 150.000 97.500 16.000
+      vertex 20.000 97.500 84.000
+      vertex 150.000 97.500 84.000
+    endloop
+  endfacet
+  facet normal -1.00000 0.00000 0.00000
+    outer loop
+      vertex 20.000 -97.500 16.000
+      vertex 20.000 -97.500 84.000
+      vertex 20.000 97.500 84.000
+    endloop
+  endfacet
+  facet normal -1.00000 0.00000 0.00000
+    outer loop
+      vertex 20.000 -97.500 16.000
+      vertex 20.000 97.500 84.000
+      vertex 20.000 97.500 16.000
+    endloop
+  endfacet
+  facet normal 1.00000 0.00000 0.00000
+    outer loop
+      vertex 150.000 -97.500 16.000
+      vertex 150.000 97.500 16.000
+      vertex 150.000 97.500 84.000
+    endloop
+  endfacet
+  facet normal 1.00000 0.00000 0.00000
+    outer loop
+      vertex 150.000 -97.500 16.000
+      vertex 150.000 97.500 84.000
+      vertex 150.000 -97.500 84.000
+    endloop
+  endfacet
+endsolid CESIUM-VIREO-KA
