@@ -99,10 +99,11 @@ cp .env.example .env.local
 dsh plugin --profile web add github:AstroUpLab/dsh-satdesign-studio
 ```
 
-安装后自动完成：
-1. 自动托管零依赖 Python Sidecar（空闲端口自选、退出优雅回收）；
-2. 向 DSH Agent 注册 5 个工程工具：`satdesign_generate`、`satdesign_modify`、`satdesign_trade_study`、`satdesign_inspect`、`satdesign_export`；
-3. 在 DSH Web UI 中以 `/?embed=dsh` 沉浸式挂载右侧 3D 设计面板，Agent 调工具修改方案后前端 2 秒内自动同步刷新。
+安装后自动完成（**薄插件壳、厚物理内核，零 LLM 重复造轮子**）：
+1. 自动托管零依赖 Python 纯物理 Sidecar（默认注入 `SATDESIGN_DISABLE_LLM=1`，彻底关闭内置 Copilot 规划器，将“思考、澄清、多轮权衡与写报告”100% 交还给 DSH 自身 Agent 大脑）；
+2. 向 DSH Agent 注册 **8 个学科级原子物理工具**：
+   - `satdesign_catalog`（查 47 件 COTS 库）· `satdesign_mdo`（支持 `apply_to_workspace: false` 无状态权衡扫参）· `satdesign_thermal`（ECSS/Gilmore + 16×16 热场）· `satdesign_structure`（模态 FEM/惯量/碰撞/线束/FOV/辐射）· `satdesign_orbit_mission`（RK4/24h SOC/Walker/弹道再入）· `satdesign_icd`（母线/总线逻辑 ICD）· `satdesign_layout`（3D 单机移位旋转与锚定）· `satdesign_export`（STEP/STL/CalculiX/OEM/BOM）；
+3. 在 DSH Web UI 中以 `/?embed=dsh` 沉浸式挂载右侧 3D 视口，Agent 提交方案后前端 2 秒内自动同步刷新。
 
 ### 3. Docker 一键部署
 

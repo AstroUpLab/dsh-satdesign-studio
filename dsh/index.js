@@ -1,14 +1,18 @@
 /**
  * DeepSeek Harness (DSH) Cordis Server Plugin for SatDesign Studio.
  *
- * Architecture: Zero-dependency Python Sidecar + Native DSH Agent Tools.
- * - Spawns `python3 -m satdesign.server` on plugin activation and cleans up on `dispose`.
- * - Registers 5 structured spacecraft engineering tools for the DSH Agent loop:
- *     1. satdesign_generate     (Full spacecraft generation from mission prompt or structured specs)
- *     2. satdesign_modify       (Incremental tweaks: altitude, lifetime, COTS swap, 3D move/pin)
- *     3. satdesign_trade_study  (Autonomous 3-path mass/cost/thermal quantitative trade study)
- *     4. satdesign_inspect      (Query RTM, 24h EOL SOC, ADCS slew, ICD conflicts & flight benchmarks)
- *     5. satdesign_export       (Return direct download URLs for STEP, STL, CalculiX .inp, OEM, BOM, Report)
+ * Architecture: "Thin Plugin Shell, Thick Deterministic Physics" (Zero LLM Duplication).
+ * - DSH itself acts as the sole Agent brain (planning, clarification, multi-turn trades, reporting).
+ * - This plugin spawns the zero-dependency Python physics & WebGL sidecar with
+ *   `SATDESIGN_DISABLE_LLM=1` and exposes 8 orthogonal, discipline-level atomic tools:
+ *     1. satdesign_catalog        (Query 47 COTS hardware specs by subsystem)
+ *     2. satdesign_mdo            (Coupled MDO sizing; supports stateless `apply_to_workspace: false` for trades)
+ *     3. satdesign_thermal        (ECSS/Gilmore two-stage thermal + 9-surface 16x16 2D-FDM hotspots)
+ *     4. satdesign_structure      (Modal FEM, CoM, 3x3 MoI/PoI, 3D overlap, A* harness, FOV, fairing, radiation)
+ *     5. satdesign_orbit_mission  (24h RK4 access, 24h EOL SOC & ADCS slew, Walker constellation, RK4 re-entry)
+ *     6. satdesign_icd            (Logical 28V/12V/5V rail & SpaceWire/LVDS/CAN bus compatibility audit)
+ *     7. satdesign_layout         (Move, rotate, or pin a specific 3D component with instant physics re-check)
+ *     8. satdesign_export         (WYSIWYG STEP AP214, STL, CalculiX .inp, CCSDS .oem, BOM CSV, MD Report)
  */
 
 import { spawn } from "node:child_process";
@@ -21,6 +25,17 @@ const PKG_ROOT = path.resolve(__dirname, "..");
 
 export const name = "satdesign-studio";
 export const inject = { optional: ["tools", "logger"] };
+
+export const ATOMIC_TOOL_NAMES = [
+  "satdesign_catalog",
+  "satdesign_mdo",
+  "satdesign_thermal",
+  "satdesign_structure",
+  "satdesign_orbit_mission",
+  "satdesign_icd",
+  "satdesign_layout",
+  "satdesign_export",
+];
 
 function findFreePort(preferredPort = 8786, host = "127.0.0.1") {
   return new Promise((resolve) => {
@@ -47,7 +62,7 @@ async function waitForHealth(baseUrl, timeoutMs = 15000) {
       const res = await fetch(`${baseUrl}/api/state-version`);
       if (res.ok) return true;
     } catch {
-      // Server still booting
+      // Sidecar still booting
     }
     await new Promise((r) => setTimeout(r, 250));
   }
@@ -55,7 +70,7 @@ async function waitForHealth(baseUrl, timeoutMs = 15000) {
 }
 
 async function apiJson(baseUrl, endpoint, body = null) {
-  const opts = body
+  const opts = body !== null
     ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }
     : { method: "GET" };
   const res = await fetch(`${baseUrl}${endpoint}`, opts);
@@ -65,7 +80,6 @@ async function apiJson(baseUrl, endpoint, body = null) {
 }
 
 function registerToolCompat(ctx, spec) {
-  // Defensive compatibility across DSH/Cordis tool registry API variants
   if (ctx.tools && typeof ctx.tools.register === "function") {
     return ctx.tools.register(spec);
   }
@@ -91,7 +105,6 @@ export function apply(ctx, config = {}) {
     if (!autoStart) return baseUrl;
     if (readyPromise) return readyPromise;
     readyPromise = (async () => {
-      // Reuse already-running SatDesign instance if present on preferredPort
       if (await waitForHealth(`http://${host}:${preferredPort}`, 600)) {
         activePort = preferredPort;
         baseUrl = `http://${host}:${activePort}`;
@@ -102,7 +115,8 @@ export function apply(ctx, config = {}) {
       child = spawn(pythonBin, ["-m", "satdesign.server", "--host", host, "--port", String(activePort)], {
         cwd: PKG_ROOT,
         stdio: ["ignore", "pipe", "pipe"],
-        env: { ...process.env, PYTHONUNBUFFERED: "1" },
+        // Disable internal Copilot LLM inside DSH mode so DSH remains the single AI orchestrator
+        env: { ...process.env, PYTHONUNBUFFERED: "1", SATDESIGN_DISABLE_LLM: "1" },
       });
       child.stderr.on("data", (chunk) => {
         const msg = chunk.toString().trim();
@@ -114,9 +128,9 @@ export function apply(ctx, config = {}) {
       });
       const ok = await waitForHealth(baseUrl, 15000);
       if (!ok) {
-        throw new Error(`SatDesign Studio Python sidecar failed to start on ${baseUrl}. Ensure Python 3.10+ is installed.`);
+        throw new Error(`SatDesign Studio sidecar failed to start on ${baseUrl}. Ensure Python 3.10+ is installed.`);
       }
-      log.info?.(`[SatDesign] Sidecar ready at ${baseUrl} (embed UI: ${baseUrl}/?embed=dsh)`);
+      log.info?.(`[SatDesign] Pure-physics sidecar ready at ${baseUrl} (embed UI: ${baseUrl}/?embed=dsh)`);
       return baseUrl;
     })();
     return readyPromise;
@@ -133,147 +147,218 @@ export function apply(ctx, config = {}) {
     }
   });
 
-  // Expose workbench URL for client-side UI slot mounting
   if (ctx.provide) {
     ctx.satdesign = {
       getUrl: () => `${baseUrl}/?embed=dsh`,
       ensureServer,
+      tools: ATOMIC_TOOL_NAMES,
     };
   }
 
-  // 1. Generate complete spacecraft from mission prompt or structured requirements
+  // 1. COTS Hardware Catalog Query
   registerToolCompat(ctx, {
-    name: "satdesign_generate",
+    name: "satdesign_catalog",
     description:
-      "Design a complete commercial small satellite (Phase 0/A MDO, 3D tiered honeycomb layout, ECSS/Gilmore 16x16 thermal contours, 24h EOL SOC timeline, ICD audit & MBSE RTM) from a natural-language mission description or structured specs.",
+      "Query the 47 verified commercial & open-source COTS spacecraft components (mass, power, thermal limits, voltage rail, data bus, cost, TRL). Filter optionally by subsystem before overriding BOM parts in satdesign_mdo.",
     parameters: {
       type: "object",
       properties: {
-        prompt: { type: "string", description: "Natural-language satellite mission requirements (Chinese or English)." },
-        requirements: { type: "object", description: "Optional structured MissionRequirements override dict." },
-      },
-    },
-    async execute(args = {}) {
-      const url = await ensureServer();
-      const data = await apiJson(url, "/api/design", {
-        prompt: args.prompt || null,
-        requirements: args.requirements || null,
-      });
-      const rec = data.pareto_candidates[data.recommended_index];
-      return {
-        workbench_url: `${url}/?embed=dsh`,
-        design_id: data.design_id,
-        mission_name: data.requirements.mission_name,
-        wet_mass_kg: data.budgets.wet_mass_kg,
-        total_cost_usd: Math.round(data.budgets.total_satellite_cost_usd),
-        bus_dims_mm: data.budgets.bus_dims_m.map((x) => Math.round(x * 1000)),
-        solar_array_m2: data.budgets.solar_array_area_m2,
-        min_thermal_margin_c: rec.thermal_report.min_margin_c,
-        min_soc_pct: data.mission_timeline?.min_soc_pct,
-        icd_passed: data.icd_audit?.passed,
-        rtm_summary: `${data.rtm.passed_count}/${data.rtm.total_count}`,
-        overall_passed: data.overall_passed,
-      };
-    },
-  });
-
-  // 2. Incremental co-design modification via conversational intent
-  registerToolCompat(ctx, {
-    name: "satdesign_modify",
-    description:
-      "Apply incremental modifications to the active spacecraft (change orbit/lifetime/solar activity, swap COTS components, move & pin 3D parts) and return exact Before->After metric diff.",
-    parameters: {
-      type: "object",
-      properties: {
-        instruction: { type: "string", description: "Incremental modification instruction (e.g. '把轨道降到420km并换成FEEP电推')." },
-      },
-      required: ["instruction"],
-    },
-    async execute(args = {}) {
-      const url = await ensureServer();
-      const res = await apiJson(url, "/api/copilot/chat", { message: args.instruction });
-      return {
-        workbench_url: `${url}/?embed=dsh`,
-        action: res.action,
-        reply_zh: res.reply_zh,
-        diff: res.diff || null,
-        trade_study: res.trade_study || null,
-      };
-    },
-  });
-
-  // 3. Autonomous 3-path quantitative trade study
-  registerToolCompat(ctx, {
-    name: "satdesign_trade_study",
-    description:
-      "Autonomously run 3 real engineering trade paths (mass reduction, cost reduction, or thermal margin improvement) and return quantitative deltas.",
-    parameters: {
-      type: "object",
-      properties: {
-        focus: { type: "string", enum: ["mass", "cost", "thermal"], description: "Trade optimization focus." },
-      },
-    },
-    async execute(args = {}) {
-      const url = await ensureServer();
-      const focusMap = { mass: "降重权衡对比", cost: "降成本权衡对比", thermal: "热控优化权衡对比" };
-      const msg = focusMap[args.focus || "mass"] || "帮我做一下降重权衡对比 3 种路径";
-      const res = await apiJson(url, "/api/copilot/chat", { message: msg });
-      return { workbench_url: `${url}/?embed=dsh`, trade_study: res.trade_study || null, reply_zh: res.reply_zh };
-    },
-  });
-
-  // 4. Inspect full engineering state & real-flight benchmarks
-  registerToolCompat(ctx, {
-    name: "satdesign_inspect",
-    description: "Inspect current spacecraft MBSE RTM, 24h EOL timeline, ADCS inertia slew, ICD compatibility, thermal physics basis, and optional real-flight benchmarks.",
-    parameters: {
-      type: "object",
-      properties: {
-        include_benchmarks: { type: "boolean", description: "Include SkySat/Capella/ICEYE/Varda blind calibration benchmarks." },
-      },
-    },
-    async execute(args = {}) {
-      const url = await ensureServer();
-      const data = await apiJson(url, "/api/latest");
-      const rec = data.pareto_candidates[data.recommended_index];
-      const out = {
-        workbench_url: `${url}/?embed=dsh`,
-        requirements: data.requirements,
-        budgets: data.budgets,
-        rtm: data.rtm,
-        icd_audit: {
-          passed: data.icd_audit?.passed,
-          issues: data.icd_audit?.issues,
-          warnings: data.icd_audit?.warnings,
+        subsystem: {
+          type: "string",
+          description: "Optional subsystem filter (e.g. payload, obc, eps, battery, adcs_rw, adcs_st, comms, propulsion, ai_compute, return_capsule).",
         },
-        mission_timeline: {
-          passed: data.mission_timeline?.passed,
-          min_soc_pct: data.mission_timeline?.min_soc_pct,
-          adcs: data.mission_timeline?.adcs,
-        },
-        thermal_summary: {
-          min_margin_c: rec.thermal_report.min_margin_c,
-          solar_array_hot_c: rec.thermal_report.solar_array_hot_c,
-          solar_array_cold_c: rec.thermal_report.solar_array_cold_c,
-          cold_heater_power_w: rec.thermal_report.cold_heater_power_w,
-        },
-      };
-      if (args.include_benchmarks) {
-        out.benchmarks = await apiJson(url, "/api/benchmarks");
+      },
+    },
+    async execute(args = {}) {
+      const url = await ensureServer();
+      const data = await apiJson(url, "/api/catalog");
+      let items = data.components || [];
+      if (args.subsystem) {
+        const sub = String(args.subsystem).toLowerCase();
+        items = items.filter((c) => String(c.subsystem).toLowerCase() === sub);
       }
-      return out;
+      return {
+        count: items.length,
+        components: items.map((c) => ({
+          id: c.id,
+          subsystem: c.subsystem,
+          name: c.name,
+          vendor: c.vendor,
+          mass_kg: c.mass_kg,
+          power_nom_w: c.power_nom_w,
+          temp_range_c: [c.temp_min_c, c.temp_max_c],
+          cost_usd: c.cost_usd,
+          trl: c.trl,
+          specs: c.specs,
+        })),
+      };
     },
   });
 
-  // 5. Export engineering deliverables (STEP, STL, CalculiX .inp, CCSDS OEM, BOM CSV, Markdown Report)
+  // 2. Coupled System MDO & Sizing (supports stateless what-if trade sweeps!)
+  registerToolCompat(ctx, {
+    name: "satdesign_mdo",
+    description:
+      "Run deterministic coupled spacecraft MDO (mass, power, solar array, MSIS-00 F10.7 drag, ITU-R P.618 link, cost, COTS BOM & 3D packaging). Set apply_to_workspace=false for stateless what-if trade studies, or true (default) to commit and refresh the live 3D WebGL view.",
+    parameters: {
+      type: "object",
+      properties: {
+        mission_name: { type: "string" },
+        mission_type: { type: "string", enum: ["eo_optical", "sar", "comms"] },
+        orbit_type: { type: "string", enum: ["SSO", "LEO"] },
+        altitude_km: { type: "number" },
+        inclination_deg: { type: "number" },
+        ltan_hours: { type: "number" },
+        lifetime_years: { type: "number" },
+        target_resolution_m: { type: "number" },
+        onboard_ai: { type: "boolean" },
+        sample_return: { type: "boolean" },
+        solar_activity: { type: "string", enum: ["low", "moderate", "high"] },
+        optimization_goal: { type: "string", enum: ["balanced", "min_mass", "min_cost", "max_thermal_margin"] },
+        max_wet_mass_kg: { type: "number" },
+        max_budget_usd: { type: "number" },
+        component_overrides: {
+          type: "object",
+          description: "Optional map of subsystem -> COTS component ID (e.g. {\"propulsion\": \"ENPULSION-NANO-FEEP\"}).",
+        },
+        incremental: {
+          type: "boolean",
+          description: "If true (default), merge provided fields onto current active requirements; if false, start fresh from defaults.",
+        },
+        apply_to_workspace: {
+          type: "boolean",
+          description: "If true (default), commit result to active workspace & update 3D WebGL UI; set false for stateless trade-study evaluations.",
+        },
+      },
+    },
+    async execute(args = {}) {
+      const url = await ensureServer();
+      const data = await apiJson(url, "/api/tools/mdo", args);
+      return { workbench_url: `${url}/?embed=dsh`, ...data };
+    },
+  });
+
+  // 3. Thermal Discipline Solver (ECSS-E-HB-31-01 / Gilmore + 16x16 2D-FDM)
+  registerToolCompat(ctx, {
+    name: "satdesign_thermal",
+    description:
+      "Run the ECSS-E-HB-31-01 / Gilmore two-stage thermal discipline solver + 9-surface 16x16 2D-FDM on the active spacecraft. Returns per-component hot/cold temperatures, thermal margins, GaAs solar wing equilibrium, survival heater power (W), and surface peak hotspots.",
+    parameters: {
+      type: "object",
+      properties: {
+        candidate_index: { type: "integer", description: "Optional Pareto layout candidate index (defaults to recommended)." },
+        grid_n: { type: "integer", description: "2D-FDM surface mesh resolution (8 to 24, default 16)." },
+      },
+    },
+    async execute(args = {}) {
+      const url = await ensureServer();
+      const data = await apiJson(url, "/api/tools/thermal", args);
+      return { workbench_url: `${url}/?embed=dsh`, ...data };
+    },
+  });
+
+  // 4. Structural & Mechanical Packaging Discipline Solver
+  registerToolCompat(ctx, {
+    name: "satdesign_structure",
+    description:
+      "Run structural modal analysis (1D Timoshenko beam; Phase B CalculiX-ready), mass properties (CoM, 3x3 MoI/PoI), 3D AABB collision audit, 3D A* harness routing, FOV cone clearance, fairing fit, and 256-ray radiation shielding screening.",
+    parameters: {
+      type: "object",
+      properties: {
+        candidate_index: { type: "integer", description: "Optional Pareto layout candidate index." },
+      },
+    },
+    async execute(args = {}) {
+      const url = await ensureServer();
+      const data = await apiJson(url, "/api/tools/structure", args);
+      return { workbench_url: `${url}/?embed=dsh`, ...data };
+    },
+  });
+
+  // 5. Orbital Mechanics, 24h EOL Timeline, Walker Constellation & Re-entry
+  registerToolCompat(ctx, {
+    name: "satdesign_orbit_mission",
+    description:
+      "Run 24h RK4 orbit propagation (J2-J4 + drag + 4-station access), 24h EOL battery SOC & ADCS 30-deg slew closure, numerical Walker-Delta constellation revisit/CAPEX trade, and 2D spherical-Earth RK4 ballistic re-entry (when sample_return=true).",
+    parameters: {
+      type: "object",
+      properties: {
+        total_sats: { type: "integer", description: "Optional Walker constellation total satellites (e.g. 12)." },
+        num_planes: { type: "integer", description: "Optional Walker orbital planes (e.g. 3)." },
+        phasing_f: { type: "integer", description: "Optional Walker phasing factor F." },
+        target_lat_deg: { type: "number", description: "Optional target latitude in degrees." },
+        launch_cost_per_kg_usd: { type: "number", description: "Optional launch cost ($/kg, default 5500)." },
+        apply_to_workspace: { type: "boolean", description: "Persist constellation config to 3D view (default true)." },
+      },
+    },
+    async execute(args = {}) {
+      const url = await ensureServer();
+      const data = await apiJson(url, "/api/tools/orbit", args);
+      return { workbench_url: `${url}/?embed=dsh`, ...data };
+    },
+  });
+
+  // 6. Logical Electrical & Data Bus ICD Audit
+  registerToolCompat(ctx, {
+    name: "satdesign_icd",
+    description:
+      "Audit logical Interface Control Document (ICD) compatibility across the active COTS BOM: 28V/12V/5V power rails, SpaceWire/LVDS/CAN/RS422 data buses, and OBC port capacity.",
+    parameters: { type: "object", properties: {} },
+    async execute() {
+      const url = await ensureServer();
+      const data = await apiJson(url, "/api/tools/icd");
+      return { workbench_url: `${url}/?embed=dsh`, ...data };
+    },
+  });
+
+  // 7. 3D Component Placement & Pinning
+  registerToolCompat(ctx, {
+    name: "satdesign_layout",
+    description:
+      "Move, rotate (90 deg XY), or pin/unpin a specific COTS component inside the 3D bus cavity and immediately recompute CoM, MoI, 3D overlap, and thermal margin.",
+    parameters: {
+      type: "object",
+      properties: {
+        component_id: { type: "string", description: "Exact COTS component ID from satdesign_structure or satdesign_mdo." },
+        center_m: {
+          type: "array",
+          items: { type: "number" },
+          description: "Target [x, y, z] position in meters relative to bus center.",
+        },
+        rotate_xy: { type: "boolean", description: "Swap X/Y footprint orientation." },
+        pinned: { type: "boolean", description: "Pin component in place (default true)." },
+        candidate_index: { type: "integer" },
+      },
+      required: ["component_id"],
+    },
+    async execute(args = {}) {
+      const url = await ensureServer();
+      const data = await apiJson(url, "/api/layout/update-component", args);
+      const idx = data.active_candidate_index ?? data.recommended_index ?? 0;
+      const rec = data.pareto_candidates[idx];
+      return {
+        workbench_url: `${url}/?embed=dsh`,
+        component_id: args.component_id,
+        com_offset_mm: rec.com_offset_mm,
+        overlap_volume_cm3: rec.overlap_volume_cm3,
+        collision_free: rec.collision_free,
+        thermal_min_margin_c: rec.thermal_report.min_margin_c,
+        thermal_passed: rec.thermal_report.verification_gate_passed,
+      };
+    },
+  });
+
+  // 8. Engineering Deliverable Export
   registerToolCompat(ctx, {
     name: "satdesign_export",
-    description: "Get direct download links for STEP AP214 assembly, STL mesh, CalculiX .inp, CCSDS .oem, BOM .csv, or Phase A-B Markdown report.",
+    description:
+      "Get direct download URLs for WYSIWYG STEP AP214 assembly, STL mesh, CalculiX .inp FEA deck, CCSDS .oem ephemeris, BOM CSV, Phase A/B Markdown report, or full JSON.",
     parameters: {
       type: "object",
       properties: {
         format: { type: "string", enum: ["step", "stl", "calculix", "oem", "bom", "report", "json"] },
       },
+      required: ["format"],
     },
     async execute(args = {}) {
       const url = await ensureServer();

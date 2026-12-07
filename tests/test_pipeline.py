@@ -459,6 +459,78 @@ class TestSatDesignV06(unittest.TestCase):
         self.assertGreater(re_i["peak_decel_g"], 4.0)
         self.assertLess(re_i["peak_decel_g"], 10.5)
 
+    def test_v14_atomic_discipline_tool_endpoints(self) -> None:
+        """Verify all discipline-level atomic physics HTTP endpoints (zero LLM duplication)."""
+        import json as _json
+        import threading
+        import urllib.request
+        from http.server import ThreadingHTTPServer
+        from satdesign.server import SatDesignHandler, _STATE
+
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), SatDesignHandler)
+        port = srv.server_address[1]
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        base = f"http://127.0.0.1:{port}"
+
+        def _req(path: str, payload=None):
+            if payload is not None:
+                r = urllib.request.Request(
+                    base + path,
+                    data=_json.dumps(payload).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+            else:
+                r = urllib.request.Request(base + path, method="GET")
+            with urllib.request.urlopen(r, timeout=20.0) as resp:
+                return _json.loads(resp.read().decode("utf-8"))
+
+        try:
+            # 1. Stateful MDO commit
+            m1 = _req("/api/tools/mdo", {"mission_type": "eo_optical", "altitude_km": 500.0, "apply_to_workspace": True, "incremental": False})
+            self.assertTrue(m1["ok"])
+            self.assertTrue(m1["applied_to_workspace"])
+            active_id = m1["design_id"]
+            ver_before = _STATE["state_version"]
+
+            # 2. Stateless what-if MDO sweep must NOT overwrite active workspace
+            m_whatif = _req("/api/tools/mdo", {"mission_type": "sar", "altitude_km": 550.0, "apply_to_workspace": False, "incremental": False})
+            self.assertTrue(m_whatif["ok"])
+            self.assertFalse(m_whatif["applied_to_workspace"])
+            self.assertEqual(_STATE["latest_result"].design_id, active_id)
+            self.assertEqual(_STATE["state_version"], ver_before)
+
+            # 3. Thermal discipline (9 surfaces, non-null hot/cold min/max)
+            th = _req("/api/tools/thermal", {"grid_n": 10})
+            self.assertTrue(th["ok"])
+            self.assertGreaterEqual(len(th["surface_fields_summary"]), 7)
+            for skey, svals in th["surface_fields_summary"].items():
+                self.assertIsNotNone(svals["hot_max_c"], f"Missing hot_max_c on {skey}")
+                self.assertIsNotNone(svals["cold_min_c"], f"Missing cold_min_c on {skey}")
+
+            # 4. Structure & packaging discipline
+            st = _req("/api/tools/structure", {})
+            self.assertTrue(st["ok"])
+            self.assertGreater(st["struct_fem"]["f1_governing_hz"], 20.0)
+            self.assertTrue(st["radiation_screening"]["all_passed"])
+            self.assertGreater(len(st["placements"]), 5)
+
+            # 5. Orbit, 24h EOL timeline & Walker constellation discipline
+            orb = _req("/api/tools/orbit", {"total_sats": 12, "num_planes": 3, "phasing_f": 1})
+            self.assertTrue(orb["ok"])
+            self.assertGreater(orb["orbit_rk4_summary"]["total_contact_min_24h"], 20.0)
+            self.assertGreater(orb["constellation"]["mean_revisit_min"], 0.0)
+            self.assertIsNotNone(orb["mission_timeline"]["min_soc_pct"])
+
+            # 6. Logical ICD discipline
+            icd = _req("/api/tools/icd")
+            self.assertTrue(icd["ok"])
+            self.assertTrue(icd["icd_audit"]["passed"])
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

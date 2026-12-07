@@ -360,6 +360,29 @@ class SatDesignHandler(BaseHTTPRequestHandler):
             self._send_json(_STATE["benchmarks_cache"])
             return
 
+        if path == "/api/tools/icd":
+            res = _ensure_latest()
+            icd = audit_icd_compatibility(res.selected_components)
+            self._send_json({
+                "ok": True,
+                "discipline": "icd",
+                "fidelity": "phase_a_logical_icd",
+                "design_id": res.design_id,
+                "bom": [
+                    {
+                        "id": c.id,
+                        "subsystem": c.subsystem,
+                        "name": c.name,
+                        "mass_kg": c.mass_kg,
+                        "power_nom_w": c.power_nom_w,
+                        "specs": c.specs,
+                    }
+                    for c in res.selected_components
+                ],
+                "icd_audit": icd,
+            })
+            return
+
         if path == "/api/project/snapshots":
             self._send_json({"snapshots": _STATE["snapshots"]})
             return
@@ -811,7 +834,218 @@ class SatDesignHandler(BaseHTTPRequestHandler):
 
             payload = _design_payload(res)
             payload["active_candidate_index"] = cand_idx
+            _save_project_state()
             self._send_json(payload)
+            return
+
+        # --- Discipline-Level Atomic Physics Tool Endpoints (Zero LLM / Pure Deterministic Solvers) ---
+        if path == "/api/tools/mdo":
+            body = self._read_json_body()
+            if body is None:
+                return
+            apply_ws = bool(body.get("apply_to_workspace", True))
+            patch = body.get("requirements") if isinstance(body.get("requirements"), dict) else body
+            base_dict = _ensure_latest().requirements.to_dict() if body.get("incremental", True) else {}
+            merged = dict(base_dict)
+            for k, v in patch.items():
+                if k in MissionRequirements.__dataclass_fields__ and v is not None:
+                    if k == "component_overrides" and isinstance(v, dict) and isinstance(merged.get(k), dict):
+                        ov = dict(merged[k])
+                        ov.update(v)
+                        merged[k] = ov
+                    else:
+                        merged[k] = v
+            req = MissionRequirements.from_dict(merged)
+            seed = int(body.get("seed", 42))
+            old_res = _STATE.get("latest_result")
+            new_res = run_design_pipeline(requirements=req, catalog=_STATE["catalog"], seed=seed)
+            rec = new_res.recommended_layout
+            b = new_res.budgets
+            icd = audit_icd_compatibility(new_res.selected_components)
+            fem = solve_structural_fem(new_res, rec)
+            tl = simulate_mission_timeline(new_res, rec)
+            diff = _compute_design_diff(old_res, new_res) if (apply_ws and old_res is not None) else None
+            if apply_ws:
+                if old_res is not None:
+                    _push_history(old_res)
+                _STATE["latest_result"] = new_res
+                _STATE["latest_surrogate"] = getattr(optimize_pareto_layouts, "last_surrogate", None)
+                _save_project_state()
+            self._send_json({
+                "ok": True,
+                "discipline": "mdo",
+                "fidelity": "phase_a_coupled_mdo",
+                "applied_to_workspace": apply_ws,
+                "design_id": new_res.design_id,
+                "requirements": new_res.requirements.to_dict(),
+                "budgets": {
+                    "wet_mass_kg": round(b.wet_mass_kg, 2),
+                    "dry_mass_with_margin_kg": round(b.dry_mass_with_margin_kg, 2),
+                    "propellant_mass_kg": round(b.propellant_mass_kg, 2),
+                    "solar_array_area_m2": b.solar_array_area_m2,
+                    "orbit_avg_power_w": b.orbit_avg_power_w,
+                    "total_delta_v_m_s": b.total_delta_v_m_s,
+                    "link_margin_db": b.link_margin_db,
+                    "bus_dims_mm": [round(x * 1000) for x in b.bus_dims_m],
+                    "total_satellite_cost_usd": round(b.total_satellite_cost_usd),
+                    "mass_pass": b.mass_pass,
+                    "power_pass": b.power_pass,
+                    "link_pass": b.link_pass,
+                    "budget_pass": b.budget_pass,
+                },
+                "gates": {
+                    "overall_passed": bool(new_res.overall_passed and fem["passed"] and icd["passed"]),
+                    "thermal_passed": rec.thermal_report.verification_gate_passed,
+                    "thermal_min_margin_c": round(rec.thermal_report.min_margin_c, 2),
+                    "structure_passed": fem["passed"],
+                    "first_mode_hz": fem["f1_governing_hz"],
+                    "icd_passed": icd["passed"],
+                    "min_soc_pct": tl["min_soc_pct"],
+                    "overlap_cm3": round(rec.overlap_volume_cm3, 3),
+                },
+                "bom": {c.subsystem: c.id for c in new_res.selected_components},
+                "warnings": new_res.warnings,
+                "diff": diff,
+            })
+            return
+
+        if path == "/api/tools/thermal":
+            body = self._read_json_body()
+            if body is None:
+                return
+            res = _ensure_latest()
+            cand_idx = max(0, min(len(res.pareto_candidates) - 1, int(body.get("candidate_index", res.recommended_index))))
+            grid_n = max(8, min(24, int(body.get("grid_n", 16))))
+            cand = res.pareto_candidates[cand_idx]
+            mid_deck_z = compute_mid_deck_z(res.selected_components, res.budgets.bus_dims_m, res.budgets.wall_thickness_m)
+            fields = solve_full_spacecraft_thermal_fields(res, cand, mid_deck_z_m=mid_deck_z, grid_n=grid_n)
+            hot_surfs = fields.get("hot", {}).get("surfaces", {})
+            cold_surfs = fields.get("cold", {}).get("surfaces", {})
+            surface_summary = {}
+            for skey, hdata in hot_surfs.items():
+                cdata = cold_surfs.get(skey, {})
+                surface_summary[skey] = {
+                    "hot_min_c": hdata.get("t_min_c"),
+                    "hot_avg_c": hdata.get("t_avg_c"),
+                    "hot_max_c": hdata.get("t_max_c"),
+                    "cold_min_c": cdata.get("t_min_c"),
+                    "cold_avg_c": cdata.get("t_avg_c"),
+                    "cold_max_c": cdata.get("t_max_c"),
+                }
+            self._send_json({
+                "ok": True,
+                "discipline": "thermal",
+                "fidelity": "phase_a_ecss_lumped_plus_2d_fdm",
+                "uncertainty_c": 10.0,
+                "design_id": res.design_id,
+                "candidate_id": cand.candidate_id,
+                "grid_n": grid_n,
+                "thermal_report": cand.thermal_report.to_dict(),
+                "surface_fields_summary": surface_summary,
+            })
+            return
+
+        if path == "/api/tools/structure":
+            body = self._read_json_body()
+            if body is None:
+                return
+            res = _ensure_latest()
+            cand_idx = max(0, min(len(res.pareto_candidates) - 1, int(body.get("candidate_index", res.recommended_index))))
+            cand = res.pareto_candidates[cand_idx]
+            fem = solve_structural_fem(res, cand)
+            spatial = analyze_layout_spatial(res, cand, constellation_sats=_STATE["constellation_cfg"].total_sats)
+            rad3d = solve_3d_sector_shielding(res, cand, num_rays=256)
+            self._send_json({
+                "ok": True,
+                "discipline": "structure_and_packaging",
+                "fidelity": "phase_a_timoshenko_1d_beam",
+                "available_backends": detect_available_backends(),
+                "design_id": res.design_id,
+                "candidate_id": cand.candidate_id,
+                "struct_fem": fem,
+                "mass_properties": {
+                    "com_m": [round(v, 4) for v in cand.com_m],
+                    "com_offset_mm": round(cand.com_offset_mm, 2),
+                    "moi_kg_m2": [round(v, 3) for v in cand.moi_kg_m2],
+                    "moi_products_kg_m2": [round(v, 4) for v in cand.moi_products_kg_m2],
+                    "overlap_volume_cm3": round(cand.overlap_volume_cm3, 3),
+                    "collision_free": cand.collision_free,
+                },
+                "placements": [
+                    {
+                        "id": p.spec.id,
+                        "subsystem": p.spec.subsystem,
+                        "center_m": [round(v, 4) for v in p.center_m],
+                        "dims_m": [round(v, 4) for v in p.effective_dims],
+                        "pinned": p.pinned,
+                    }
+                    for p in cand.placements
+                ],
+                "spatial": spatial,
+                "radiation_screening": {
+                    "all_passed": rad3d.get("all_passed"),
+                    "payload": rad3d.get("payload"),
+                    "obc": rad3d.get("obc"),
+                },
+            })
+            return
+
+        if path == "/api/tools/orbit":
+            body = self._read_json_body()
+            if body is None:
+                return
+            res = _ensure_latest()
+            rec = res.recommended_layout
+            b = res.budgets
+            cross_area = b.bus_dims_m[0] * b.bus_dims_m[2] + 0.55 * b.solar_array_area_m2
+            rk4 = propagate_24h_rk4_and_access(res.requirements, res.orbit, b.wet_mass_kg, cross_area, dt_s=45.0)
+            tl = simulate_mission_timeline(res, rec)
+            sci = analyze_science_environment(res, rec)
+            const_cfg = _STATE["constellation_cfg"]
+            if any(k in body for k in ("total_sats", "num_planes", "phasing_f", "target_lat_deg", "launch_cost_per_kg_usd")):
+                const_cfg = ConstellationConfig(
+                    total_sats=int(body.get("total_sats", const_cfg.total_sats)),
+                    num_planes=int(body.get("num_planes", const_cfg.num_planes)),
+                    phasing_f=int(body.get("phasing_f", const_cfg.phasing_f)),
+                    target_lat_deg=float(body.get("target_lat_deg", const_cfg.target_lat_deg)),
+                    learning_curve_rate=float(body.get("learning_curve_rate", const_cfg.learning_curve_rate)),
+                    launch_cost_per_kg_usd=float(body.get("launch_cost_per_kg_usd", const_cfg.launch_cost_per_kg_usd)),
+                    ground_segment_usd=float(body.get("ground_segment_usd", const_cfg.ground_segment_usd)),
+                )
+                if body.get("apply_to_workspace", True):
+                    _STATE["constellation_cfg"] = const_cfg
+            const_eval = evaluate_constellation(res, const_cfg)
+            self._send_json({
+                "ok": True,
+                "discipline": "orbit_and_mission_ops",
+                "fidelity": "phase_a_rk4_j2_j4_and_24h_eol",
+                "design_id": res.design_id,
+                "orbit": res.orbit.to_dict(),
+                "orbit_rk4_summary": {
+                    "total_contact_min_24h": rk4.get("total_contact_min_24h"),
+                    "num_passes_24h": rk4.get("num_passes_24h"),
+                    "orbital_decay_m_day": rk4.get("orbital_decay_m_day"),
+                },
+                "mission_timeline": {
+                    "passed": tl["passed"],
+                    "min_soc_pct": tl["min_soc_pct"],
+                    "end_soc_pct": tl["end_soc_pct"],
+                    "energy_balance_ratio": tl["energy_balance_ratio"],
+                    "peak_storage_gb": tl["peak_storage_gb"],
+                    "storage_cap_gb": tl["storage_cap_gb"],
+                    "storage_pass": tl["storage_pass"],
+                    "adcs": tl["adcs"],
+                },
+                "constellation": {
+                    "walker_notation": const_eval.get("walker_notation"),
+                    "mean_revisit_min": const_eval.get("mean_revisit_min"),
+                    "max_revisit_min": const_eval.get("max_revisit_min"),
+                    "inst_coverage_pct": const_eval.get("inst_coverage_pct"),
+                    "total_capex_usd": const_eval.get("total_capex_usd"),
+                },
+                "reentry": sci.get("reentry"),
+                "microgravity": sci.get("microgravity"),
+            })
             return
 
         self.send_error(HTTPStatus.NOT_FOUND, "Not Found")

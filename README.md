@@ -102,9 +102,10 @@ dsh plugin --profile web add github:AstroUpLab/dsh-satdesign-studio
 ```
 
 What happens automatically on install:
-1. Spawns & manages the zero-dependency Python sidecar on a free localhost port (graceful shutdown on exit).
-2. Registers 5 structured Agent tools: `satdesign_generate`, `satdesign_modify`, `satdesign_trade_study`, `satdesign_inspect`, `satdesign_export`.
-3. Mounts the interactive 3D studio directly inside DSH Web UI via `/?embed=dsh` with 2-second `/api/state-version` auto-sync whenever the Agent modifies the spacecraft.
+1. Spawns & manages the zero-dependency Python sidecar with `SATDESIGN_DISABLE_LLM=1` — **zero duplicate LLM/Copilot wheel-reinvention**; DSH acts as the sole Agent brain.
+2. Registers **8 discipline-level atomic physics tools** so the DSH Agent can freely compose trade studies, constraint repairs, and Phase B extensions:
+   - `satdesign_catalog` · `satdesign_mdo` *(supports stateless `apply_to_workspace: false` what-if sweeps)* · `satdesign_thermal` · `satdesign_structure` · `satdesign_orbit_mission` · `satdesign_icd` · `satdesign_layout` · `satdesign_export`
+3. Mounts the interactive 3D studio directly inside DSH Web UI via `/?embed=dsh` with 2-second `/api/state-version` auto-sync whenever the Agent commits a change.
 
 ### 3. Docker One-Liner
 
