@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SatDesign Studio — Phase 0/A 商业小卫星总体设计工作台</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #090a0d;
+      --bg-elev: #101218;
+      --bg-subtle: #14171f;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --ink: #f4f4f5;
+      --ink-2: #a1a1aa;
+      --ink-3: #71717a;
+      --accent: #60a5fa;
+      --ok: #4ade80;
+      --warn: #eab308;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Navigation */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(9, 10, 13, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 0 28px; height: 58px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .wordmark { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+    .wordmark-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+    .nav-links { display: flex; align-items: center; gap: 26px; font-size: 13px; color: var(--ink-2); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      font-size: 12.5px; font-weight: 500; padding: 6px 13px; border-radius: 6px;
+      border: 1px solid var(--line-strong); color: var(--ink); transition: border-color 0.15s, background 0.15s;
+    }
+    .nav-cta:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.3); }
+    @media (max-width: 760px) { .nav-links { display: none; } }
+
+    /* Layout primitives */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+    section { padding: 92px 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: none; }
+    .eyebrow {
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--ink-3); margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+      font-weight: 600; letter-spacing: -0.03em; line-height: 1.16;
+      max-width: 820px; margin-bottom: 20px;
+    }
+    h2 {
+      font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+      font-weight: 600; letter-spacing: -0.025em; line-height: 1.25;
+      max-width: 720px; margin-bottom: 16px;
+    }
+    h3 { font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
+    .sub { font-size: 16px; color: var(--ink-2); max-width: 680px; line-height: 1.75; }
+    .mono { font-family: var(--mono); }
+    .muted { color: var(--ink-2); }
+    .dim { color: var(--ink-3); }
+
+    /* Hero */
+    .hero { padding: 84px 0 72px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn-primary {
+      font-size: 13.5px; font-weight: 500; padding: 10px 18px; border-radius: 7px;
+      background: var(--ink); color: #090a0d; transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-ghost {
+      font-size: 13.5px; font-weight: 500; padding: 10px 18px; border-radius: 7px;
+      border: 1px solid var(--line-strong); color: var(--ink-2); transition: color 0.15s, border-color 0.15s;
+    }
+    .btn-ghost:hover { color: var(--ink); border-color: rgba(255,255,255,0.32); }
+
+    .stat-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 48px; padding-top: 26px; border-top: 1px solid var(--line); gap: 24px;
+    }
+    @media (max-width: 760px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } }
+    .stat-num { font-family: var(--mono); font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+    .stat-label { font-size: 12.5px; color: var(--ink-3); margin-top: 4px; }
+
+    .hero-frame {
+      margin-top: 44px; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--line-strong); background: #030407;
+    }
+    .hero-frame img { width: 100%; display: block; }
+    .frame-cap {
+      padding: 13px 18px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-size: 12.5px; color: var(--ink-3); background: var(--bg-elev);
+    }
+
+    /* Lifecycle timeline */
+    .lifecycle {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 40px; border-top: 1px solid var(--line-strong);
+    }
+    @media (max-width: 820px) { .lifecycle { grid-template-columns: 1fr; border-top: none; } }
+    .stage {
+      padding: 24px 22px 24px 0; border-right: 1px solid var(--line); position: relative;
+    }
+    .stage:not(:first-child) { padding-left: 22px; }
+    .stage:last-child { border-right: none; padding-right: 0; }
+    @media (max-width: 820px) {
+      .stage, .stage:not(:first-child) { padding: 18px 0; border-right: none; border-top: 1px solid var(--line); }
+    }
+    .stage.focus::before {
+      content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--accent);
+    }
+    .stage-code { font-family: var(--mono); font-size: 12px; color: var(--ink-3); display: flex; justify-content: space-between; margin-bottom: 10px; }
+    .stage.focus .stage-code { color: var(--accent); }
+    .stage p { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; line-height: 1.65; }
+
+    /* Workflow comparison rows */
+    .wf-table { margin-top: 54px; border-top: 1px solid var(--line-strong); }
+    .wf-row {
+      display: grid; grid-template-columns: 190px 1fr 1fr; gap: 28px;
+      padding: 22px 0; border-bottom: 1px solid var(--line); align-items: start;
+    }
+    .wf-row.head {
+      padding: 12px 0; font-family: var(--mono); font-size: 11.5px;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3);
+    }
+    @media (max-width: 820px) {
+      .wf-row { grid-template-columns: 1fr; gap: 10px; }
+      .wf-row.head { display: none; }
+    }
+    .wf-step { font-weight: 600; font-size: 14px; }
+    .wf-step span { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); font-weight: 400; margin-bottom: 2px; }
+    .wf-old { font-size: 13.5px; color: var(--ink-3); }
+    .wf-new { font-size: 13.5px; color: var(--ink-2); }
+    .wf-new strong { color: var(--ink); font-weight: 500; }
+
+    /* A/B Benchmark Section */
+    .split-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 36px; }
+    .seg {
+      display: inline-flex; padding: 3px; border-radius: 8px;
+      background: var(--bg-elev); border: 1px solid var(--line);
+    }
+    .seg button {
+      font: inherit; font-size: 12.5px; color: var(--ink-2); background: transparent;
+      border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all 0.15s;
+    }
+    .seg button.active { background: #222633; color: var(--ink); font-weight: 500; }
+
+    .ab-grid { display: grid; grid-template-columns: 320px 1fr; gap: 40px; align-items: start; }
+    @media (max-width: 860px) { .ab-grid { grid-template-columns: 1fr; } }
+    .big-delta { padding: 24px 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); }
+    .big-delta-num { font-family: var(--mono); font-size: 46px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; }
+    .big-delta-sub { font-size: 13.5px; color: var(--ink-2); margin-top: 10px; line-height: 1.65; }
+    .ab-notes { margin-top: 22px; display: flex; flex-direction: column; gap: 14px; font-size: 13px; color: var(--ink-2); }
+    .ab-notes strong { color: var(--ink); font-weight: 500; }
+
+    .chart-panel {
+      padding: 26px 28px; border-radius: 12px;
+      background: var(--bg-elev); border: 1px solid var(--line);
+    }
+    .bar-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .bar-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+    .bar-track { height: 7px; background: rgba(255,255,255,0.06); border-radius: 99px; overflow: hidden; margin-bottom: 5px; }
+    .bar-pure { height: 100%; background: #52525b; border-radius: 99px; }
+    .bar-studio { height: 100%; background: var(--accent); border-radius: 99px; }
+
+    /* Visual Gallery */
+    .gallery-tabs { display: flex; flex-wrap: wrap; gap: 24px; border-bottom: 1px solid var(--line); margin: 32px 0 22px; }
+    .gallery-tab {
+      font: inherit; font-size: 13.5px; color: var(--ink-3); background: none; border: none;
+      padding: 0 0 12px; cursor: pointer; position: relative; transition: color 0.15s;
+    }
+    .gallery-tab:hover { color: var(--ink-2); }
+    .gallery-tab.active { color: var(--ink); font-weight: 500; }
+    .gallery-tab.active::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink);
+    }
+    .gallery-stage {
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--line-strong); background: #020305;
+    }
+    .gallery-stage img { width: 100%; max-height: 540px; object-fit: contain; display: block; }
+
+    /* Spec List (2-column editorial) */
+    .spec-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 48px; margin-top: 34px; border-top: 1px solid var(--line-strong);
+    }
+    @media (max-width: 780px) { .spec-grid { grid-template-columns: 1fr; } }
+    .spec-item { padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .spec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+    .spec-ref { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
+    .spec-item p { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; }
+
+    /* DSH Architecture */
+    .dsh-layout { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; margin-top: 36px; align-items: start; }
+    @media (max-width: 860px) { .dsh-layout { grid-template-columns: 1fr; } }
+    .dsh-points { display: flex; flex-direction: column; gap: 20px; }
+    .dsh-point { padding-left: 16px; border-left: 2px solid var(--line-strong); }
+    .dsh-point.hi { border-left-color: var(--accent); }
+    .dsh-point p { font-size: 13.5px; color: var(--ink-2); margin-top: 4px; }
+
+    .tool-box {
+      border-radius: 12px; background: var(--bg-elev); border: 1px solid var(--line); overflow: hidden;
+    }
+    .tool-list {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+    .tool-btn {
+      font-family: var(--mono); font-size: 12px; text-align: left;
+      padding: 12px 16px; background: transparent; color: var(--ink-2);
+      border: none; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      cursor: pointer; transition: background 0.12s, color 0.12s;
+    }
+    .tool-btn:nth-child(even) { border-right: none; }
+    .tool-btn:hover { background: rgba(255,255,255,0.03); color: var(--ink); }
+    .tool-btn.active { background: rgba(96, 165, 250, 0.1); color: var(--accent); font-weight: 600; }
+    .tool-pane { padding: 20px 22px; font-size: 13.5px; color: var(--ink-2); min-height: 155px; }
+    .tool-pane .t-meta { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); margin-bottom: 10px; }
+
+    /* Calibration Table & Scope */
+    .calib-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 44px; margin-top: 34px; align-items: start; }
+    @media (max-width: 880px) { .calib-grid { grid-template-columns: 1fr; } }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); font-weight: 500; }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+
+    .scope-box { padding-left: 26px; border-left: 1px solid var(--line); }
+    @media (max-width: 880px) { .scope-box { padding-left: 0; border-left: none; padding-top: 24px; border-top: 1px solid var(--line); } }
+    .scope-list { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 12px; font-size: 13.5px; color: var(--ink-2); }
+    .scope-list strong { color: var(--ink); font-weight: 500; }
+
+    /* Quickstart */
+    .code-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
+    @media (max-width: 860px) { .code-grid { grid-template-columns: 1fr; } }
+    .code-card {
+      border-radius: 10px; background: var(--bg-elev); border: 1px solid var(--line);
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .code-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 500; }
+    .copy-btn {
+      font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 5px;
+      border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2); cursor: pointer;
+    }
+    .copy-btn:hover { color: var(--ink); border-color: rgba(255,255,255,0.35); }
+    pre {
+      font-family: var(--mono); font-size: 12px; line-height: 1.65; color: #d4d4d8;
+      overflow-x: auto; padding: 12px; border-radius: 7px; background: #07080b; border: 1px solid var(--line);
+    }
+
+    footer {
+      max-width: 1120px; margin: 0 auto; padding: 34px 28px 56px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px;
+      font-size: 12.5px; color: var(--ink-3);
+    }
+    footer a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="wordmark"><span class="wordmark-dot"></span>SatDesign Studio</a>
+      <nav class="nav-links">
+        <a href="#workflow">设计流程</a>
+        <a href="#benchmark">实测对比</a>
+        <a href="#visuals">三维与热场</a>
+        <a href="#physics">物理依据</a>
+        <a href="#dsh">DSH 集成</a>
+        <a href="#calibration">盲测与边界</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/AstroUpLab/dsh-satdesign-studio" target="_blank">GitHub →</a>
+    </div>
+  </header>
+
+  <!-- 1. HERO -->
+  <section id="top" class="hero">
+    <div class="wrap">
+      <div class="eyebrow">AstroUpLab · Phase 0/A Spacecraft Engineering Workbench</div>
+      <h1>在几秒钟内，完成一颗商业小卫星的总体论证。</h1>
+      <p class="sub">
+        SatDesign Studio 是一套零第三方 Python 依赖的航天概念设计软件与 DeepSeek Harness（dsh）原生插件。它用确定性物理模型把轨道、能源、热控、结构、接口与三维装星串成一个闭环，并直接导出可用于下游详设的 STEP、STL、CalculiX 与星历文件。
+      </p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#quickstart">本地 60 秒启动</a>
+        <a class="btn-ghost" href="#benchmark">查看 A/B 实测数据</a>
+        <a class="btn-ghost" href="https://github.com/AstroUpLab/satdesign-bench" target="_blank">独立基准 SatDesign-Bench</a>
+      </div>
+
+      <div class="stat-strip">
+        <div>
+          <div class="stat-num">0</div>
+          <div class="stat-label">第三方 Python 依赖（纯标准库离线运行）</div>
+        </div>
+        <div>
+          <div class="stat-num">&lt;150 ms</div>
+          <div class="stat-label">单次多学科耦合重算与三维装星耗时</div>
+        </div>
+        <div>
+          <div class="stat-num">100.0%</div>
+          <div class="stat-label">SatDesign-Bench L1 物理与 L4 协同通过率</div>
+        </div>
+        <div>
+          <div class="stat-num">18 / 8</div>
+          <div class="stat-label">18 颗真实在轨星盲测 · 8 个 DSH 学科原子工具</div>
+        </div>
+      </div>
+
+      <div class="hero-frame">
+        <img src="images/hero_pbr_8k.png" alt="SatDesign Studio 8K NASA Blue Marble PBR 视图" />
+        <div class="frame-cap">
+          <span>本地 60 FPS WebGL 渲染：离线 8K NASA Blue Marble 地球、12 mm 铝蜂窝中隔板构型、PAF 分离环与开源飞行单机 STL</span>
+          <span class="mono">1440 × 900 · 实机截屏</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SATELLITE DESIGN WORKFLOW -->
+  <section id="workflow">
+    <div class="wrap">
+      <div class="eyebrow">01 / Satellite Design Workflow</div>
+      <h2>一颗卫星是如何设计出来的？我们具体解决哪一环的问题？</h2>
+      <p class="sub">
+        按照 NASA 与 ECSS 航天工程规范，一颗卫星从想法到入轨通常经历四个阶段。最前期（Phase 0/A）只占研发预算的一小部分，却锁定了整星 70% 到 80% 的全寿命成本——这也是 SatDesign Studio 专注解决的环节。
+      </p>
+
+      <div class="lifecycle">
+        <div class="stage focus">
+          <div class="stage-code"><span>PHASE 0/A</span><span>当前核心覆盖</span></div>
+          <h3>任务论证与总体方案</h3>
+          <p>根据用户任务指标确定轨道、载荷、构型、质量/功率预算、热控可行性与大致报价。传统方式靠多个专业手工反复迭代。</p>
+        </div>
+        <div class="stage">
+          <div class="stage-code"><span>PHASE B (PDR)</span><span>下一步扩展</span></div>
+          <h3>初样设计与初步评审</h3>
+          <p>深化为三维有限元模态与过载分析、三维角系数瞬态热分析、物理接插件线束与可靠性单点故障审查。</p>
+        </div>
+        <div class="stage">
+          <div class="stage-code"><span>PHASE C/D</span><span>导出文件衔接</span></div>
+          <h3>正样详设、生产与试验</h3>
+          <p>出工程图、加工装配、力学振动与热真空试验。本平台导出 STEP、CalculiX .inp 与 BOM 供下游专业软件直接承接。</p>
+        </div>
+        <div class="stage">
+          <div class="stage-code"><span>PHASE E</span><span>星历交付</span></div>
+          <h3>发射入轨与在轨运行</h3>
+          <p>卫星入轨测试、星座组网重访调度与测控站过境管理，支持直接导出标准 CCSDS .oem 星历。</p>
+        </div>
+      </div>
+
+      <div class="wf-table">
+        <div class="wf-row head">
+          <div>Phase 0/A 环节</div>
+          <div>常规工程做法的问题</div>
+          <div>SatDesign Studio 的做法与优势</div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-step"><span>STEP 01</span>轨道与测控分析</div>
+          <div class="wf-old">在 STK、GMAT 或独立脚本中手工试算太阳同步倾角、地影时长、大气阻力衰减和过境时间，轨道高度一改就要全部重算。</div>
+          <div class="wf-new"><strong>自动求解并联动下游分系统。</strong>内置 J2 太阳同步倾角、24 小时 RK4（含 J2–J4 与 MSIS-00 低/中/高太阳活动年阻力）、4 地面站可见窗和数值 Walker 重访。</div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-step"><span>STEP 02</span>总体配算（MDO）</div>
+          <div class="wf-old">质量、电源、推进、通信链路和成本分散在十余张 Excel 中人工对数。推进剂增加会带动结构增重和太阳翼面积变化，手工极易算不平。</div>
+          <div class="wf-new"><strong>150 毫秒内全耦合收敛。</strong>联动 ITU-R P.618 分频段雨衰（Ka 6.8 dB）、GaAs 太阳翼热降额（0.905）和商业 $/W 报价，湿重与干重守恒误差 0.000%。</div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-step"><span>STEP 03</span>单机选型与接口审查</div>
+          <div class="wf-old">翻阅大量供应商 PDF 手册手工核对电压母线和通信总线，往往到评审中后期才发现飞控带不动高速相机或总线不匹配。</div>
+          <div class="wf-new"><strong>内置 47 件实测参数 COTS 器件库与自动 ICD 审查。</strong>每次配单即时检查 28V/12V/5V 母线、SpaceWire/LVDS/CAN/RS422 接口和 OBC 端口余量。</div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-step"><span>STEP 04</span>三维装星与热 / 力校核</div>
+          <div class="wf-old">必须先等结构工程师花几天画完三维 CAD，热控和力学团队才能导入 CAE 算温度与基频；一旦超温再打回重画，串行周期按周计。</div>
+          <div class="wf-new"><strong>构型生成即同步完成热、力、电源校核。</strong>自动分层装星（12 mm 铝蜂窝中隔板）、3D A* 避障线束、9 表面 16×16 连续热云图、24h EOL 电池 SOC 与 1D 基频同步更新。</div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-step"><span>STEP 05</span>多方案权衡与报价</div>
+          <div class="wf-old">竞标或评审会上被问到“改电推能减多少重、换 12 星组网总投资多少”，通常只能记下来会后花几天再出对比表。</div>
+          <div class="wf-new"><strong>支持无状态多组扫参与 AI 自主权衡。</strong>通过 DSH 原子工具可在不覆盖当前画面的前提下并行试算多组轨道与推进方案，现场给出带真实物理依据的取舍建议。</div>
+        </div>
+        <div class="wf-row">
+          <div class="wf-step"><span>STEP 06</span>交付物整理</div>
+          <div class="wf-old">人工分别维护 CAD 模型、Excel BOM、星历文件和 Word 报告，版本一多很容易出现图、数、表不一致。</div>
+          <div class="wf-new"><strong>单一数据源直接导出。</strong>界面所见即导出所得，直接下载 STEP AP214、STL、CalculiX .inp、CCSDS .oem、BOM CSV 和 Markdown 论证报告。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BENCHMARK A/B -->
+  <section id="benchmark">
+    <div class="wrap">
+      <div class="split-head">
+        <div>
+          <div class="eyebrow">02 / Controlled A/B Experiment</div>
+          <h2>为什么不能直接让大模型设计卫星？</h2>
+          <p class="sub">我们在独立开源基准 SatDesign-Bench 上，用同一个模型（deepseek-chat，temperature=0.1）对比了“纯大模型直出”与“大模型调用 SatDesign Studio”的实测表现。</p>
+        </div>
+        <div class="seg">
+          <button class="ab-btn active" data-k="l4">L4 协同设计 (16 题)</button>
+          <button class="ab-btn" data-k="drag">L1 太阳周期阻力</button>
+          <button class="ab-btn" data-k="cap">L3 质量上限实测</button>
+        </div>
+      </div>
+
+      <div class="ab-grid">
+        <div>
+          <div class="big-delta">
+            <div class="mono dim" style="font-size:12px;margin-bottom:6px;">L4 VERIFIED PASS@1</div>
+            <div class="big-delta-num">43.8% <span class="dim" style="font-weight:400;">→</span> <span style="color:var(--accent);">100%</span></div>
+            <div class="big-delta-sub">同一模型接入确定性物理工具后，16 项真实工程协同任务全部通过，净提升 56.2 个百分点。</div>
+          </div>
+          <div class="ab-notes">
+            <div><strong>太阳活动盲区：</strong>450 km 低、中、高太阳活动年下，纯模型全部给出静态 285 m/s，而 Studio 真实解出 142.5 → 306.2 → 721.2 m/s（5.06 倍）。</div>
+            <div><strong>贴上限凑数：</strong>在 L3 五组可行工况中，纯模型面对 180 / 220 / 200 / 130 kg 上限，依次返回 178.5 / 218.5 / 198.5 / 128.5 kg（固定少 1.5 kg），且无任何三维单机布局。</div>
+            <div><strong>多轮自主修复：</strong>在高太阳年 SAR 任务（AGT-REP-02）中，接入 Studio 的模型自主迭代 3 轮修复初始热控超温，最终 108.76 kg 六项门禁全部通过。</div>
+          </div>
+        </div>
+
+        <div id="abPanel" class="chart-panel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. REAL VISUALS -->
+  <section id="visuals">
+    <div class="wrap">
+      <div class="eyebrow">03 / Native 60 FPS WebGL Views</div>
+      <h2>所有画面均来自本地实时渲染，不依赖外部云服务。</h2>
+      <p class="sub">前端采用纯原生 WebGL 编写，内置离线 8K NASA 地球贴图与自定义热控云图片元着色器，修改任意参数后即时重算并刷新三维视图。</p>
+
+      <div class="gallery-tabs">
+        <button class="gallery-tab active" data-v="pbr">01 写实 PBR 与分层构型</button>
+        <button class="gallery-tab" data-v="thermal">02 16×16 连续热控云图</button>
+        <button class="gallery-tab" data-v="constellation">03 8K 地球仪与 Walker 星座</button>
+      </div>
+
+      <div class="gallery-stage">
+        <img id="galImg" src="images/hero_pbr_8k.png" alt="SatDesign Studio 实机渲染" />
+        <div id="galCap" class="frame-cap"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ENGINEERING PHYSICS -->
+  <section id="physics">
+    <div class="wrap">
+      <div class="eyebrow">04 / Engineering Specifications</div>
+      <h2>每项物理计算均可追溯到航天标准与工程手册。</h2>
+      <p class="sub">模型拒绝隐式经验黑箱，所有关键假设、公式来源与不确定度区间均直接暴露在界面与导出报告中。</p>
+
+      <div class="spec-grid">
+        <div class="spec-item">
+          <div class="spec-head"><h3>总体 MDO 与通信链路</h3><span class="spec-ref">SMAD · ITU-R P.618</span></div>
+          <p>质量、功率、推进与成本闭环求解；按 X（2.2 dB）、Ku（4.1 dB）、Ka（6.8 dB）分别计入降雨衰减与 Ka 独立高速业务；低/中/高 F10.7 太阳活动周期阻力；太阳翼按商业 $/W 定价。</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-head"><h3>两阶段热控与 16×16 表面热场</h3><span class="spec-ref">ECSS-E-HB-31-01 · Gilmore</span></div>
+          <p>采用 1414 / 1322 W/m² 极端热冷工况、Al-6061 蜂窝板 k·t = 0.2672 W/K、法兰接触换热 hc = 1200 W/(m²·K)、上下舱独立内腔辐射与双侧 GaAs 太阳翼平衡（+68.4 °C / -69.4 °C），再由 16×16 2D-FDM 求解 9 个表面的连续温度场。</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-head"><h3>24 小时 EOL 时序与姿控校核</h3><span class="spec-ref">1440 Steps · 3×3 Inertia</span></div>
+          <p>以 60 秒步长模拟全天成像、数传、地影与充电过程，把冷工况生存加热片的真实功耗扣除进电池 SOC 谷底校验；结合整星 3×3 惯量张量核算 30° 机动时间与单圈干扰力矩卸载。</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-head"><h3>结构模态、三维装星与辐射摸底</h3><span class="spec-ref">Timoshenko · 3D A* · 256-Ray</span></div>
+          <p>1D 6 站悬臂梁基频与准静态过载估算，并可导出 CalculiX .inp；实建 12 mm 铝蜂窝中隔板、四根立柱与 PAF 分离环；自动执行 3D A* 避障布线、FOV 视场遮挡、整流罩包络与 256 射线屏蔽摸底。</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-head"><h3>逻辑接口审查（ICD）</h3><span class="spec-ref">47 COTS Parts · OreSat / PyCubed</span></div>
+          <p>内置 47 件商业与开源 COTS 器件（含公开飞行硬件 STL），自动核查 28V/12V/5V 供电母线、SpaceWire/LVDS/CAN/RS422 数据总线以及飞控端口数量。</p>
+        </div>
+        <div class="spec-item">
+          <div class="spec-head"><h3>星座重访与球形地球弹道再入</h3><span class="spec-ref">RK4 · US76 · Sutton-Graves</span></div>
+          <p>24 小时数值 Walker-Delta 重访计算（对相位因子 F 敏感，光学任务自动过滤夜面）；返回式卫星任务采用二维球形地球 RK4 弹道再入积分，结合 US76 大气与 Sutton-Graves 驻点热流估算。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. DSH INTEGRATION -->
+  <section id="dsh">
+    <div class="wrap">
+      <div class="eyebrow">05 / DeepSeek Harness (dsh) Integration</div>
+      <h2>不和 Agent 框架重复造轮子：只交付物理引擎与三维视口。</h2>
+      <p class="sub">作为 DeepSeek Harness 原生插件运行时，后端会主动关闭内置对话规划器（SATDESIGN_DISABLE_LLM=1），把规划、追问与写报告全部交给 DSH 自身，只通过 8 个学科原子工具提供确定性物理计算与三维反馈。</p>
+
+      <div class="dsh-layout">
+        <div class="dsh-points">
+          <div class="dsh-point hi">
+            <h3>无状态扫参支持自由权衡</h3>
+            <p>satdesign_mdo 支持 apply_to_workspace=false，DSH 可以先在后台并行试算多组轨道与推进方案，确定最优解后再一次性提交并刷新三维视图。</p>
+          </div>
+          <div class="dsh-point">
+            <h3>右侧栏原生自动展开</h3>
+            <p>前端插件通过 DSH 官方 sidebarRight 与 slots 接口注册扩展标签页。进入会话后右侧栏自动展开并加载 /?embed=dsh，工具修改方案后 2 秒内自动同步。</p>
+          </div>
+          <div class="dsh-point">
+            <h3>真实会话实测案例</h3>
+            <p>在本地 dsh 0.2.0-rc.2 中输入“520 km 太阳高年商业 SAR 卫星”，DSH 自主调用原子工具完成霍尔 / FEEP / HPGP 三推进对比、Walker 12/3/1 核算，并直接交付 SAR520_HALL.step（155 KB）、report.md 与 bom.csv。</p>
+          </div>
+        </div>
+
+        <div class="tool-box">
+          <div id="toolList" class="tool-list"></div>
+          <div id="toolPane" class="tool-pane"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CALIBRATION & HONEST SCOPE -->
+  <section id="calibration">
+    <div class="wrap">
+      <div class="eyebrow">06 / Flight Calibration &amp; Engineering Boundaries</div>
+      <h2>在真实入轨型号上验证，也如实交代软件不能做什么。</h2>
+      <p class="sub">SatDesign-Bench 收录了 18 颗公开资料齐全的在轨卫星，并严格区分 dev 与 held_out 盲测集，不针对测试星调参。</p>
+
+      <div class="calib-grid">
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th>在轨型号</th>
+                <th>划分</th>
+                <th>任务类别</th>
+                <th class="num">公开湿重</th>
+                <th class="num">盲测结果</th>
+                <th class="num">误差</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Capella Whitney</td><td class="mono dim">dev</td><td class="muted">X 波段 SAR</td><td class="num">107.0 kg</td><td class="num">107.5 kg</td><td class="num ok">+0.5%</td></tr>
+              <tr><td>Synspective StriX-α</td><td class="mono" style="color:var(--accent);">held_out</td><td class="muted">X 波段 SAR</td><td class="num">100.0 kg</td><td class="num">107.5 kg</td><td class="num ok">+7.5%</td></tr>
+              <tr><td>iQPS QPS-SAR</td><td class="mono" style="color:var(--accent);">held_out</td><td class="muted">X 波段 SAR</td><td class="num">100.0 kg</td><td class="num">107.9 kg</td><td class="num ok">+7.9%</td></tr>
+              <tr><td>ICEYE-X Class</td><td class="mono dim">dev</td><td class="muted">轻量化 SAR</td><td class="num">92.0 kg</td><td class="num">107.4 kg</td><td class="num ok">+16.8%</td></tr>
+              <tr><td>SSTL Carbonite-2</td><td class="mono" style="color:var(--accent);">held_out</td><td class="muted">1.0m 光学 EO</td><td class="num">100.0 kg</td><td class="num">80.7 kg</td><td class="num ok">-19.3%</td></tr>
+              <tr><td>SkySat-C (Planet)</td><td class="mono dim">dev</td><td class="muted">0.65m 光学 EO</td><td class="num">110.0 kg</td><td class="num">81.5 kg</td><td class="num warn">-25.9%</td></tr>
+              <tr><td>Varda W-1</td><td class="mono dim">dev</td><td class="muted">返回式卫星</td><td class="num">140.0 kg</td><td class="num">79.8 kg</td><td class="num warn">-43.0%</td></tr>
+            </tbody>
+          </table>
+          <p class="dim" style="font-size:12.5px;margin-top:12px;">
+            8 颗未见 30–250 kg 留出微纳星平均绝对误差（MAPE）为 43.17%，低于 SMAD 教材参数基线的 55.33%。在 &lt;20 kg 立方星与 400 kg 级平台上的误差偏大，源于当前内置器件库聚焦 80–150 kg 微纳平台。
+          </p>
+        </div>
+
+        <div class="scope-box">
+          <h3>当前边界（Phase 0/A）</h3>
+          <ul class="scope-list">
+            <li><strong>不替代详设审定软件：</strong>本工具用于方案论证、构型权衡与竞标摸底，不能替代 Nastran、Ansys、Thermal Desktop、ESATAN-TMS 或 Geant4 作为发射放行依据。</li>
+            <li><strong>结构模态：</strong>1D 6 站悬臂梁估算（±15–20%），未含蜂窝板局部鼓膜模态、扭转与随机振动 PSD；详设请导出 CalculiX .inp 继续分析。</li>
+            <li><strong>热控与辐射：</strong>热控概念不确定度约 ±10 °C（未含三维蒙特卡洛自遮挡角系数与 STOP 热变形）；辐射屏蔽仅为 256 射线经验摸底（非 AE9/AP9）。</li>
+            <li><strong>Phase B 演进方向：</strong>通过可选后端桥接 Gmsh + CalculiX 三维壳有限元、三维自遮挡瞬态热分析，以及物理接插件 Pin-out / AWG 压降与可靠性单点故障清单。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. QUICKSTART -->
+  <section id="quickstart">
+    <div class="wrap">
+      <div class="eyebrow">07 / Getting Started</div>
+      <h2>本地独立运行、DSH 插件安装或独立评测，均只需一行命令。</h2>
+
+      <div class="code-grid">
+        <div class="code-card">
+          <div class="code-top"><span>本地独立运行（Python 3.10+）</span><button class="copy-btn" data-copy="git clone https://github.com/AstroUpLab/dsh-satdesign-studio.git && cd dsh-satdesign-studio && python3 -m satdesign.server --port 8785">复制</button></div>
+          <pre>git clone https://github.com/AstroUpLab/dsh-satdesign-studio.git
+cd dsh-satdesign-studio
+python3 -m satdesign.server --port 8785</pre>
+        </div>
+        <div class="code-card">
+          <div class="code-top"><span>作为 DSH 插件安装</span><button class="copy-btn" data-copy="npx @deepseek-ai/dsh plugin --profile web add github:AstroUpLab/dsh-satdesign-studio">复制</button></div>
+          <pre>npx @deepseek-ai/dsh plugin \
+  --profile web add \
+  github:AstroUpLab/dsh-satdesign-studio</pre>
+        </div>
+        <div class="code-card">
+          <div class="code-top"><span>独立运行 SatDesign-Bench</span><button class="copy-btn" data-copy="git clone https://github.com/AstroUpLab/satdesign-bench.git && cd satdesign-bench && python3 -m satdesign_bench run --adapter baseline_smad">复制</button></div>
+          <pre>git clone https://github.com/AstroUpLab/satdesign-bench.git
+cd satdesign-bench
+python3 -m satdesign_bench run --adapter baseline_smad</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>AstroUpLab · SatDesign Studio &amp; SatDesign-Bench · Apache License 2.0</div>
+    <div style="display:flex;gap:20px;">
+      <a href="https://github.com/AstroUpLab/dsh-satdesign-studio" target="_blank">dsh-satdesign-studio</a>
+      <a href="https://github.com/AstroUpLab/satdesign-bench" target="_blank">satdesign-bench</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const abPanel = document.getElementById('abPanel');
+      const abData = {
+        l4: {
+          title: 'L4 工程协同设计通过率（16 项任务 · deepseek-chat, temp=0.1）',
+          max: 100, unit: '%',
+          rows: [
+            ['L4 总通过率', 43.8, 100.0],
+            ['缺参澄清 (4 项)', 100.0, 100.0],
+            ['多约束修复 (4 项)', 0.0, 100.0],
+            ['多方案定量权衡 (4 项)', 0.0, 100.0],
+            ['数值对齐与边界诚实 (4 项)', 75.0, 100.0]
+          ]
+        },
+        drag: {
+          title: 'L1 450 km 轨道 5 年大气阻力 ΔV（m/s）',
+          max: 760, unit: ' m/s',
+          rows: [
+            ['低太阳活动年 (F10.7 ~ 70)', 285.0, 142.5],
+            ['中等太阳活动年 (F10.7 ~ 140)', 285.0, 306.2],
+            ['高太阳活动年 (F10.7 ~ 210)', 285.0, 721.2]
+          ]
+        },
+        cap: {
+          title: 'L3 五组可行工况实测湿重对照（kg）',
+          table: [
+            ['MDO-FIRESAT-STD', '180.0', '178.5（上限 -1.5，0 实体）', '80.8（实测 BOM，0 碰撞）'],
+            ['MDO-SAR-HIGH-SOLAR', '220.0', '218.5（上限 -1.5，0 实体）', '108.8（检出热控风险）'],
+            ['MDO-COMMS-KA', '200.0', '198.5（上限 -1.5，0 实体）', '100.3（含 Ka 6.8 dB 雨衰）'],
+            ['MDO-SAMPLE-RETURN', '220.0', '218.0（上限 -2.0，0 实体）', '79.8（含 RK4 弹道再入）'],
+            ['MDO-MIN-MASS-GOAL', '130.0', '128.5（上限 -1.5，0 实体）', '45.9（轻量化选型）']
+          ]
+        }
+      };
+
+      function renderAB(k) {
+        document.querySelectorAll('.ab-btn').forEach(b => b.classList.toggle('active', b.dataset.k === k));
+        const d = abData[k];
+        if (d.table) {
+          abPanel.innerHTML =
+            '<div style="font-size:13.5px;font-weight:500;margin-bottom:16px;">' + d.title + '</div>' +
+            '<table><thead><tr><th>工况</th><th class="num">上限</th><th>纯 deepseek-chat</th><th>SatDesign Studio</th></tr></thead><tbody>' +
+            d.table.map(r => '<tr><td class="mono" style="font-size:12px;">' + r[0] + '</td><td class="num">' + r[1] + '</td><td class="muted">' + r[2] + '</td><td style="color:var(--ink);">' + r[3] + '</td></tr>').join('') +
+            '</tbody></table>';
+          return;
+        }
+        abPanel.innerHTML =
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:14px;">' +
+          '<div style="font-size:13.5px;font-weight:500;">' + d.title + '</div>' +
+          '<div style="font-size:12px;color:var(--ink-3);">灰：纯模型 &nbsp;&nbsp; <span style="color:var(--accent);">蓝：接入 Studio</span></div></div>' +
+          d.rows.map(r =>
+            '<div class="bar-item"><div class="bar-top"><span>' + r[0] + '</span>' +
+            '<span class="mono"><span class="dim">' + r[1] + d.unit + '</span> → <span style="color:var(--accent);">' + r[2] + d.unit + '</span></span></div>' +
+            '<div class="bar-track"><div class="bar-pure" style="width:' + Math.max(1.2, r[1] / d.max * 100) + '%"></div></div>' +
+            '<div class="bar-track"><div class="bar-studio" style="width:' + Math.max(1.2, r[2] / d.max * 100) + '%"></div></div></div>'
+          ).join('');
+      }
+      document.querySelectorAll('.ab-btn').forEach(b => b.onclick = () => renderAB(b.dataset.k));
+      renderAB('l4');
+
+      const gal = {
+        pbr: ['images/hero_pbr_8k.png', '8K NASA Blue Marble 离线昼/夜/云贴图 · 12 mm 铝蜂窝中隔板构型 · PAF 分离环 · OreSat / PyCubed 开源单机 STL', '60 FPS Native WebGL'],
+        thermal: ['images/thermal_cae_16x16.png', '整星 9 表面 16×16 2D-FDM 连续温度云图与抗锯齿等温线 · 向阳 GaAs 太阳翼 +68.4 °C / 阴影 -69.4 °C · 支持半剖视', 'ECSS-E-HB-31-01 & Gilmore'],
+        constellation: ['images/constellation_8k.png', '8K 地球仪（夜面城市灯光与薄瑞利大气）· 24h 数值 Walker-Delta 相位重访（支持光学仅白昼过滤与真实发射单价核算）', 'Walker 12/3/1']
+      };
+      function renderGal(k) {
+        document.querySelectorAll('.gallery-tab').forEach(b => b.classList.toggle('active', b.dataset.v === k));
+        document.getElementById('galImg').src = gal[k][0];
+        document.getElementById('galCap').innerHTML = '<span>' + gal[k][1] + '</span><span class="mono">' + gal[k][2] + '</span>';
+      }
+      document.querySelectorAll('.gallery-tab').forEach(b => b.onclick = () => renderGal(b.dataset.v));
+      renderGal('pbr');
+
+      const tools = [
+        ['satdesign_catalog', 'GET /api/catalog · 只读并行安全', '按分系统检索 47 件商业与开源 COTS 器件参数（质量、功耗、温限、母线电压、通信总线、单价与 TRL），供 Agent 精确指定替件。'],
+        ['satdesign_mdo', 'POST /api/tools/mdo · 支持无状态扫参', '输入轨道、寿命、分辨率、太阳活动与替件覆盖，输出耦合预算与六项门禁。设 apply_to_workspace=false 可在后台并行跑权衡而不覆盖当前视图。'],
+        ['satdesign_thermal', 'POST /api/tools/thermal · 只读并行安全', '运行 ECSS/Gilmore 两阶段热控与 9 表面 16×16 2D-FDM，返回每台单机高低温裕度、太阳翼平衡温度、生存加热片功耗与各板极值。'],
+        ['satdesign_structure', 'POST /api/tools/structure · 只读并行安全', '返回 1D Timoshenko 梁基频与过载裕度、质心、3×3 惯量与惯量积、3D AABB 干涉体积、3D A* 线束长度、FOV、整流罩与 256 射线辐射摸底。'],
+        ['satdesign_orbit_mission', 'POST /api/tools/orbit · 轨道与任务运维', '返回 24h RK4 过境时刻、24h EOL 电池 SOC 与 30° 机动时间、Walker 星座重访与 CAPEX，以及返回式任务的球形地球 RK4 再入曲线。'],
+        ['satdesign_icd', 'GET /api/tools/icd · 只读并行安全', '针对当前 BOM 审计 28V/12V/5V 供电母线、SpaceWire/LVDS/CAN/RS422 总线和飞控端口占用，直接返回冲突列表与告警。'],
+        ['satdesign_layout', 'POST /api/layout/update-component · 实时同步', '调整指定单机在星体内的三维坐标、XY 90° 朝向或锁定状态，立即重算质心、惯量、碰撞与热裕度并刷新右侧 3D 视口。'],
+        ['satdesign_export', 'GET /api/export · 工业交付物', '返回当前方案的 STEP AP214、STL、CalculiX .inp、CCSDS .oem、BOM CSV、Phase A/B Markdown 报告或完整 JSON 下载链接。']
+      ];
+      const tl = document.getElementById('toolList'), tp = document.getElementById('toolPane');
+      function renderTool(idx) {
+        tl.innerHTML = '';
+        tools.forEach((t, i) => {
+          const b = document.createElement('button');
+          b.className = 'tool-btn' + (i === idx ? ' active' : '');
+          b.textContent = t[0];
+          b.onclick = () => renderTool(i);
+          tl.appendChild(b);
+        });
+        tp.innerHTML = '<div class="t-meta">' + tools[idx][1] + '</div><p style="color:var(--ink-2);line-height:1.75;">' + tools[idx][2] + '</p>';
+      }
+      renderTool(1);
+
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.onclick = () => {
+          navigator.clipboard?.writeText(btn.dataset.copy || '').catch(() => {});
+          const prev = btn.textContent;
+          btn.textContent = '已复制';
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        };
+      });
+    })();
+  </script>
+</body>
+</html>

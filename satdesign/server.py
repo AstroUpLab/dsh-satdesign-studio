@@ -299,6 +299,9 @@ class SatDesignHandler(BaseHTTPRequestHandler):
         if path == "/showcase" or path == "/showcase/":
             self._send_file(ROOT_DIR / "docs" / "index.html", "text/html; charset=utf-8")
             return
+        if path == "/landing" or path == "/landing/":
+            self._send_file(ROOT_DIR / "docs" / "landing.html", "text/html; charset=utf-8")
+            return
         if path.startswith("/showcase/images/") or path.startswith("/images/"):
             fname = path.rsplit("/", 1)[-1]
             if "/" not in fname and "\\" not in fname and ".." not in fname:
