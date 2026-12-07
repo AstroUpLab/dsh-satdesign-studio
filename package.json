@@ -1,48 +1,45 @@
 {
   "name": "dsh-satdesign-studio",
   "version": "1.0.0",
-  "description": "DeepSeek Harness (DSH) AI4S Plugin for Commercial Small-Satellite Rapid Design, MDO, 16x16 WebGL CAE Thermal Contours, and 8K Earth 3D Workbench",
+  "description": "Zero-dependency Python + WebGL Phase 0/A commercial small-satellite design workbench & DeepSeek Harness (dsh) plugin (8 discipline-level atomic physics tools + 8K Earth PBR + 16x16 WebGL Thermal CAE).",
   "type": "module",
-  "main": "dsh/index.js",
-  "license": "Apache-2.0",
+  "main": "./dsh/index.js",
+  "exports": {
+    ".": {
+      "default": "./dsh/index.js"
+    },
+    "./client": {
+      "default": "./dsh/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dsh/",
+    "cordis.patch.yml",
+    "satdesign/",
+    "web/",
+    "data/",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "README_ZH.md"
+  ],
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
-    "ai4s",
-    "aerospace",
+    "deepseek",
     "satellite",
+    "aerospace",
+    "ai4s",
     "mdo",
     "webgl",
     "thermal",
     "cad"
   ],
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/AstroUpLab/dsh-satdesign-studio.git"
-  },
-  "homepage": "https://github.com/AstroUpLab/dsh-satdesign-studio#readme",
-  "bugs": {
-    "url": "https://github.com/AstroUpLab/dsh-satdesign-studio/issues"
-  },
-  "files": [
-    "dsh/",
-    "satdesign/",
-    "data/",
-    "web/",
-    "cordis.patch.yml",
-    "pyproject.toml",
-    "README.md",
-    "README_ZH.md",
-    "LICENSE",
-    "NOTICE"
-  ],
-  "scripts": {
-    "start": "python3 -m satdesign.server --host 127.0.0.1 --port 8786",
-    "test": "SATDESIGN_DISABLE_LLM=1 python3 -m unittest discover -s tests -v",
-    "check": "node --check dsh/index.js && node --check dsh/client.js && node --check web/app.js && node --check web/pbr_renderer.js"
-  },
-  "peerDependencies": {
-    "@deepseek-ai/cordis": "*"
   },
   "dsh": {
     "bundle": {
@@ -50,7 +47,19 @@
     },
     "client": {
       "platform": "web",
-      "entry": "./dsh/client.js"
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ],
+      "immediately": true
     }
+  },
+  "scripts": {
+    "start": "python3 -m satdesign.server --host 127.0.0.1 --port 8785",
+    "test": "SATDESIGN_DISABLE_LLM=1 python3 -m unittest discover -s tests -v",
+    "check": "node --check dsh/index.js && node --check dsh/client.js && node --check web/app.js && node --check web/pbr_renderer.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   }
 }

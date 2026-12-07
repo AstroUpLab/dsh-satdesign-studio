@@ -1,13 +1,11 @@
-# DeepSeek Harness (DSH) Cordis Bundle Patch
-# Installed automatically via:
-#   dsh plugin --profile web add github:<YOUR_GITHUB_USERNAME>/dsh-satdesign-studio
-# or:
-#   dsh plugin --profile web add dsh-satdesign-studio
+# DeepSeek Harness (dsh >= 0.2.0) Cordis Bundle Patch for SatDesign Studio.
+# Installs the pure-physics aerospace sidecar & 8 discipline-level atomic tools
+# without patching any upstream DSH source files.
+
 - insert:
     - id: satdesign-studio
       name: dsh-satdesign-studio
       config:
         host: 127.0.0.1
         port: 8786
-        pythonBin: python3
         autoStart: true
