@@ -104,6 +104,8 @@
     .vis-frame img { width: 100%; max-height: 450px; object-fit: contain; display: block; }
     .vis-cap { padding: 12px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); background: #0a1122; border-top: 1px solid var(--border); }
 
+    .wf-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 860px) { .wf-grid { grid-template-columns: repeat(2, 1fr); } }
     .tool-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
     @media (max-width: 720px) { .tool-grid { grid-template-columns: repeat(2, 1fr); } }
     pre { padding: 12px; border-radius: 10px; background: #060a14; border: 1px solid var(--border); color: #bae6fd; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; overflow-x: auto; }
@@ -131,7 +133,7 @@
       </div>
       <div class="controls">
         <button id="prevBtn">← 上一页</button>
-        <span id="counter" class="counter">1 / 9</span>
+        <span id="counter" class="counter">1 / 10</span>
         <button id="nextBtn" class="primary">下一页 →</button>
         <button id="overviewBtn">全览模式</button>
         <button id="printBtn">导出 16:9 PDF</button>
@@ -161,10 +163,65 @@
       </div>
     </section>
 
-    <!-- Slide 2 -->
-    <section class="slide" data-title="02 痛点与纯LLM幻觉">
+    <!-- Slide 2: Satellite Design Lifecycle & Platform Value -->
+    <section class="slide" data-title="02 卫星设计流程与平台价值">
       <div class="pad">
-        <div class="kicker">02 · Problem Statement</div>
+        <div class="kicker">02 · Spacecraft Design Lifecycle &amp; Where We Fit</div>
+        <h2>一颗卫星是怎么设计出来的？SatDesign Studio 解决哪一环的核心问题？</h2>
+
+        <div class="grid4" style="margin-bottom:14px;">
+          <div class="card" style="border-color:var(--accent);background:rgba(56,189,248,0.06);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong class="mono" style="color:var(--accent);">Phase 0/A</strong><span class="tag green">当前核心主战场</span>
+            </div>
+            <h3>任务论证与总体方案</h3>
+            <p>决定整星 <strong>70–80% 全寿命成本</strong>，核心是轨道-载荷-能源-热控-结构多学科快速闭环权衡。</p>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong class="mono">Phase B (PDR)</strong><span class="tag">下一步演进</span>
+            </div>
+            <h3>初样设计与初步评审</h3>
+            <p>3D 壳有限元、3D 角系数瞬态热控、物理接插件 ICD 与可靠性单点故障审查。</p>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong class="mono">Phase C/D</strong><span class="tag">导出无缝衔接</span>
+            </div>
+            <h3>正样详设、制造与试验</h3>
+            <p>详图加工、TVAC 热真空与振动试验；平台直接导出 STEP / CalculiX / BOM 供下游承接。</p>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong class="mono">Phase E</strong><span class="tag">星历交付</span>
+            </div>
+            <h3>发射入轨与在轨运行</h3>
+            <p>星座组网运维与测控调度；支持直接导出标准 CCSDS <span class="mono">.oem</span> 星历。</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <h3>Phase 0/A 总体设计 6 步强耦合闭环（点击步骤查看：传统卡点 → 平台解法 → 核心优势）</h3>
+            <span class="tag">全链路 &lt;150 ms 闭环</span>
+          </div>
+          <div id="wfSteps" class="wf-grid"></div>
+          <div id="wfDetail" class="grid3"></div>
+        </div>
+
+        <div class="grid4">
+          <div class="card"><h3 style="color:var(--accent);">优势 1 · 零门槛秒级闭环</h3><p>纯 Python 零依赖，多学科方案迭代从“按周计”压缩到 <strong>150 毫秒</strong>。</p></div>
+          <div class="card"><h3 style="color:var(--green);">优势 2 · 真物理抗幻觉</h3><p>全部公式源自 ECSS/Gilmore/SMAD/ITU-R，杜绝大模型拍脑袋凑数。</p></div>
+          <div class="card"><h3 style="color:var(--accent);">优势 3 · 3D 所见即所得</h3><p>8K PBR 构型 + 16×16 连续热云图联动，导出 STEP 与界面完全一致。</p></div>
+          <div class="card"><h3 style="color:var(--amber);">优势 4 · 原生 Agent 生态</h3><p>8 个原子工具无缝接入 DeepSeek Harness，兼顾独立运行与 AI 自主权衡。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" data-title="03 痛点与纯LLM幻觉">
+      <div class="pad">
+        <div class="kicker">03 · Deep Dive: Why Pure LLMs Fail on Physics</div>
         <h2>传统总体流程割裂耗时，而纯大模型直出卫星“全是工程幻觉”</h2>
         <div class="grid2">
           <div class="card">
@@ -191,12 +248,12 @@
       </div>
     </section>
 
-    <!-- Slide 3 -->
-    <section class="slide" data-title="03 受控A/B实测对比">
+    <!-- Slide 4 -->
+    <section class="slide" data-title="04 受控A/B实测对比">
       <div class="pad">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:14px;">
           <div>
-            <div class="kicker">03 · Controlled A/B Evidence</div>
+            <div class="kicker">04 · Controlled A/B Evidence</div>
             <h2 style="margin-bottom:0;">同模型受控对比：接入 SatDesign Studio 后 L4 暴涨 +56.2 分</h2>
           </div>
           <div style="display:flex;gap:6px;">
@@ -214,10 +271,10 @@
       </div>
     </section>
 
-    <!-- Slide 4 -->
-    <section class="slide" data-title="04 航天级物理内核">
+    <!-- Slide 5 -->
+    <section class="slide" data-title="05 航天级物理内核">
       <div class="pad">
-        <div class="kicker">04 · Handbook-Grounded Physics</div>
+        <div class="kicker">05 · Handbook-Grounded Physics</div>
         <h2>全学科严格锚定航天工程手册，零拍脑袋魔数</h2>
         <div class="grid3">
           <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><h3>1. 总体 MDO &amp; 通信链路</h3><span class="tag">ITU-R P.618</span></div><p>全耦合质量/功率/推进/成本闭环；分频段雨衰（X 2.2 / Ku 4.1 / Ka 6.8 dB）与 Ka 独立高速业务；MSIS-00 低/中/高 F10.7 太阳周期阻力；商业 $/W 太阳翼定价。</p></div>
@@ -230,12 +287,12 @@
       </div>
     </section>
 
-    <!-- Slide 5 -->
-    <section class="slide" data-title="05 8K实景与16×16热云图">
+    <!-- Slide 6 -->
+    <section class="slide" data-title="06 8K实景与16×16热云图">
       <div class="pad">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:14px;">
           <div>
-            <div class="kicker">05 · Live 60 FPS Native WebGL</div>
+            <div class="kicker">06 · Live 60 FPS Native WebGL</div>
             <h2 style="margin-bottom:0;">全离线 8K NASA 地球 PBR · 16×16 连续热控 CAE · 3D Walker 星座</h2>
           </div>
           <div style="display:flex;gap:6px;">
@@ -251,10 +308,10 @@
       </div>
     </section>
 
-    <!-- Slide 6 -->
-    <section class="slide" data-title="06 DSH原生插件与8工具">
+    <!-- Slide 7 -->
+    <section class="slide" data-title="07 DSH原生插件与8工具">
       <div class="pad">
-        <div class="kicker">06 · DeepSeek Harness (dsh >= 0.2.0) Plugin</div>
+        <div class="kicker">07 · DeepSeek Harness (dsh >= 0.2.0) Plugin</div>
         <h2>“薄插件壳、厚物理内核”：零 LLM 重复造轮子，8 个学科原子工具即插即用</h2>
         <div class="grid2">
           <div class="card" style="display:flex;flex-direction:column;gap:10px;">
@@ -274,12 +331,12 @@
       </div>
     </section>
 
-    <!-- Slide 7 -->
-    <section class="slide" data-title="07 18颗真星盲测">
+    <!-- Slide 8 -->
+    <section class="slide" data-title="08 18颗真星盲测">
       <div class="pad">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:14px;">
           <div>
-            <div class="kicker">07 · Historical Flight Calibration (SatDesign-Bench L2)</div>
+            <div class="kicker">08 · Historical Flight Calibration (SatDesign-Bench L2)</div>
             <h2 style="margin-bottom:0;">18 颗公开在轨卫星严格 dev / held_out 盲测</h2>
           </div>
           <span class="tag green">留出微纳星 MAPE 43.17%（领先 SMAD 55.33%）</span>
@@ -302,10 +359,10 @@
       </div>
     </section>
 
-    <!-- Slide 8 -->
-    <section class="slide" data-title="08 工程边界与Phase B">
+    <!-- Slide 9 -->
+    <section class="slide" data-title="09 工程边界与Phase B">
       <div class="pad">
-        <div class="kicker">08 · Honest Scope &amp; Phase B Roadmap</div>
+        <div class="kicker">09 · Honest Scope &amp; Phase B Roadmap</div>
         <h2>诚实克制的 Phase 0/A 边界 + 可插拔 Phase B (PDR) 演进蓝图</h2>
         <div class="grid2">
           <div class="card">
@@ -328,10 +385,10 @@
       </div>
     </section>
 
-    <!-- Slide 9 -->
-    <section class="slide" data-title="09 一键部署与双仓库">
+    <!-- Slide 10 -->
+    <section class="slide" data-title="10 一键部署与双仓库">
       <div class="pad">
-        <div class="kicker">09 · 60-Second Deployment &amp; Open-Source Matrix</div>
+        <div class="kicker">10 · 60-Second Deployment &amp; Open-Source Matrix</div>
         <h2>双仓库解耦协同 · 3 种零门槛启动方式</h2>
         <div class="grid3" style="margin-bottom:16px;">
           <div class="card"><h3 style="margin-bottom:8px;">1. 纯 Python 零依赖本地秒开</h3><pre>git clone https://github.com/AstroUpLab/dsh-satdesign-studio.git
@@ -390,6 +447,30 @@ python3 -m satdesign_bench run --adapter baseline_smad</pre></div>
         if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
         if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
       });
+
+      const wfData = [
+        ['01 任务与轨道', '传统需在 STK/GMAT 或 MATLAB 脚本里手动试算倾角、地影、阻力衰减与地面站过境，改一次高度全部重算。', '自动解算 J2 太阳同步倾角、24h RK4（J2–J4 + MSIS-00 F10.7 阻力）与 4 地面站过境，联动 24h 数值 Walker 重访。', '秒级响应轨道变更，彻底杜绝纯大模型无视太阳活动与晨昏轨几何地影的错误。'],
+        ['02 总体 MDO 闭环', '质量、电源、推进、链路与成本分散在 10+ 张 Excel 中人工互相抄数，推进剂增重→结构增重→太阳翼变大的耦合极易失配。', '全耦合 MDO 迭代引擎联动 ITU-R P.618 雨衰（Ka 6.8 dB）、GaAs 太阳翼热降额（0.905）与商业 $/W 报价，150 ms 收敛。', '湿重/干重守恒误差 0.000%，取代人工反复拉齐十几个表格。'],
+        ['03 COTS 选型 & ICD', '人工翻数十份 PDF 手册核对供电母线与高速总线，评审后期才发现飞控配不上高速载荷等致命接口冲突。', '内置 47 件商业/开源 COTS 库（含真实 OreSat/PyCubed STL），自动审计 28V/12V/5V 母线、SpaceWire/LVDS/CAN 与 OBC 端口。', '方案生成瞬间即拦截不兼容 BOM，把接口返工消灭在 Phase 0/A 第 1 天。'],
+        ['04 3D 装星与热/力', '传统必须等结构画完 CAD 才能导 CAE 算温度与基频；一旦热控超温又打回重画，串行耗时按周计。', '自动生成 12 mm 铝蜂窝中隔板分层构型 + 3D A* 线束 + FOV 校核，实时渲染 9 表面 16×16 热云图、24h SOC 与 1D 模态。', '把“构型→热控→电源→结构”从按周串行变为毫秒级实时可视化联动。'],
+        ['05 权衡与商业报价', '传统竞标靠经验拍 2–3 套方案，客户追问“压重到 100 kg 或换霍尔电推会怎样”往往只能会后一周答复。', '通过 DSH 8 个原子工具的 apply_to_workspace=false 无状态扫参，由大模型自主并行对比多套组合并选出帕累托最优解。', 'L4 约束修复与权衡实测 100%（对比纯模型 0%），会议现场分钟级出闭环权衡报告。'],
+        ['06 工业交付导出', '手工整理 CAD、BOM、星历与 Word 论证报告极易出现“图、数、表不一致”，下游 Phase B/C 团队难以直接复用。', '基于单一数据源（MBSE），一键导出所见即所得 STEP AP214、STL、CalculiX .inp、CCSDS .oem、BOM CSV 与论证报告。', '导出的 3D 装配体与界面 100% 一致，无缝衔接下游 CalculiX / SolidWorks / STK 详设。']
+      ];
+      const wfSteps = document.getElementById('wfSteps'), wfDetail = document.getElementById('wfDetail');
+      function showWF(idx) {
+        wfSteps.innerHTML = '';
+        wfData.forEach((w, i) => {
+          const b = document.createElement('button');
+          b.className = i === idx ? 'primary' : '';
+          b.style.fontSize = '11.5px'; b.style.padding = '7px 6px';
+          b.textContent = w[0];
+          b.onclick = () => showWF(i);
+          wfSteps.appendChild(b);
+        });
+        const w = wfData[idx];
+        wfDetail.innerHTML = `<div class="card"><h3 style="color:var(--red);">传统流程痛点</h3><p>${w[1]}</p></div><div class="card"><h3 style="color:var(--accent);">SatDesign Studio 解法</h3><p style="color:#e2e8f0;">${w[2]}</p></div><div class="card"><h3 style="color:var(--green);">量化平台优势</h3><p>${w[3]}</p></div>`;
+      }
+      showWF(0);
 
       const abBox = document.getElementById('abBox');
       const abCfg = {
