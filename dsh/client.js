@@ -78,12 +78,27 @@
       );
     }
 
+    function resolveSidecarHost(configHost) {
+      var pageHost =
+        typeof window !== "undefined" && window.location && window.location.hostname
+          ? window.location.hostname
+          : "127.0.0.1";
+      if (!configHost || configHost === "0.0.0.0" || configHost === "127.0.0.1" || configHost === "localhost") {
+        return pageHost;
+      }
+      return configHost;
+    }
+
     function apply(ctx, config) {
       var cfg = config || {};
-      var host = cfg.host || "127.0.0.1";
+      var host = resolveSidecarHost(cfg.host);
       var port = Number(cfg.port || 8786);
       var autoExpand = cfg.autoExpand !== false;
-      var embedUrl = "http://" + host + ":" + port + "/?embed=dsh";
+      var proto =
+        typeof window !== "undefined" && window.location && window.location.protocol === "https:"
+          ? "https:"
+          : "http:";
+      var embedUrl = proto + "//" + host + ":" + port + "/?embed=dsh";
 
       try {
         if (ctx.sidebarRightTabs && typeof ctx.sidebarRightTabs.register === "function") {
