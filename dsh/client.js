@@ -2,9 +2,10 @@
  * DeepSeek Harness (dsh >= 0.2.0) Browser Client Module for SatDesign Studio.
  *
  * Uses DSH's native `window.__ModuleLoader__.load` contract + `sidebarRightTabs`
- * (`priority: "extension"`, `guide` entry in the Start panel) + `slots` so users
- * can open the live 8K Earth PBR & 16x16 Thermal CAE 3D workbench right alongside
- * the DSH Agent chat with 1 click.
+ * (`priority: "extension"`, `guide` entry in the Start panel) + `sidebarRight`
+ * auto-expand (`openTab("satdesign-3d")` once per mounted session) + `slots` so
+ * the live 8K Earth PBR & 16x16 Thermal CAE 3D workbench opens automatically
+ * alongside the DSH Agent chat.
  */
 (function () {
   function factory(require) {
@@ -21,7 +22,7 @@
 
     var TAB_ID = "dsh-satdesign-studio";
     var TAB_KIND = "satdesign-3d";
-    var inject = ["sidebarRightTabs", "slots"];
+    var inject = ["sidebarRight", "sidebarRightTabs", "slots"];
 
     function SatIcon(props) {
       if (!React || typeof React.createElement !== "function") return null;
@@ -81,6 +82,7 @@
       var cfg = config || {};
       var host = cfg.host || "127.0.0.1";
       var port = Number(cfg.port || 8786);
+      var autoExpand = cfg.autoExpand !== false;
       var embedUrl = "http://" + host + ":" + port + "/?embed=dsh";
 
       try {
@@ -140,6 +142,64 @@
           } else {
             regBody();
             regTitle();
+          }
+        }
+
+        // Politely auto-expand the right sidebar & open `SatDesign 3D` once per mounted session
+        if (
+          autoExpand &&
+          ctx.sidebarRight &&
+          ctx.sidebarRight.mounted &&
+          typeof ctx.sidebarRight.openTab === "function"
+        ) {
+          var openedSessions = new Set();
+          var timers = [];
+
+          var tryOpenForSession = function (sessionId, attempt) {
+            if (!sessionId || openedSessions.has(sessionId)) return;
+            var cur = ctx.sidebarRight.mounted.getSnapshot();
+            if (cur !== sessionId) return;
+            try {
+              // If already expanded with another tab active, still open SatDesign 3D cleanly
+              ctx.sidebarRight.openTab(TAB_KIND);
+              openedSessions.add(sessionId);
+            } catch (_err) {
+              // Session's right-sidebar store may still be committing its first React render
+              if (attempt < 5) {
+                var tid = setTimeout(function () {
+                  tryOpenForSession(sessionId, attempt + 1);
+                }, 220 * (attempt + 1));
+                timers.push(tid);
+              }
+            }
+          };
+
+          var scheduleForCurrent = function () {
+            var sid = ctx.sidebarRight.mounted.getSnapshot();
+            if (!sid || openedSessions.has(sid)) return;
+            var tid = setTimeout(function () {
+              tryOpenForSession(sid, 0);
+            }, 180);
+            timers.push(tid);
+          };
+
+          var setupAutoExpand = function () {
+            var unsub =
+              typeof ctx.sidebarRight.mounted.subscribe === "function"
+                ? ctx.sidebarRight.mounted.subscribe(scheduleForCurrent)
+                : null;
+            scheduleForCurrent();
+            return function () {
+              if (typeof unsub === "function") unsub();
+              for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+              timers.length = 0;
+            };
+          };
+
+          if (typeof ctx.effect === "function") {
+            ctx.effect(setupAutoExpand, "dsh-satdesign-studio.auto-expand");
+          } else {
+            setupAutoExpand();
           }
         }
       } catch (err) {
