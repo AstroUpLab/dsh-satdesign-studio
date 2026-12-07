@@ -1,9 +1,10 @@
 /**
  * DeepSeek Harness (dsh >= 0.2.0) Browser Client Module for SatDesign Studio.
  *
- * Uses DSH's native `window.__ModuleLoader__.load` contract so it works with zero
- * build step and mounts a `SatDesign 3D` tab inside DSH's Right Sidebar (displaying
- * `http://127.0.0.1:8786/?embed=dsh` with 2s auto-sync whenever DSH calls tools).
+ * Uses DSH's native `window.__ModuleLoader__.load` contract + `sidebarRightTabs`
+ * (`priority: "extension"`, `guide` entry in the Start panel) + `slots` so users
+ * can open the live 8K Earth PBR & 16x16 Thermal CAE 3D workbench right alongside
+ * the DSH Agent chat with 1 click.
  */
 (function () {
   function factory(require) {
@@ -18,8 +19,35 @@
       React = null;
     }
 
-    var TAB_ID = "satdesign-3d";
+    var TAB_ID = "dsh-satdesign-studio";
+    var TAB_KIND = "satdesign-3d";
     var inject = ["sidebarRightTabs", "slots"];
+
+    function SatIcon(props) {
+      if (!React || typeof React.createElement !== "function") return null;
+      var size = (props && props.size) || 20;
+      return React.createElement(
+        "svg",
+        {
+          width: size,
+          height: size,
+          viewBox: "0 0 24 24",
+          fill: "none",
+          stroke: "currentColor",
+          strokeWidth: "1.8",
+          strokeLinecap: "round",
+          strokeLinejoin: "round",
+          style: { color: "#38bdf8" },
+        },
+        React.createElement("rect", { x: "9", y: "9", width: "6", height: "6", rx: "1" }),
+        React.createElement("rect", { x: "2", y: "10", width: "5", height: "4", rx: "0.5" }),
+        React.createElement("rect", { x: "17", y: "10", width: "5", height: "4", rx: "0.5" }),
+        React.createElement("line", { x1: "7", y1: "12", x2: "9", y2: "12" }),
+        React.createElement("line", { x1: "15", y1: "12", x2: "17", y2: "12" }),
+        React.createElement("path", { d: "M12 15v3" }),
+        React.createElement("path", { d: "M9.5 19.5a3.5 3.5 0 0 0 5 0" })
+      );
+    }
 
     function makeIframeElement(url) {
       if (!React || typeof React.createElement !== "function") return null;
@@ -60,13 +88,26 @@
           var regType = function () {
             return ctx.sidebarRightTabs.register({
               id: TAB_ID,
-              kind: "plugin",
+              kind: TAB_KIND,
               multiple: false,
-              priority: "plugin",
+              priority: "extension",
+              keepMounted: true,
               title: function () {
                 return "SatDesign 3D";
               },
-              keepMounted: true,
+              guide: [
+                {
+                  id: "open",
+                  order: 25,
+                  title: function () {
+                    return "SatDesign 3D";
+                  },
+                  description: function () {
+                    return "Open live 8K Earth PBR & 16×16 Thermal CAE spacecraft workbench";
+                  },
+                  icon: SatIcon,
+                },
+              ],
             });
           };
           if (typeof ctx.effect === "function") {
@@ -81,7 +122,7 @@
             return makeIframeElement(embedUrl);
           };
           var TitleComponent = function () {
-            return React.createElement("span", null, "🛰️ SatDesign 3D");
+            return React.createElement("span", null, "SatDesign 3D");
           };
           var regBody = function () {
             return ctx.slots.inject("sidebar.right.pane.tab", function () {
