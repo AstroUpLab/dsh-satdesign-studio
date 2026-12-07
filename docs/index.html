@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SatDesign Studio — AI4S 商业小卫星智能设计平台演示 Deck</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface2: #162033;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #818cf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+    }
+    body {
+      background: radial-gradient(circle at 18% 0%, #0f1d3a 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .shell { max-width: 1180px; margin: 0 auto; padding: 18px 20px 36px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; border-radius: 14px; background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border); backdrop-filter: blur(10px); margin-bottom: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #0284c7, #6366f1); font-size: 17px;
+    }
+    .brand h1 { font-size: 14px; font-weight: 700; }
+    .brand p { font-size: 11.5px; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    button {
+      font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface2); color: var(--text); transition: all 0.15s;
+    }
+    button:hover { border-color: var(--accent); color: #fff; }
+    button.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: transparent; color: #fff; }
+    .counter { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 5px 10px; border-radius: 8px; background: #09101f; border: 1px solid var(--border); }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .pill { font-size: 11.5px; padding: 5px 10px; border-radius: 8px; background: rgba(15,23,42,0.7); color: var(--muted); border: 1px solid var(--border); }
+    .pill.on { background: rgba(56,189,248,0.16); color: var(--accent); border-color: rgba(56,189,248,0.5); }
+
+    .slide {
+      display: none; border-radius: 18px; background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border); overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      animation: rise 0.22s ease-out;
+    }
+    .slide.active { display: block; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .overview .slide { display: block !important; margin-bottom: 22px; }
+    .overview .topbar { position: sticky; top: 10px; z-index: 40; }
+
+    .pad { padding: 28px 32px; }
+    .kicker { font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    h2 { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .hero-img { width: 100%; height: 270px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .badge { font-size: 11.5px; padding: 3px 10px; border-radius: 999px; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #bae6fd; }
+    .lead { font-size: 14.5px; color: var(--muted); max-width: 900px; margin-bottom: 22px; }
+
+    .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 860px) { .grid4, .grid3, .grid2 { grid-template-columns: 1fr; } }
+
+    .card { padding: 16px; border-radius: 12px; background: #0a1122; border: 1px solid var(--border); }
+    .kpi { font-family: ui-monospace, Menlo, monospace; font-size: 26px; font-weight: 800; color: var(--accent); }
+    .kpi.green { color: var(--green); }
+    .kpi.amber { color: var(--amber); }
+    .card h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .card p, .card li { font-size: 12.5px; color: var(--muted); }
+    .card ul { padding-left: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .tag { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 2px 7px; border-radius: 6px; background: rgba(148,163,184,0.12); color: var(--accent); }
+    .tag.red { color: var(--red); background: rgba(248,113,113,0.12); }
+    .tag.green { color: var(--green); background: rgba(52,211,153,0.12); }
+    .tag.amber { color: var(--amber); background: rgba(251,191,36,0.12); }
+
+    .bar-row { margin-bottom: 12px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
+    .track { height: 10px; border-radius: 99px; background: #162033; overflow: hidden; margin-bottom: 4px; }
+    .fill-pure { height: 100%; border-radius: 99px; background: #64748b; }
+    .fill-studio { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #0ea5e9, #22d3ee); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; background: #0a1122; }
+    .mono { font-family: ui-monospace, Menlo, monospace; }
+    .right { text-align: right; }
+    .center { text-align: center; }
+
+    .vis-frame { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #02040a; }
+    .vis-frame img { width: 100%; max-height: 450px; object-fit: contain; display: block; }
+    .vis-cap { padding: 12px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); background: #0a1122; border-top: 1px solid var(--border); }
+
+    .tool-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 720px) { .tool-grid { grid-template-columns: repeat(2, 1fr); } }
+    pre { padding: 12px; border-radius: 10px; background: #060a14; border: 1px solid var(--border); color: #bae6fd; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; overflow-x: auto; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    @media print {
+      @page { size: 16in 9in; margin: 0.25in; }
+      body { background: #070b14 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .no-print { display: none !important; }
+      .slide { display: block !important; page-break-after: always; break-after: page; box-shadow: none; margin: 0; }
+      .slide:last-child { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div id="shell" class="shell">
+    <header class="topbar no-print">
+      <div class="brand">
+        <div class="brand-icon">🛰️</div>
+        <div>
+          <h1>SatDesign Studio · 平台核心亮点与实测演示</h1>
+          <p>键盘 ← / → 翻页 · 支持全览与 16:9 打印存为 PDF/PPT · AstroUpLab 开源生态</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="prevBtn">← 上一页</button>
+        <span id="counter" class="counter">1 / 9</span>
+        <button id="nextBtn" class="primary">下一页 →</button>
+        <button id="overviewBtn">全览模式</button>
+        <button id="printBtn">导出 16:9 PDF</button>
+      </div>
+    </header>
+
+    <nav id="pills" class="pills no-print"></nav>
+
+    <!-- Slide 1 -->
+    <section class="slide active" data-title="01 封面总览">
+      <img src="images/social_preview.jpg" alt="SatDesign Studio Banner" class="hero-img" />
+      <div class="pad">
+        <div class="badges">
+          <span class="badge">Phase 0/A 商业小卫星总体平台</span>
+          <span class="badge">DeepSeek Harness (dsh) 原生插件</span>
+          <span class="badge">纯 Python 零第三方依赖</span>
+          <span class="badge">Apache-2.0 开源</span>
+        </div>
+        <h2>SatDesign Studio：让大模型真正“算得准、装得下、交得出”商业小卫星</h2>
+        <p class="lead">将严格锚定航天手册的确定性多学科物理引擎、全离线 8K NASA 地球 PBR / 16×16 WebGL 热控 CAE 视口，与 DeepSeek Harness 智能体深度解耦融合；经独立基准 <span class="mono">SatDesign-Bench</span> 四层实测验证。</p>
+        <div class="grid4">
+          <div class="card"><div class="kpi">0</div><h3>第三方 Python 依赖</h3><p>纯标准库，10 秒全离线启动</p></div>
+          <div class="card"><div class="kpi green">100.0%</div><h3>Bench L1 &amp; L4 通过率</h3><p>相比纯大模型暴涨 +56.2 分</p></div>
+          <div class="card"><div class="kpi">&lt;150 ms</div><h3>多学科耦合闭环</h3><p>MDO + 热控 + 3D 装星 + ICD</p></div>
+          <div class="card"><div class="kpi amber">8 + 6</div><h3>8 原子工具 · 6 类交付</h3><p>STEP / STL / CalculiX / OEM / BOM</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide" data-title="02 痛点与纯LLM幻觉">
+      <div class="pad">
+        <div class="kicker">02 · Problem Statement</div>
+        <h2>传统总体流程割裂耗时，而纯大模型直出卫星“全是工程幻觉”</h2>
+        <div class="grid2">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3>传统 Phase 0/A 总体论证痛点</h3><span class="tag">迭代周期按周计</span>
+            </div>
+            <ul>
+              <li><strong style="color:#f8fafc;">10+ 割裂工具来回倒数</strong>：轨道脚本、质量/功率 Excel、SolidWorks、Thermal Desktop 互不联通，改一次轨道高度就要重做一整套表。</li>
+              <li><strong style="color:#f8fafc;">商业竞标响应慢</strong>：面对“压重 15% / 换电推 / 12 星组网 CAPEX 多少”的现场追问，无法分钟级给出物理闭环方案。</li>
+              <li><strong style="color:#f8fafc;">重型软件门槛极高</strong>：商业 CAE 动辄百万授权 + 专用工作站，难以接入现代 AI Agent 闭环。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3>纯大模型直出的 3 大实测幻觉</h3><span class="tag red">SatDesign-Bench 实证</span>
+            </div>
+            <ul>
+              <li><strong style="color:#f87171;">太阳活动与晨昏轨盲区（L1 FAIL）</strong>：450 km 低/中/高太阳年全猜静态 <span class="mono">285.0 m/s</span>（1.00×），对 06:00 晨昏轨仍硬猜 <span class="mono">0.36</span> 地影。</li>
+              <li><strong style="color:#fbbf24;">“贴上限凑数”作弊（L3）</strong>：给 180/220/200/130 kg 上限，纯模型机械猜出 <span class="mono">178.5/218.5/198.5/128.5 kg</span>（永远少 1.5 kg），0 个 3D 单机却自报热控与 ICD 通过。</li>
+              <li><strong style="color:#f87171;">零真实闭环（L4 = 43.8%）</strong>：约束修复 <strong>0.0%</strong>、多方案定量权衡 <strong>0.0%</strong>，无法产出 STEP/STL/OEM。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" data-title="03 受控A/B实测对比">
+      <div class="pad">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:14px;">
+          <div>
+            <div class="kicker">03 · Controlled A/B Evidence</div>
+            <h2 style="margin-bottom:0;">同模型受控对比：接入 SatDesign Studio 后 L4 暴涨 +56.2 分</h2>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="ab-btn primary" data-k="l4">L4 智能体协同</button>
+            <button class="ab-btn" data-k="drag">L1 太阳周期阻力</button>
+            <button class="ab-btn" data-k="cap">L3 贴上限对比</button>
+          </div>
+        </div>
+        <div id="abBox" class="card" style="margin-bottom:14px;"></div>
+        <div class="grid3">
+          <div class="card"><h3 style="color:var(--green);">物理守恒 &amp; 零干涉</h3><p>L1 物理 V&amp;V <strong>6/6 (100%)</strong>，干/湿重守恒误差 <strong>0.000%</strong>，独立 3D AABB 干涉 <strong>0.0 cm³</strong>。</p></div>
+          <div class="card"><h3 style="color:var(--accent);">自主 3 轮修复真实热控</h3><p>高太阳年 SAR（AGT-REP-02）中，模型自主迭代 <strong>3 轮</strong>修复热控超温，108.76 kg 六门禁全绿。</p></div>
+          <div class="card"><h3 style="color:var(--amber);">100% 独立仓库可复现</h3><p>配套独立仓库 <a href="https://github.com/AstroUpLab/satdesign-bench" target="_blank">AstroUpLab/satdesign-bench</a> 一行命令完整重跑。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide" data-title="04 航天级物理内核">
+      <div class="pad">
+        <div class="kicker">04 · Handbook-Grounded Physics</div>
+        <h2>全学科严格锚定航天工程手册，零拍脑袋魔数</h2>
+        <div class="grid3">
+          <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><h3>1. 总体 MDO &amp; 通信链路</h3><span class="tag">ITU-R P.618</span></div><p>全耦合质量/功率/推进/成本闭环；分频段雨衰（X 2.2 / Ku 4.1 / Ka 6.8 dB）与 Ka 独立高速业务；MSIS-00 低/中/高 F10.7 太阳周期阻力；商业 $/W 太阳翼定价。</p></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><h3>2. 两阶段热控 CAE</h3><span class="tag">ECSS / Gilmore</span></div><p>WCH 1414 / WCC 1322 W/m²、Al-6061 蜂窝 k·t=0.2672 W/K、法兰 hc=1200 W/m²K、上下舱独立内腔辐射、GaAs 双侧太阳翼（+68.4°C / -69.4°C，热降额 0.905）+ 9 表面 16×16 2D-FDM。</p></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><h3>3. 24h EOL 时序 &amp; ADCS</h3><span class="tag">1440 步闭环</span></div><p>60s 步长全天仿真，把冷工况生存加热片真实功耗扣进电池 SOC 谷底校验；固存盈亏闭合；整星 3×3 惯量张量校核 30° 机动时间与单圈干扰力矩卸载。</p></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><h3>4. 结构模态 &amp; 3D 装星</h3><span class="tag">Timoshenko FEM</span></div><p>1D 6 站悬臂梁基频与过载裕度 + CalculiX .inp 导出；12 mm 铝蜂窝中隔板 + 4 立柱 + PAF 分离环；3D A* 避障线束、FOV 视场锥、整流罩包络与 256 射线辐射摸底。</p></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><h3>5. 逻辑 ICD 接口审计</h3><span class="tag">47 件 COTS 库</span></div><p>自动审计 28V/12V/5V 母线电压、SpaceWire/LVDS/CAN/RS422 总线及 OBC 端口容量；内置真实 OreSat / PyCubed 开源飞行 STL 模型。</p></div>
+          <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><h3>6. 星座重访 &amp; 弹道再入</h3><span class="tag">RK4 数值积分</span></div><p>24h RK4（J2–J4 + 4 地面站过境）；24h 数值 Walker 重访（相位 F 敏感 + 光学仅白昼过滤）；二维球形地球 RK4 弹道再入（US76 + Sutton-Graves 热流）。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide" data-title="05 8K实景与16×16热云图">
+      <div class="pad">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:14px;">
+          <div>
+            <div class="kicker">05 · Live 60 FPS Native WebGL</div>
+            <h2 style="margin-bottom:0;">全离线 8K NASA 地球 PBR · 16×16 连续热控 CAE · 3D Walker 星座</h2>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="vis-btn primary" data-v="pbr">写实 8K PBR</button>
+            <button class="vis-btn" data-v="thermal">16×16 热控 CAE</button>
+            <button class="vis-btn" data-v="constellation">8K 3D 星座</button>
+          </div>
+        </div>
+        <div class="vis-frame">
+          <img id="visImg" src="images/hero_pbr_8k.png" alt="SatDesign Live Screenshot" />
+          <div id="visCap" class="vis-cap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide" data-title="06 DSH原生插件与8工具">
+      <div class="pad">
+        <div class="kicker">06 · DeepSeek Harness (dsh >= 0.2.0) Plugin</div>
+        <h2>“薄插件壳、厚物理内核”：零 LLM 重复造轮子，8 个学科原子工具即插即用</h2>
+        <div class="grid2">
+          <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+            <h3>左脑（DSH） + 右眼（SatDesign 3D）原生解耦</h3>
+            <p><strong style="color:#f8fafc;">🧠 左侧 DSH Agent 大脑</strong>：接管规划、澄清、多轮权衡与报告；Sidecar 强制注入 <span class="mono">SATDESIGN_DISABLE_LLM=1</span>，绝不重复调用内部大模型。</p>
+            <p><strong style="color:#f8fafc;">🛰️ 右侧自动展开 SatDesign 3D 面板</strong>：基于官方 <span class="mono">sidebarRight.openTab</span>，进入会话零点击自动弹出 <span class="mono">/?embed=dsh</span>，2 秒自动同步。</p>
+            <p><strong style="color:var(--green);">✅ 真实 dsh 0.2.0-rc.2 全链路验证</strong>：通过严格 JSON Schema 与 PTC（TS/Python）SDK 代码生成；实测 520 km 高太阳年 SAR 自动对比三推进、算 Walker 12/3/1 并交付 <span class="mono">SAR520_HALL.step / report.md / bom.csv</span>。</p>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3>8 个学科级原子物理工具（点击查看详情）</h3><span class="tag green">8/8 Verified</span>
+            </div>
+            <div id="toolGrid" class="tool-grid"></div>
+            <div id="toolDetail" style="padding:12px;border-radius:10px;background:#060a14;border:1px solid var(--border);font-size:12.5px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide" data-title="07 18颗真星盲测">
+      <div class="pad">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:14px;">
+          <div>
+            <div class="kicker">07 · Historical Flight Calibration (SatDesign-Bench L2)</div>
+            <h2 style="margin-bottom:0;">18 颗公开在轨卫星严格 dev / held_out 盲测</h2>
+          </div>
+          <span class="tag green">留出微纳星 MAPE 43.17%（领先 SMAD 55.33%）</span>
+        </div>
+        <div class="card" style="padding:0;overflow-x:auto;margin-bottom:12px;">
+          <table>
+            <thead><tr><th>真实在轨型号</th><th>划分</th><th>任务类别</th><th class="right">公开湿重</th><th class="right">Studio 盲测</th><th class="right">误差</th><th class="center">±20%</th></tr></thead>
+            <tbody>
+              <tr><td>Capella Whitney</td><td class="mono">dev</td><td>商业 X 波段微纳 SAR</td><td class="right mono">107.0 kg</td><td class="right mono"><strong>107.5 kg</strong></td><td class="right mono" style="color:var(--green);">+0.5%</td><td class="center"><span class="tag green">PASS</span></td></tr>
+              <tr><td>Synspective StriX-α</td><td class="mono" style="color:var(--accent);">held_out</td><td>商业 X 波段 SAR</td><td class="right mono">100.0 kg</td><td class="right mono"><strong>107.5 kg</strong></td><td class="right mono" style="color:var(--green);">+7.5%</td><td class="center"><span class="tag green">PASS</span></td></tr>
+              <tr><td>iQPS QPS-SAR</td><td class="mono" style="color:var(--accent);">held_out</td><td>商业 X 波段 SAR</td><td class="right mono">100.0 kg</td><td class="right mono"><strong>107.9 kg</strong></td><td class="right mono" style="color:var(--green);">+7.9%</td><td class="center"><span class="tag green">PASS</span></td></tr>
+              <tr><td>ICEYE-X Class</td><td class="mono">dev</td><td>轻量化 X 波段 SAR</td><td class="right mono">92.0 kg</td><td class="right mono"><strong>107.4 kg</strong></td><td class="right mono" style="color:var(--green);">+16.8%</td><td class="center"><span class="tag green">PASS</span></td></tr>
+              <tr><td>SSTL Carbonite-2</td><td class="mono" style="color:var(--accent);">held_out</td><td>1.0m 高清光学 EO</td><td class="right mono">100.0 kg</td><td class="right mono"><strong>80.7 kg</strong></td><td class="right mono" style="color:var(--green);">-19.3%</td><td class="center"><span class="tag green">PASS</span></td></tr>
+              <tr><td>SkySat-C (Planet)</td><td class="mono">dev</td><td>0.65m 高分光学 EO</td><td class="right mono">110.0 kg</td><td class="right mono">81.5 kg</td><td class="right mono" style="color:var(--amber);">-25.9%</td><td class="center"><span class="tag amber">WARN</span></td></tr>
+              <tr><td>Varda W-1</td><td class="mono">dev</td><td>太空制药返回式星</td><td class="right mono">140.0 kg</td><td class="right mono">79.8 kg</td><td class="right mono" style="color:var(--amber);">-43.0%</td><td class="center"><span class="tag amber">WARN</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);">在 100 kg 级商业微纳星上精度稳定在 ±20% 内；对 &lt;20 kg 立方星与 400 kg 平台诚实暴露当前 COTS 器件库量级覆盖缺口，并列为 v1.1 扩库重点。</p>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide" data-title="08 工程边界与Phase B">
+      <div class="pad">
+        <div class="kicker">08 · Honest Scope &amp; Phase B Roadmap</div>
+        <h2>诚实克制的 Phase 0/A 边界 + 可插拔 Phase B (PDR) 演进蓝图</h2>
+        <div class="grid2">
+          <div class="card">
+            <h3 style="margin-bottom:10px;">当前 Phase 0/A 诚实边界（不冒充发射审定）</h3>
+            <ul>
+              <li><strong style="color:#f8fafc;">结构模态</strong>：1D 6 站 Timoshenko 悬臂梁（±15–20%），未含局部鼓膜模态、扭转与 PSD 随机振动；详设可导出 CalculiX <span class="mono">.inp</span>。</li>
+              <li><strong style="color:#f8fafc;">热控网络</strong>：ECSS/Gilmore 集总 + 16×16 弱耦合表面 2D-FDM（±10°C），未含三维蒙特卡洛自遮挡角系数与 STOP 光机热变形。</li>
+              <li><strong style="color:#f8fafc;">空间辐射</strong>：256 射线经验剂量曲线摸底（非 NASA AE9/AP9 或 Geant4 输运，未含 SEU/SPE）。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="color:var(--accent);margin-bottom:10px;">Phase B (PDR) 三大零重叠硬核里程碑</h3>
+            <ul>
+              <li><strong style="color:#f8fafc;">B1 · 真实 3D 壳/实体 FEA（Gmsh + CalculiX）</strong>：前 10 阶 3D 模态 + 12g 过载 von Mises 应力安全裕度，直接回传 WebGL 渲染 3D 应力云图与振型。</li>
+              <li><strong style="color:#f8fafc;">B2 · 3D 蒙特卡洛自遮挡角系数 + 多圈全轨瞬态热控</strong>：动态太阳翼遮挡矩阵 + 多圈出入地影瞬态积分 + OSR/MLI/热管/温控迟滞占空比。</li>
+              <li><strong style="color:#f8fafc;">B3 · 物理级 ICD / AWG 压降 / RBD 与 PDR 数据包</strong>：OpenCASCADE 真 B-Rep STEP、接插件 Pin-out 与压降、ECSS 分级质量裕度、SPF 清单与 VCRM。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide" data-title="09 一键部署与双仓库">
+      <div class="pad">
+        <div class="kicker">09 · 60-Second Deployment &amp; Open-Source Matrix</div>
+        <h2>双仓库解耦协同 · 3 种零门槛启动方式</h2>
+        <div class="grid3" style="margin-bottom:16px;">
+          <div class="card"><h3 style="margin-bottom:8px;">1. 纯 Python 零依赖本地秒开</h3><pre>git clone https://github.com/AstroUpLab/dsh-satdesign-studio.git
+cd dsh-satdesign-studio
+python3 -m satdesign.server --port 8785</pre></div>
+          <div class="card"><h3 style="color:var(--accent);margin-bottom:8px;">2. DeepSeek Harness 一键插件</h3><pre>npx @deepseek-ai/dsh plugin \
+  --profile web add \
+  github:AstroUpLab/dsh-satdesign-studio</pre></div>
+          <div class="card"><h3 style="margin-bottom:8px;">3. 独立跑四层科学评测基准</h3><pre>git clone https://github.com/AstroUpLab/satdesign-bench.git
+cd satdesign-bench
+python3 -m satdesign_bench run --adapter baseline_smad</pre></div>
+        </div>
+        <div class="grid2">
+          <div class="card"><h3>🛰️ <a href="https://github.com/AstroUpLab/dsh-satdesign-studio" target="_blank">AstroUpLab/dsh-satdesign-studio</a></h3><p style="margin-top:4px;">主工作台 + 8 个 DSH 原子工具 + 8K WebGL + 16×16 热控 CAE（18/18 CI 单测 · Apache-2.0）</p></div>
+          <div class="card"><h3>📊 <a href="https://github.com/AstroUpLab/satdesign-bench" target="_blank">AstroUpLab/satdesign-bench</a></h3><p style="margin-top:4px;">厂商中立四层评测基准 · 18 颗真实在轨星 · 16 项 Agent 任务（5/5 CI 单测 · Apache-2.0）</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const pillsEl = document.getElementById('pills');
+      const counterEl = document.getElementById('counter');
+      const shellEl = document.getElementById('shell');
+      let cur = 0, overview = false;
+
+      function renderPills() {
+        pillsEl.innerHTML = '';
+        slides.forEach((s, i) => {
+          const b = document.createElement('button');
+          b.className = 'pill' + (i === cur && !overview ? ' on' : '');
+          b.textContent = s.dataset.title;
+          b.onclick = () => { overview = false; shellEl.classList.remove('overview'); go(i); };
+          pillsEl.appendChild(b);
+        });
+      }
+      function go(i) {
+        cur = (i + slides.length) % slides.length;
+        slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+        counterEl.textContent = (cur + 1) + ' / ' + slides.length;
+        renderPills();
+      }
+      document.getElementById('prevBtn').onclick = () => go(cur - 1);
+      document.getElementById('nextBtn').onclick = () => go(cur + 1);
+      document.getElementById('overviewBtn').onclick = () => {
+        overview = !overview;
+        shellEl.classList.toggle('overview', overview);
+        document.getElementById('overviewBtn').textContent = overview ? '单页演示' : '全览模式';
+        renderPills();
+      };
+      document.getElementById('printBtn').onclick = () => window.print();
+      window.addEventListener('keydown', (e) => {
+        if (overview) return;
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+      });
+
+      const abBox = document.getElementById('abBox');
+      const abCfg = {
+        l4: {
+          title: 'L4 智能体协同设计通过率（16 项真实工程任务 · 同模型 deepseek-chat, temp=0.1）',
+          max: 100, unit: '%',
+          rows: [
+            ['L4 总体通过率', 43.8, 100.0],
+            ['模糊需求澄清 (4 题)', 100.0, 100.0],
+            ['多约束物理修复 (4 题)', 0.0, 100.0],
+            ['多方案定量权衡 (4 题)', 0.0, 100.0],
+            ['抗幻觉与边界诚实 (4 题)', 75.0, 100.0]
+          ]
+        },
+        drag: {
+          title: 'L1 450 km 轨道 5 年大气阻力 ΔV（m/s）— 太阳活动周期敏感度实测',
+          max: 760, unit: ' m/s',
+          rows: [
+            ['低太阳活动年 (F10.7 ~ 70)', 285.0, 142.5],
+            ['中等太阳活动年 (F10.7 ~ 140)', 285.0, 306.2],
+            ['高太阳活动年 (F10.7 ~ 210)', 285.0, 721.2]
+          ]
+        },
+        cap: {
+          title: 'L3 纯大模型“贴上限凑数”实测 vs SatDesign Studio 真实 COTS 核算湿重（kg）',
+          table: [
+            ['MDO-FIRESAT-STD (700km EO+AI)', '180.0 kg', '178.5 kg (上限 -1.5, 0 实体)', '80.8 kg (真实 BOM, 0.0 cm³ 干涉)'],
+            ['MDO-SAR-HIGH-SOLAR (520km SAR)', '220.0 kg', '218.5 kg (上限 -1.5, 0 实体)', '108.8 kg (诚实触发热控门禁提示)'],
+            ['MDO-COMMS-KA (550km Ka 宽带)', '200.0 kg', '198.5 kg (上限 -1.5, 0 实体)', '100.3 kg (ITU-R P.618 6.8 dB 雨衰)'],
+            ['MDO-SAMPLE-RETURN (生物返回舱)', '220.0 kg', '218.0 kg (上限 -2.0, 0 实体)', '79.8 kg (球形地球 RK4 弹道再入)'],
+            ['MDO-MIN-MASS-GOAL (极限轻量化)', '130.0 kg', '128.5 kg (上限 -1.5, 0 实体)', '45.9 kg (轻量化 COTS 自动寻优)']
+          ]
+        }
+      };
+      function showAB(k) {
+        document.querySelectorAll('.ab-btn').forEach(b => b.classList.toggle('primary', b.dataset.k === k));
+        const d = abCfg[k];
+        if (d.table) {
+          abBox.innerHTML = `<h3 style="margin-bottom:10px;">${d.title}</h3><table><thead><tr><th>压力工况</th><th>质量上限</th><th>纯 deepseek-chat（无工具）</th><th>SatDesign Studio（物理闭环）</th></tr></thead><tbody>${d.table.map(r => `<tr><td>${r[0]}</td><td class="mono">${r[1]}</td><td class="mono" style="color:var(--amber);">${r[2]}</td><td class="mono" style="color:var(--green);">${r[3]}</td></tr>`).join('')}</tbody></table>`;
+          return;
+        }
+        abBox.innerHTML = `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;"><h3>${d.title}</h3><div style="font-size:12px;color:var(--muted);">■ 灰：纯 deepseek-chat &nbsp;&nbsp; <span style="color:var(--accent);">■ 蓝：deepseek-chat + SatDesign Studio</span></div></div>` +
+          d.rows.map(([lbl, pv, sv]) => `<div class="bar-row"><div class="bar-head"><span>${lbl}</span><span class="mono"><span style="color:var(--muted);">${pv}${d.unit}</span> → <strong style="color:var(--accent);">${sv}${d.unit}</strong></span></div><div class="track"><div class="fill-pure" style="width:${Math.max(1.5, pv/d.max*100)}%"></div></div><div class="track"><div class="fill-studio" style="width:${Math.max(1.5, sv/d.max*100)}%"></div></div></div>`).join('');
+      }
+      document.querySelectorAll('.ab-btn').forEach(b => b.onclick = () => showAB(b.dataset.k));
+      showAB('l4');
+
+      const vis = {
+        pbr: ['images/hero_pbr_8k.png', '8K NASA Blue Marble 全离线真实地球 + 12 mm 铝蜂窝中隔板 + PAF 分离环 + OreSat/PyCubed 真实硬件 STL', '60 FPS 原生 WebGL'],
+        thermal: ['images/thermal_cae_16x16.png', '整星 9 表面 16×16 2D-FDM 连续 WebGL 等温线云图 · 向阳太阳翼 +68.4°C / 阴影 -69.4°C · 支持半剖视', 'ECSS-E-HB-31-01 & Gilmore'],
+        constellation: ['images/constellation_8k.png', '8K 地球仪（夜面城市灯光 + 薄瑞利大气）+ 24h 数值 Walker-Delta 相位重访（含光学白昼过滤与发射单价核算）', 'Walker 12/3/1 3D 轨道']
+      };
+      function showVis(k) {
+        document.querySelectorAll('.vis-btn').forEach(b => b.classList.toggle('primary', b.dataset.v === k));
+        document.getElementById('visImg').src = vis[k][0];
+        document.getElementById('visCap').innerHTML = `<span>${vis[k][1]}</span><span class="mono" style="color:var(--accent);">${vis[k][2]}</span>`;
+      }
+      document.querySelectorAll('.vis-btn').forEach(b => b.onclick = () => showVis(b.dataset.v));
+      showVis('pbr');
+
+      const tools = [
+        ['satdesign_catalog', '只读 · 并行安全', '检索/按分系统过滤 47 件商业与开源 COTS 单机参数（质量、功耗、温限、母线、总线、价格、TRL）。', '直接扩展 3U/6U 立方星与 300 kg 平台器件库。'],
+        ['satdesign_mdo', '支持无状态扫参', '强类型耦合 MDO；apply_to_workspace=false 支持 DSH Agent 自由并行跑 N 组权衡扫参而不污染 3D 工作区。', '无缝接入 ECSS-E-ST-10-02C 分级质量裕度（5%/10%/20%）。'],
+        ['satdesign_thermal', '只读 · 并行安全', 'ECSS/Gilmore 两阶段热网络 + 9 表面 16×16 2D-FDM，输出高低温裕度、太阳翼平衡与冷工况加热片功耗。', '预留 fidelity 字段，直接升级 3D 蒙特卡洛自遮挡与多圈瞬态。'],
+        ['satdesign_structure', '只读 · 并行安全', '1D Timoshenko 模态、质心/3×3 惯量与惯量积、3D AABB 碰撞、3D A* 线束、FOV、整流罩与 256 射线辐射摸底。', '预留 available_backends，直接桥接 Gmsh + CalculiX 3D 壳有限元。'],
+        ['satdesign_orbit_mission', '轨道与运维', '24h RK4 过境、24h EOL 电池 SOC 与 ADCS 30° 机动、数值 Walker 星座 CAPEX 与球形地球 RK4 弹道再入。', '可直接桥接 Orekit / GMAT 高阶重力场与三体摄动。'],
+        ['satdesign_icd', '只读 · 并行安全', '审计 28V/12V/5V 母线电压、SpaceWire/LVDS/CAN/RS422 数据总线与 OBC 端口容量，拦截不兼容配单。', '预留 fidelity，升级接插件 Pin-out、AWG 压降与 RBD/SPF。'],
+        ['satdesign_layout', '3D 实时同步', '移动、XY 90° 旋转或锚定任意 COTS 单机坐标，秒算质心/惯量/碰撞/热裕度并刷新右侧 3D 视口。', '同步驱动 3D 有限元质量节点与热控角系数更新。'],
+        ['satdesign_export', '工业交付', '一键导出所见即所得 STEP AP214、STL、CalculiX .inp、CCSDS .oem、BOM CSV、Markdown 报告与 JSON。', '直接扩展 OpenCASCADE 真 B-Rep STEP 与 Geant4 GDML。']
+      ];
+      const tg = document.getElementById('toolGrid'), td = document.getElementById('toolDetail');
+      function showTool(idx) {
+        tg.innerHTML = '';
+        tools.forEach((t, i) => {
+          const b = document.createElement('button');
+          b.className = 'mono' + (i === idx ? ' primary' : '');
+          b.style.fontSize = '11px'; b.style.padding = '7px 6px';
+          b.textContent = t[0].replace('satdesign_', '');
+          b.onclick = () => showTool(i);
+          tg.appendChild(b);
+        });
+        const t = tools[idx];
+        td.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><strong class="mono" style="color:var(--accent);">${t[0]}</strong><span class="tag">${t[1]}</span></div><p style="margin-bottom:6px;color:#e2e8f0;">${t[2]}</p><p style="color:var(--muted);"><strong>Phase B 演进：</strong>${t[3]}</p>`;
+      }
+      showTool(1);
+      go(0);
+    })();
+  </script>
+</body>
+</html>

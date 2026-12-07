@@ -296,6 +296,18 @@ class SatDesignHandler(BaseHTTPRequestHandler):
         if path == "/" or path == "/index.html":
             self._send_file(WEB_DIR / "index.html", "text/html; charset=utf-8")
             return
+        if path == "/showcase" or path == "/showcase/":
+            self._send_file(ROOT_DIR / "docs" / "index.html", "text/html; charset=utf-8")
+            return
+        if path.startswith("/showcase/images/") or path.startswith("/images/"):
+            fname = path.rsplit("/", 1)[-1]
+            if "/" not in fname and "\\" not in fname and ".." not in fname:
+                img_fp = ROOT_DIR / "docs" / "images" / fname
+                if img_fp.is_file():
+                    mime = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml"}.get(img_fp.suffix.lower())
+                    if mime:
+                        self._send_file(img_fp, mime)
+                        return
         if path == "/styles.css":
             self._send_file(WEB_DIR / "styles.css", "text/css; charset=utf-8")
             return
