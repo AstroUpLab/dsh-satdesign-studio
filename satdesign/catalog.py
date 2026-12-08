@@ -203,6 +203,84 @@ class COTSCatalog:
     def by_subsystem(self, subsystem: str) -> List[ComponentSpec]:
         return [c for c in self.components if c.subsystem == subsystem]
 
+    @staticmethod
+    def _infer_bus_class(req: MissionRequirements) -> str:
+        """Infer spacecraft bus scale strictly from mission RFP mass-class envelope."""
+        if req.max_wet_mass_kg <= 30.0 and not req.sample_return and req.mission_type != "sar":
+            return "cubesat"
+        if req.max_wet_mass_kg >= 350.0 and not req.sample_return:
+            return "smallsat"
+        return "microsat"
+
+    @staticmethod
+    def _filter_bus_class(candidates: List[ComponentSpec], bus_class: str) -> List[ComponentSpec]:
+        if bus_class == "cubesat":
+            matched = [c for c in candidates if str(c.specs.get("bus_class", "microsat")) == "cubesat"]
+        elif bus_class == "smallsat":
+            matched = [c for c in candidates if str(c.specs.get("bus_class", "microsat")) == "smallsat"]
+        else:
+            matched = [c for c in candidates if str(c.specs.get("bus_class", "microsat")) == "microsat"]
+        return matched or candidates
+
+    def find_alternatives(self, comp_id: str, limit: int = 5) -> List[Dict[str, Any]]:
+        """Rank compatible second-source / alternative COTS units in the same subsystem & class."""
+        if comp_id not in self._by_id:
+            return []
+        ref = self._by_id[comp_id]
+        ref_cls = str(ref.specs.get("bus_class", "microsat"))
+        ref_mtypes = set(ref.mission_types)
+        alts: List[Dict[str, Any]] = []
+        for c in self.by_subsystem(ref.subsystem):
+            if c.id == ref.id:
+                continue
+            if ref_mtypes and c.mission_types and not (ref_mtypes & set(c.mission_types)):
+                continue
+            c_cls = str(c.specs.get("bus_class", "microsat"))
+            d_mass = round(c.mass_kg - ref.mass_kg, 3)
+            d_pwr = round(c.power_nom_w - ref.power_nom_w, 2)
+            d_cost = round(c.cost_usd - ref.cost_usd, 0)
+            d_lead = int(c.lead_time_weeks - ref.lead_time_weeks)
+            tags: List[str] = []
+            if d_mass < -0.05:
+                tags.append("lighter")
+            if d_cost < -1000:
+                tags.append("lower_cost")
+            if d_lead < 0:
+                tags.append("faster_lead")
+            if c.trl >= 9:
+                tags.append("flight_proven_trl9")
+            if not tags:
+                tags.append("second_source")
+            # Score: prioritize same bus_class, flight heritage (TRL), mass/cost savings, and lead time
+            score = (
+                (40.0 if c_cls == ref_cls else 0.0)
+                + c.trl * 5.0
+                - (d_mass / max(0.5, ref.mass_kg)) * 12.0
+                - (d_cost / max(10000.0, ref.cost_usd)) * 10.0
+                - d_lead * 0.4
+            )
+            alts.append({
+                "id": c.id,
+                "name": c.name,
+                "name_zh": c.name_zh,
+                "vendor": c.vendor,
+                "bus_class": c_cls,
+                "mass_kg": c.mass_kg,
+                "power_nom_w": c.power_nom_w,
+                "cost_usd": c.cost_usd,
+                "lead_time_weeks": c.lead_time_weeks,
+                "trl": c.trl,
+                "delta_mass_kg": d_mass,
+                "delta_power_w": d_pwr,
+                "delta_cost_usd": d_cost,
+                "delta_lead_weeks": d_lead,
+                "tags": tags,
+                "compatibility_score": round(score, 1),
+                "datasheet_source": c.datasheet_source,
+            })
+        alts.sort(key=lambda x: (-x["compatibility_score"], x["cost_usd"]))
+        return alts[:limit]
+
     def _pick_best(self, candidates: List[ComponentSpec], goal: str, prefer_oem: bool = False) -> ComponentSpec:
         pool = candidates
         if prefer_oem:
@@ -216,22 +294,31 @@ class COTSCatalog:
         return pool[0]
 
     def select_bom(self, req: MissionRequirements) -> List[ComponentSpec]:
-        """Select a physically consistent COTS BOM tailored to mission & optimization goal."""
+        """Select a physically consistent, scale-aware COTS BOM tailored to mission & optimization goal."""
         selected: List[ComponentSpec] = []
         mname_low = (req.mission_name or "").lower()
         prefer_oem = any(k in mname_low for k in ("oresat", "pycubed", "opensource", "open-source", "oem"))
+        bus_class = self._infer_bus_class(req)
+
+        def sub_pool(sub: str) -> List[ComponentSpec]:
+            return self._filter_bus_class(self.by_subsystem(sub), bus_class)
 
         # 1. Payload selection (supports custom imported payloads matching mission_type)
         payloads = [
-            c for c in self.by_subsystem("payload")
+            c for c in sub_pool("payload")
             if not c.mission_types or req.mission_type in c.mission_types
         ]
         if not payloads:
-            payloads = self.by_subsystem("payload")
+            payloads = [
+                c for c in self.by_subsystem("payload")
+                if not c.mission_types or req.mission_type in c.mission_types
+            ] or self.by_subsystem("payload")
 
         if req.mission_type == "eo_optical":
             if prefer_oem:
                 payload = self._pick_best(payloads, req.optimization_goal, prefer_oem=True)
+            elif bus_class != "microsat":
+                payload = self._pick_best(payloads, req.optimization_goal)
             elif req.target_resolution_m <= 1.2:
                 high_res = [p for p in payloads if float(p.specs.get("gsd_at_500km_m", 1.0)) <= 1.2]
                 payload = self._pick_best(high_res or payloads, req.optimization_goal)
@@ -254,8 +341,8 @@ class COTSCatalog:
         selected.append(payload)
 
         # 2. OBC / On-board AI selection
-        obcs = self.by_subsystem("obdh")
-        if req.onboard_ai or req.mission_type in ("sar", "comms", "bio_science"):
+        obcs = sub_pool("obdh")
+        if bus_class == "microsat" and (req.onboard_ai or req.mission_type in ("sar", "comms", "bio_science")):
             ai_obcs = [c for c in obcs if float(c.specs.get("tops", 0)) > 0]
             selected.append(self._pick_best(ai_obcs or obcs, req.optimization_goal, prefer_oem=prefer_oem))
         else:
@@ -263,29 +350,31 @@ class COTSCatalog:
 
         # 3. ADCS (Reaction Wheels + Star Tracker)
         # Space biology missions prioritize low-microvibration micro wheels (RWP100) to protect micro-g quality!
-        rws = self.by_subsystem("adcs")
-        if req.mission_type == "bio_science":
+        rws = sub_pool("adcs")
+        if bus_class == "microsat" and req.mission_type == "bio_science":
             low_vib = [c for c in rws if float(c.specs.get("momentum_nms", 0.5)) <= 0.25]
             selected.append(self._pick_best(low_vib or rws, req.optimization_goal, prefer_oem=prefer_oem))
-        else:
+        elif bus_class == "microsat":
             high_agility = payload.mass_kg >= 18.0 or req.target_resolution_m <= 1.5
             if high_agility:
                 strong_rws = [c for c in rws if float(c.specs.get("momentum_nms", 0.5)) >= 0.4]
                 selected.append(self._pick_best(strong_rws or rws, req.optimization_goal, prefer_oem=prefer_oem))
             else:
                 selected.append(self._pick_best(rws, req.optimization_goal, prefer_oem=prefer_oem))
-        sensors = self.by_subsystem("adcs_sensor")
+        else:
+            selected.append(self._pick_best(rws, req.optimization_goal, prefer_oem=prefer_oem))
+        sensors = sub_pool("adcs_sensor")
         if sensors:
             selected.append(self._pick_best(sensors, req.optimization_goal, prefer_oem=prefer_oem))
 
         # 4. EPS PCDU & Battery sizing
-        pcdus = self.by_subsystem("eps")
+        pcdus = sub_pool("eps")
         if pcdus:
             selected.append(self._pick_best(pcdus, req.optimization_goal, prefer_oem=prefer_oem))
-        bats = self.by_subsystem("battery")
+        bats = sub_pool("battery")
         est_load = payload.power_nom_w + 45.0
         if bats:
-            if est_load >= 75.0 or req.mission_type in ("sar", "comms") or req.lifetime_years >= 5.0:
+            if bus_class == "microsat" and (est_load >= 75.0 or req.mission_type in ("sar", "comms") or req.lifetime_years >= 5.0):
                 big_bats = [b for b in bats if float(b.specs.get("capacity_wh", 0)) >= 900.0]
                 selected.append(self._pick_best(big_bats or bats, req.optimization_goal, prefer_oem=prefer_oem))
             else:
@@ -293,26 +382,26 @@ class COTSCatalog:
 
         # 5. Communications: EO/SAR missions need high-speed X-band downlink;
         # Ka-band broadband comms missions already carry their own primary comms payload.
-        comms = self.by_subsystem("comms")
+        comms = sub_pool("comms")
         if comms and req.mission_type != "comms":
             pl_rate = float(payload.specs.get("data_rate_mbps", 200.0))
-            if pl_rate >= 250.0:
+            if bus_class == "microsat" and pl_rate >= 250.0:
                 hi_rate = [c for c in comms if float(c.specs.get("max_rate_mbps", 0)) >= 300.0]
                 selected.append(self._pick_best(hi_rate or comms, req.optimization_goal, prefer_oem=prefer_oem))
             else:
                 selected.append(self._pick_best(comms, req.optimization_goal, prefer_oem=prefer_oem))
-        ttcs = self.by_subsystem("ttc")
+        ttcs = sub_pool("ttc")
         if ttcs:
             selected.append(self._pick_best(ttcs, req.optimization_goal, prefer_oem=prefer_oem))
 
         # 6. Propulsion
         # Returnable capsules require high-thrust chemical retro-burn for targeted atmospheric re-entry!
-        props = self.by_subsystem("propulsion")
+        props = sub_pool("propulsion")
         if props:
             if req.sample_return:
                 chem = [p for p in props if float(p.specs.get("thrust_mn", 0)) >= 500.0]
                 selected.append(self._pick_best(chem or props, req.optimization_goal, prefer_oem=prefer_oem))
-            elif req.lifetime_years >= 4.0 and req.optimization_goal != "min_cost":
+            elif bus_class == "microsat" and req.lifetime_years >= 4.0 and req.optimization_goal != "min_cost":
                 elec = [p for p in props if float(p.specs.get("isp_s", 0)) >= 800.0]
                 selected.append(self._pick_best(elec or props, req.optimization_goal, prefer_oem=prefer_oem))
             else:

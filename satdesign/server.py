@@ -7,6 +7,7 @@ import base64
 import json
 import re
 import tempfile
+import zipfile
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -302,6 +303,9 @@ class SatDesignHandler(BaseHTTPRequestHandler):
         if path == "/landing" or path == "/landing/":
             self._send_file(ROOT_DIR / "docs" / "landing.html", "text/html; charset=utf-8")
             return
+        if path == "/home" or path == "/home/":
+            self._send_file(ROOT_DIR / "docs" / "home.html", "text/html; charset=utf-8")
+            return
         if path.startswith("/showcase/images/") or path.startswith("/images/"):
             fname = path.rsplit("/", 1)[-1]
             if "/" not in fname and "\\" not in fname and ".." not in fname:
@@ -349,6 +353,15 @@ class SatDesignHandler(BaseHTTPRequestHandler):
         if path == "/api/catalog/export-csv":
             cat = _STATE["catalog"]
             self._send_bytes(cat.export_csv(), "text/csv; charset=utf-8", download_name="satdesign_cots_catalog.csv")
+            return
+
+        if path == "/api/catalog/alternatives":
+            qs = parse_qs(parsed.query)
+            comp_id = (qs.get("component_id") or [""])[0].strip()
+            limit = max(1, min(12, int((qs.get("limit") or ["5"])[0])))
+            cat = _STATE["catalog"]
+            alts = cat.find_alternatives(comp_id, limit=limit) if comp_id else []
+            self._send_json({"ok": True, "component_id": comp_id, "alternatives": alts})
             return
 
         if path == "/api/llm/config":
@@ -437,6 +450,35 @@ class SatDesignHandler(BaseHTTPRequestHandler):
                     fp = tmp_dir / f"{prefix}_struct.inp"
                     export_calculix_inp(res, layout, fp)
                     self._send_file(fp, "text/plain; charset=utf-8", fp.name)
+                elif fmt == "zip":
+                    # One-click complete Phase 0/A engineering review bundle (STEP+STL+CalculiX+OEM+BOM+Report+ICD+RTM)
+                    step_fp = tmp_dir / f"{prefix}.step"
+                    stl_fp = tmp_dir / f"{prefix}.stl"
+                    inp_fp = tmp_dir / f"{prefix}_struct.inp"
+                    oem_fp = tmp_dir / f"{prefix}.oem"
+                    bom_fp = tmp_dir / f"{prefix}_bom.csv"
+                    rpt_fp = tmp_dir / f"{prefix}_report.md"
+                    icd_fp = tmp_dir / f"{prefix}_icd_audit.json"
+                    rtm_fp = tmp_dir / f"{prefix}_rtm.json"
+                    export_step_ap214(res, layout, step_fp)
+                    export_stl_ascii(res, layout, stl_fp)
+                    export_calculix_inp(res, layout, inp_fp)
+                    export_ccsds_oem(res, oem_fp)
+                    export_bom_csv(res, layout, bom_fp)
+                    export_phase_ab_report_md(res, layout, rpt_fp)
+                    icd_fp.write_text(
+                        json.dumps(audit_icd_compatibility(res.selected_components), ensure_ascii=False, indent=2),
+                        encoding="utf-8",
+                    )
+                    rtm_fp.write_text(
+                        json.dumps(build_requirements_traceability_matrix(res), ensure_ascii=False, indent=2),
+                        encoding="utf-8",
+                    )
+                    zip_fp = tmp_dir / f"{prefix}_engineering_bundle.zip"
+                    with zipfile.ZipFile(zip_fp, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+                        for f_item in (step_fp, stl_fp, inp_fp, oem_fp, bom_fp, rpt_fp, icd_fp, rtm_fp):
+                            zf.write(f_item, arcname=f_item.name)
+                    self._send_file(zip_fp, "application/zip", zip_fp.name)
                 else:
                     fp = tmp_dir / f"{prefix}_design.json"
                     fp.write_text(json.dumps(res.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")

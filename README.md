@@ -164,7 +164,7 @@ Blind zero-tuning calibration across **77 publicly documented orbiting spacecraf
 | **SkySat-C (Planet)** | `2016 / dev` | 0.65 m High-Res Optical EO | 110.0 kg | **81.5 kg** | `-25.9%` | `WARN` *(lighter catalog optics)* |
 | **Varda W-1** | `2023 / held_out` | Returnable Space Pharma Capsule | 140.0 kg | **79.8 kg** | `-43.0%` | `WARN` *(smaller catalog capsule)* |
 
-> **Full Held-Out Transparency (`v0.2.0`)**: Across all **26 unseen `2022–2026` commercial microsatellites (30–250 kg)**, SatDesign Studio achieves **`45.05%` MAPE** with virtually zero systematic bias (`-0.3%` signed bias, `23.1%` within `±20%`; EO `52.14%`, SAR `41.57%`, Comms `35.51%` / `50%` within `±20%`), outperforming the textbook SMAD parametric baseline (`48.80%` MAPE, `-11.2%` bias, `19.2%` coverage). On out-of-scale `250–500 kg` smallsats (`71.76%` MAPE) and `<20 kg` 3U–12U CubeSats, errors remain high because our current COTS catalog targets the 80–150 kg microsat class — adding verified 3U/6U/12U CubeSat & 300 kg bus families is our top roadmap item.
+> **Full Held-Out Transparency (`v0.2.0` + Studio `v1.5` Multi-Scale COTS)**: Across all **44 unseen `2022–2026` orbiting spacecraft spanning CubeSat to 500 kg smallsat**, SatDesign Studio v1.5 achieves **`37.96%` MAPE and `R² = 0.803`** (vs SMAD baseline `65.29%` MAPE / `R² = -0.243`), including **`11.98%` MAPE (`80.0%` within `±20%`) on `250–500 kg` smallsats**, **`45.05%` MAPE (`-0.3%` bias) on `30–250 kg` commercial microsats**, and **`47.37%` MAPE on `<20 kg` CubeSats** (vs SMAD `107.31%`). Combined with multi-face WCH OSR radiator sizing, **L3 MDO & Traps reaches `100.0%` (`8/8`)**.
 
 ---
 

@@ -531,6 +531,89 @@ class TestSatDesignV06(unittest.TestCase):
             srv.shutdown()
             srv.server_close()
 
+    def test_v15_multiscale_cots_alternatives_and_zip_bundle(self) -> None:
+        """Verify CubeSat (3U-12U) & Smallsat (250-500 kg) sizing, second-source alternatives, and ZIP export."""
+        import io
+        import json
+        import threading
+        import urllib.request
+        import zipfile
+        from http.server import ThreadingHTTPServer
+        from satdesign.server import SatDesignHandler
+
+        cat = COTSCatalog()
+        # 1. CubeSat class (<30 kg cap, optical EO)
+        cube_req = MissionRequirements(
+            mission_name="Test-6U-EO",
+            mission_type="eo_optical",
+            orbit_type="SSO",
+            altitude_km=510.0,
+            lifetime_years=3.0,
+            target_resolution_m=4.5,
+            max_wet_mass_kg=15.0,
+            max_budget_usd=600000.0,
+        )
+        cube_res = run_design_pipeline(requirements=cube_req, catalog=cat)
+        self.assertGreater(cube_res.budgets.wet_mass_kg, 3.0)
+        self.assertLess(cube_res.budgets.wet_mass_kg, 15.0)
+        self.assertTrue(cube_res.budgets.mass_pass)
+
+        # 2. Smallsat class (250-500 kg, high-res EO)
+        small_req = MissionRequirements(
+            mission_name="Test-350kg-EO",
+            mission_type="eo_optical",
+            orbit_type="SSO",
+            altitude_km=580.0,
+            lifetime_years=5.0,
+            target_resolution_m=0.75,
+            max_wet_mass_kg=450.0,
+            max_budget_usd=9500000.0,
+        )
+        small_res = run_design_pipeline(requirements=small_req, catalog=cat)
+        self.assertGreater(small_res.budgets.wet_mass_kg, 260.0)
+        self.assertLess(small_res.budgets.wet_mass_kg, 450.0)
+        self.assertTrue(small_res.budgets.mass_pass)
+
+        # 3. High-solar SAR thermal gate must now close cleanly via WCH OSR radiator sizing
+        sar_hi = MissionRequirements(
+            mission_name="Test-SAR-HighF107",
+            mission_type="sar",
+            orbit_type="SSO",
+            altitude_km=520.0,
+            lifetime_years=5.0,
+            target_resolution_m=0.8,
+            onboard_ai=True,
+            solar_activity="high",
+            max_wet_mass_kg=220.0,
+            max_budget_usd=3500000.0,
+        )
+        sar_res = run_design_pipeline(requirements=sar_hi, catalog=cat)
+        self.assertTrue(sar_res.overall_passed, f"Expected thermal closure, got min_margin={sar_res.recommended_layout.thermal_report.min_margin_c}")
+
+        # 4. Second-source alternatives & one-click ZIP review bundle HTTP endpoints
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), SatDesignHandler)
+        port = srv.server_address[1]
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/catalog/alternatives?component_id=SATLANTIS-ISIM170", timeout=15) as r:
+                alts = json.loads(r.read().decode("utf-8"))
+            self.assertTrue(alts["ok"])
+            self.assertGreaterEqual(len(alts["alternatives"]), 2)
+
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/export?format=zip", timeout=30) as r:
+                raw_zip = r.read()
+            with zipfile.ZipFile(io.BytesIO(raw_zip), "r") as zf:
+                names = zf.namelist()
+            self.assertEqual(len(names), 8)
+            self.assertTrue(any(n.endswith(".step") for n in names))
+            self.assertTrue(any(n.endswith("_struct.inp") for n in names))
+            self.assertTrue(any(n.endswith("_icd_audit.json") for n in names))
+            self.assertTrue(any(n.endswith("_rtm.json") for n in names))
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -145,6 +145,7 @@
           <div class="dropdown-wrap">
             <button type="button" class="icon-btn" id="btnExportMenu">导出 ▾</button>
             <div id="exportDropdown" class="dropdown-menu">
+              <button class="dropdown-item" onclick="downloadExport('zip')"><strong>一键打包全部交付物</strong> <span>.zip</span></button>
               <button class="dropdown-item" onclick="downloadExport('step')">STEP 装配体 <span>.step</span></button>
               <button class="dropdown-item" onclick="downloadExport('stl')">STL 3D 网格 <span>.stl</span></button>
               <button class="dropdown-item" onclick="downloadExport('calculix')">有限元卡片 <span>.inp</span></button>

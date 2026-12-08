@@ -31,9 +31,9 @@ TIER0_SUBSYSTEMS = ("propulsion", "battery", "adcs")
 
 def _inner_cavity(bus_dims: Tuple[float, float, float], wall_t: float) -> Tuple[float, float, float]:
     return (
-        max(0.2, bus_dims[0] - 2.0 * wall_t),
-        max(0.2, bus_dims[1] - 2.0 * wall_t),
-        max(0.2, bus_dims[2] - 2.0 * wall_t),
+        max(0.08, bus_dims[0] - 2.0 * wall_t),
+        max(0.08, bus_dims[1] - 2.0 * wall_t),
+        max(0.08, bus_dims[2] - 2.0 * wall_t),
     )
 
 

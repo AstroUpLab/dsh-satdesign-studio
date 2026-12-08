@@ -2684,17 +2684,110 @@ if (btnSaveSnap) {
 const baseSel = document.getElementById("baselineSelect");
 if (baseSel) baseSel.addEventListener("change", renderBaselineDiff);
 
-// Initial bootstrap (supports standalone mode & ?embed=dsh DSH iframe mode with live sync)
+// Initial bootstrap (supports standalone mode, ?preset=... deep links, & ?embed=dsh live sync)
+const URL_MISSION_PRESETS = {
+  "sar-520": {
+    mission_name: "Commercial-SAR-520",
+    mission_type: "sar",
+    orbit_type: "SSO",
+    altitude_km: 520,
+    ltan_hours: 10.5,
+    lifetime_years: 5,
+    target_resolution_m: 0.8,
+    onboard_ai: true,
+    solar_activity: "high",
+    max_wet_mass_kg: 220,
+    max_budget_usd: 3500000,
+  },
+  "eo-500": {
+    mission_name: "SubMeter-EO-500",
+    mission_type: "eo_optical",
+    orbit_type: "SSO",
+    altitude_km: 500,
+    ltan_hours: 10.5,
+    lifetime_years: 5,
+    target_resolution_m: 0.8,
+    onboard_ai: true,
+    solar_activity: "moderate",
+    max_wet_mass_kg: 160,
+    max_budget_usd: 2400000,
+  },
+  "comms-550": {
+    mission_name: "LEO-Ka-Broadband-550",
+    mission_type: "comms",
+    orbit_type: "LEO",
+    altitude_km: 550,
+    inclination_deg: 53.0,
+    lifetime_years: 5,
+    onboard_ai: false,
+    solar_activity: "moderate",
+    max_wet_mass_kg: 180,
+    max_budget_usd: 2800000,
+  },
+  "cubesat-6u": {
+    mission_name: "Commercial-6U-EO",
+    mission_type: "eo_optical",
+    orbit_type: "SSO",
+    altitude_km: 510,
+    ltan_hours: 10.5,
+    lifetime_years: 3,
+    target_resolution_m: 4.5,
+    onboard_ai: false,
+    solar_activity: "moderate",
+    max_wet_mass_kg: 15,
+    max_budget_usd: 600000,
+  },
+  "smallsat-350": {
+    mission_name: "Smallsat-350-EO",
+    mission_type: "eo_optical",
+    orbit_type: "SSO",
+    altitude_km: 580,
+    ltan_hours: 10.5,
+    lifetime_years: 5,
+    target_resolution_m: 0.75,
+    onboard_ai: false,
+    solar_activity: "moderate",
+    max_wet_mass_kg: 450,
+    max_budget_usd: 9500000,
+  },
+  "bioreturn-500": {
+    mission_name: "SpacePharma-Return-500",
+    mission_type: "bio_science",
+    orbit_type: "SSO",
+    altitude_km: 500,
+    ltan_hours: 10.5,
+    lifetime_years: 1,
+    sample_return: true,
+    max_wet_mass_kg: 220,
+    max_budget_usd: 3200000,
+  },
+};
+
 (async function init() {
-  const isEmbedDsh = new URLSearchParams(window.location.search).get("embed") === "dsh";
+  const params = new URLSearchParams(window.location.search);
+  const isEmbedDsh = params.get("embed") === "dsh";
+  const presetKey = (params.get("preset") || "").trim().toLowerCase();
   if (isEmbedDsh) {
     document.body.classList.add("embed-dsh");
   }
   initChatWelcome();
   setViewMode("pbr");
   resizeCanvas();
-  const resp = await fetch("/api/latest");
-  const data = await resp.json();
+  let data = null;
+  if (presetKey && URL_MISSION_PRESETS[presetKey]) {
+    try {
+      const pr = await fetch("/api/design", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ requirements: URL_MISSION_PRESETS[presetKey] }),
+      });
+      data = await pr.json();
+    } catch (_) {}
+  }
+  if (!data) {
+    const resp = await fetch("/api/latest");
+    data = await resp.json();
+  }
   applyDesignData(data);
   if (!isEmbedDsh && Array.isArray(data.chat_history) && data.chat_history.length > 0) {
     data.chat_history.forEach((h) => {

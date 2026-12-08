@@ -182,6 +182,7 @@ def run_coupled_mdo(
     prop = next((c for c in components if c.subsystem == "propulsion"), None)
 
     cots_mass = sum(c.mass_kg for c in components)
+    is_cubesat = cots_mass <= 10.0 and req.max_wet_mass_kg <= 30.0
     duty = float(payload.specs.get("duty_cycle", 0.15))
 
     # Orbit-average & peak electrical load
@@ -194,11 +195,14 @@ def run_coupled_mdo(
     # Solar array sizing (SMAD standard equation + Gilmore Ch.4 GaAs high-temp derating!)
     from .thermal import solve_solar_array_temps
     sa_hot_c, _, sa_temp_derating = solve_solar_array_temps(orbit)
-    # Include conservative eclipse survival heater allowance (for temp-sensitive payload/battery)
-    est_eclipse_heater_w = 24.0 if any(
-        (c.subsystem == "payload" and c.temp_max_c <= 35.0) or c.subsystem == "battery"
-        for c in components
-    ) else 10.0
+    # Include conservative eclipse survival heater allowance (scaled cleanly for CubeSat vs Micro/Smallsat)
+    if is_cubesat:
+        est_eclipse_heater_w = 2.0
+    else:
+        est_eclipse_heater_w = 24.0 if any(
+            (c.subsystem == "payload" and c.temp_max_c <= 35.0) or c.subsystem == "battery"
+            for c in components
+        ) else 10.0
     eclipse_load_w = orbit_avg_power + est_eclipse_heater_w
 
     xe = 0.65  # eclipse path efficiency (SA -> battery -> load)
@@ -215,7 +219,7 @@ def run_coupled_mdo(
     incidence_factor = math.cos(math.radians(23.5))
     specific_power_bol_w_m2 = SOLAR_CONSTANT_W_M2 * cell_eff * packing_eff * incidence_factor * sa_temp_derating
     solar_area_m2 = p_sa_bol / specific_power_bol_w_m2
-    solar_areal_density_kg_m2 = 4.2  # commercial rigid honeycomb deployable panels
+    solar_areal_density_kg_m2 = 2.6 if is_cubesat else 4.2  # thin PCB CubeSat wing vs rigid honeycomb panel
     solar_array_mass = solar_area_m2 * solar_areal_density_kg_m2
 
     # Battery sizing (includes eclipse survival heater load so static DOD aligns with 24h timeline!)
@@ -303,14 +307,22 @@ def run_coupled_mdo(
     wall_t = 0.015
 
     for it in range(1, 25):
-        bus_dims, wall_t = _size_bus_envelope(components, prop_mass)
-        bus_surface_area = 2.0 * (
-            bus_dims[0] * bus_dims[1] + bus_dims[1] * bus_dims[2] + bus_dims[0] * bus_dims[2]
-        )
-        # Structure mass: honeycomb panels + primary load-bearing frame + separation ring
-        structure_mass = max(0.16 * (cots_mass + solar_array_mass), bus_surface_area * 5.2 + 3.5)
-        thermal_hw_mass = 0.045 * (cots_mass + structure_mass) + 1.2  # MLI + heat pipes + radiators
-        harness_mass = 0.055 * (cots_mass + structure_mass)
+        if is_cubesat:
+            # Standardized 6U CubeSat aluminum rail chassis (200 x 226 x 340 mm, 4 mm wall)
+            bus_dims = (0.22, 0.22, 0.34)
+            wall_t = 0.004
+            structure_mass = max(1.1, 0.32 * (cots_mass + solar_array_mass) + 0.55)
+            thermal_hw_mass = 0.05 * (cots_mass + structure_mass) + 0.15
+            harness_mass = 0.06 * (cots_mass + structure_mass)
+        else:
+            bus_dims, wall_t = _size_bus_envelope(components, prop_mass)
+            bus_surface_area = 2.0 * (
+                bus_dims[0] * bus_dims[1] + bus_dims[1] * bus_dims[2] + bus_dims[0] * bus_dims[2]
+            )
+            # Structure mass: honeycomb panels + primary load-bearing frame + separation ring
+            structure_mass = max(0.16 * (cots_mass + solar_array_mass), bus_surface_area * 5.2 + 3.5)
+            thermal_hw_mass = 0.045 * (cots_mass + structure_mass) + 1.2  # MLI + heat pipes + radiators
+            harness_mass = 0.055 * (cots_mass + structure_mass)
 
         dry_no_margin = cots_mass + structure_mass + thermal_hw_mass + harness_mass + solar_array_mass
         dry_with_margin = dry_no_margin * (1.0 + req.system_mass_margin)
@@ -351,9 +363,9 @@ def run_coupled_mdo(
     # Commercial BOM + NRE/AIT cost estimation (GaAs solar array priced per Watt BOL: ~$420/W, SMAD Ch.11!)
     cots_bom_usd = sum(c.cost_usd for c in components)
     solar_cost_usd = p_sa_bol * 420.0
-    struct_thermal_cost_usd = (structure_mass + thermal_hw_mass + harness_mass) * 4500.0
+    struct_thermal_cost_usd = (structure_mass + thermal_hw_mass + harness_mass) * (2500.0 if is_cubesat else 4500.0)
     hardware_bom_usd = cots_bom_usd + solar_cost_usd + struct_thermal_cost_usd
-    ait_and_nre_usd = hardware_bom_usd * 0.28 + 120000.0
+    ait_and_nre_usd = hardware_bom_usd * (0.20 if is_cubesat else 0.28) + (35000.0 if is_cubesat else 120000.0)
     total_cost_usd = hardware_bom_usd + ait_and_nre_usd
     critical_lead_time_weeks = max(c.lead_time_weeks for c in components) + 8  # +8w AIT
 

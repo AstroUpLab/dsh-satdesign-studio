@@ -177,14 +177,17 @@ def _solve_lumped_network_core(
     z_bot = -lz * 0.5 + 0.015
     mid_z_est = -lz * 0.5 + lz * 0.42
 
-    # Auto-size OSR radiator aperture for actual WCH net rejection (~290 W/m^2 at ~24C bus nominal; SMAD Ch.22)
+    # Auto-size OSR radiator aperture: warm-sensitive incubators/optics keep compact OSR to protect WCC,
+    # while high-heat SAR/broadband buses size for conservative multi-face WCH net rejection (~235 W/m^2).
     total_int_q_hot = sum(
         p.spec.heat_dissipation_w * (0.65 if p.spec.subsystem in ("payload", "comms", "propulsion") else 0.90)
         for p in placements
     )
     total_rad_panel_area = sum(panels[pn][1] for pn in PANEL_NAMES if panels[pn][2])
-    target_rad_area = max(0.14, total_int_q_hot / 290.0)
-    auto_rad_frac = max(0.16, min(0.75, target_rad_area / max(0.2, total_rad_panel_area)))
+    has_warm_sensitive = any(p.spec.temp_min_c >= 10.0 for p in placements)
+    eff_rej_w_m2 = 290.0 if has_warm_sensitive else 235.0
+    target_rad_area = max(0.06, total_int_q_hot / eff_rej_w_m2)
+    auto_rad_frac = max(0.16, min(0.84, target_rad_area / max(0.12, total_rad_panel_area)))
 
     q_ext = [0.0] * n_total
     rad_coeff = [0.0] * n_total

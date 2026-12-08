@@ -1,0 +1,1793 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SatDesign Studio — 星枢总体 · AI 商业卫星概念设计平台</title>
+  <meta name="description" content="零第三方依赖的 Phase 0/A 商业小卫星多学科概念设计工作台与 DeepSeek Harness 插件，涵盖立方星、微纳星与 500 kg 级小卫星，经 77 颗真实在轨卫星基准校验。" />
+  <style>
+    :root {
+      --hero-bg: #07130d;
+      --footer-bg: #050706;
+      --surface: #ffffff;
+      --thumb-bg: #edf0eb;
+      --ink: #202521;
+      --ink-70: rgba(32, 37, 33, 0.70);
+      --ink-58: rgba(32, 37, 33, 0.58);
+      --ink-45: rgba(32, 37, 33, 0.45);
+      --emerald: #049d55;
+      --emerald-hover: #20ab66;
+      --emerald-neon: #00d66a;
+      --emerald-bar: #00b861;
+      --emerald-text: #00a85b;
+      --rail: rgba(0, 0, 0, 0.10);
+      --rail-dark: rgba(255, 255, 255, 0.10);
+      --hairline: rgba(0, 0, 0, 0.08);
+      --font-sans: "PingFang SC", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      --font-mono: "SFMono-Regular", "JetBrains Mono", Consolas, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--hero-bg); }
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--surface);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ============================================================
+       1. TOP NAVBAR + FULL-VIEWPORT HERO (#07130d)
+       ============================================================ */
+    .hero-wrap {
+      position: relative;
+      min-height: 100svh;
+      background: var(--hero-bg);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .hero-bg-photo {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 52% 48%, rgba(4, 157, 85, 0.14) 0%, rgba(7, 19, 13, 0.52) 48%, rgba(4, 10, 7, 0.94) 86%),
+        linear-gradient(90deg, rgba(5, 13, 9, 0.94) 0%, rgba(5, 13, 9, 0.25) 34%, rgba(5, 13, 9, 0.20) 76%, rgba(5, 13, 9, 0.88) 100%),
+        linear-gradient(180deg, rgba(7, 19, 13, 0.82) 0%, rgba(7, 19, 13, 0.24) 44%, rgba(7, 19, 13, 0.92) 100%),
+        url("/images/hero_pbr_8k.png") 66% 52% / 142% no-repeat;
+      filter: saturate(0.88) contrast(1.08);
+    }
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 214, 106, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 214, 106, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 50% 45%, rgba(0,0,0,0.65), transparent 72%);
+      pointer-events: none;
+    }
+
+    .nav-bar {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 1280px;
+      height: 88px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+    }
+    .brand-sep {
+      width: 1px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.25);
+      margin: 0 2px;
+    }
+    .brand-sub {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.86);
+      letter-spacing: 0.08em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.80);
+    }
+    .nav-links a:hover, .lang-toggle:hover {
+      color: var(--emerald-neon);
+    }
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.80);
+      transition: color 0.2s;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-nav-white {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #161b18;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-nav-white:hover { background: #eef4f0; transform: translateY(-1px); }
+    .btn-nav-green {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 6px;
+      background: var(--emerald);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-nav-green:hover { background: var(--emerald-hover); transform: translateY(-1px); }
+
+    .hero-main {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 24px 88px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      color: var(--emerald-neon);
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .hero-h1 {
+      font-size: clamp(38px, 5.2vw, 64px);
+      font-weight: 600;
+      line-height: 1.14;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      margin-bottom: 22px;
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.35);
+    }
+    .hero-sub {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 680px;
+      margin-bottom: 42px;
+    }
+
+    /* Double-ring glassmorphic preview button (JetV signature) */
+    .play-ring-btn {
+      position: relative;
+      width: 106px;
+      height: 106px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.03);
+      box-shadow: inset 0 0 24px rgba(0, 214, 106, 0.12);
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s;
+    }
+    .play-ring-btn:hover {
+      transform: scale(1.06);
+      border-color: rgba(0, 214, 106, 0.65);
+    }
+    .play-inner {
+      width: 62px;
+      height: 62px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(20, 32, 26, 0.52);
+      backdrop-filter: blur(12px);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      transition: background 0.25s;
+    }
+    .play-ring-btn:hover .play-inner {
+      background: rgba(4, 157, 85, 0.75);
+      border-color: #ffffff;
+    }
+    .play-caption {
+      margin-top: 14px;
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    /* ============================================================
+       2. ARCHITECTURAL LEFT-RAIL SPINE SYSTEM (JetV Light Sections)
+       ============================================================ */
+    .band {
+      background: var(--surface);
+      border-top: 1px solid var(--hairline);
+    }
+    .band-first { border-top: none; }
+    .spine {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 88px 24px 88px 34px;
+      border-left: 1px solid var(--rail);
+      position: relative;
+    }
+    .sec-eyebrow {
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.20em;
+      color: var(--emerald-text);
+      margin-bottom: 10px;
+    }
+    .sec-h2 {
+      position: relative;
+      font-size: clamp(26px, 2.8vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .sec-h2::before {
+      content: "";
+      position: absolute;
+      left: -36px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 30px;
+      background: var(--emerald-bar);
+      border-radius: 2px;
+    }
+    .sec-sub {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--ink-58);
+      max-width: 760px;
+    }
+
+    /* ============================================================
+       3. CORE CAPABILITIES 2x2 GRID (Lush Emerald Mesh + Glass Pills)
+       ============================================================ */
+    .cap-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 26px;
+    }
+    .cap-card {
+      display: flex;
+      flex-direction: column;
+    }
+    .cap-stage {
+      position: relative;
+      aspect-ratio: 1.88 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
+    }
+    .cap-card:hover .cap-stage {
+      box-shadow: 0 20px 44px rgba(16, 80, 43, 0.12);
+    }
+    .mesh-1 {
+      background:
+        radial-gradient(circle at 18% 22%, #c9f87c 0%, transparent 48%),
+        radial-gradient(circle at 82% 78%, #34c785 0%, transparent 55%),
+        linear-gradient(135deg, #b8f28e 0%, #6ee09e 50%, #44cf8c 100%);
+    }
+    .mesh-2 {
+      background:
+        radial-gradient(circle at 80% 18%, #21a658 0%, transparent 50%),
+        radial-gradient(circle at 22% 84%, #6be3b5 0%, transparent 52%),
+        linear-gradient(135deg, #39b574 0%, #1ea065 55%, #27bd87 100%);
+    }
+    .mesh-3 {
+      background:
+        radial-gradient(circle at 15% 20%, #98f0a4 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, #d6fae0 0%, transparent 52%),
+        linear-gradient(135deg, #7be6a5 0%, #8decc0 52%, #b6f5d5 100%);
+    }
+    .mesh-4 {
+      background:
+        radial-gradient(circle at 20% 20%, #86e6ef 0%, transparent 52%),
+        radial-gradient(circle at 84% 80%, #a5f3b8 0%, transparent 55%),
+        linear-gradient(135deg, #88e2ec 0%, #90ebc9 55%, #b8f5c7 100%);
+    }
+
+    /* Glassmorphic floating pill (exact JetV dual-border recipe) */
+    .glass-pill {
+      position: relative;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.80)) padding-box,
+        linear-gradient(90deg, #ffffff 0%, #049d55 48%, #ffffff 100%) border-box;
+      border: 1.5px solid transparent;
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 8px 22px rgba(16, 68, 40, 0.16);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s;
+    }
+    .glass-pill .pill-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(4, 157, 85, 0.12);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+    }
+    .glass-pill .pill-chev {
+      color: rgba(32, 37, 33, 0.42);
+      font-size: 11px;
+      margin-left: 6px;
+      padding-left: 10px;
+      border-left: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    /* Inner white UI preview panel inside capability stage */
+    .cap-ui-panel {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 32px rgba(12, 46, 28, 0.14);
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .cap-stage.revealed .glass-pill,
+    .cap-card:hover .glass-pill {
+      transform: translate(-54%, -220%) scale(0.84);
+    }
+    .cap-stage.revealed .cap-ui-panel,
+    .cap-card:hover .cap-ui-panel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mini BOM table & thermal / trace cards inside capability panels */
+    .mini-bom {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    .mini-bom th {
+      text-align: left;
+      font-weight: 500;
+      color: var(--ink-45);
+      padding: 4px 6px 6px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    }
+    .mini-bom td {
+      padding: 6px 6px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.045);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .mini-bom tr:last-child td { border-bottom: none; }
+    .mini-id { font-family: var(--font-mono); color: var(--emerald); font-weight: 600; }
+    .mini-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 500;
+    }
+    .tag-green { background: #ecfaf3; color: #199457; }
+    .tag-blue { background: #f0f4fb; color: #4b70b8; }
+    .tag-purple { background: #f7f1fb; color: #8358b8; }
+    .tag-amber { background: #fff7e6; color: #b7791f; }
+
+    .mini-trace-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #f6faf7;
+      margin-top: 6px;
+      font-size: 11.5px;
+    }
+    .mini-trace-row code { font-family: var(--font-mono); color: #11693c; font-weight: 600; }
+    .mini-thermal-wrap {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+    .mini-thermal-wrap img {
+      width: 112px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .cap-foot {
+      margin-top: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cap-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .cap-desc {
+      font-size: 14px;
+      color: var(--ink-58);
+      line-height: 1.6;
+    }
+    .btn-try-outline {
+      flex-shrink: 0;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .btn-try-outline:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: #f4fbf7;
+    }
+
+    /* ============================================================
+       4. RECOMMENDED PROJECTS HORIZONTAL CARDS (rounded-[24px])
+       ============================================================ */
+    .proj-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .proj-card {
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.065);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s, border-color 0.3s;
+    }
+    .proj-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(4, 157, 85, 0.28);
+      box-shadow: 0 20px 44px rgba(16, 24, 19, 0.09);
+    }
+    .proj-thumb {
+      aspect-ratio: 16 / 9.8;
+      border-radius: 12px;
+      background: var(--thumb-bg);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .proj-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .proj-card:hover .proj-thumb img { transform: scale(1.03); }
+    .proj-thumb-svg {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+    }
+    .proj-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .proj-title {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .proj-pill {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .proj-desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-58);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .proj-meta {
+      padding-top: 12px;
+      border-top: 1px solid rgba(0, 0, 0, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-45);
+      font-variant-numeric: tabular-nums;
+    }
+    .proj-meta strong { color: var(--ink-70); font-weight: 500; }
+
+    /* ============================================================
+       5. REAL ON-ORBIT VALIDATION MARQUEE (No Fake Testimonials!)
+       ============================================================ */
+    .split-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .badge-cluster {
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .cluster-chip {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      margin-left: -7px;
+      display: grid;
+      place-items: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #ffffff;
+      font-family: var(--font-mono);
+      letter-spacing: -0.02em;
+    }
+    .cluster-chip:first-child { margin-left: 0; }
+    .split-note {
+      font-size: 13.5px;
+      color: var(--ink-45);
+    }
+
+    .marquee-viewport {
+      margin-top: 36px;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 18px;
+      width: max-content;
+      animation: marquee-scroll 46s linear infinite;
+    }
+    .marquee-viewport:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .val-card {
+      width: 340px;
+      border-radius: 16px;
+      border: 1px solid rgba(28, 70, 47, 0.11);
+      background: #ffffff;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .val-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .val-cospar {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-45);
+    }
+    .val-err {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ecfaf3;
+      color: #0b8a4b;
+    }
+    .val-quote {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-70);
+    }
+    .val-foot {
+      padding-top: 12px;
+      border-top: 1px dashed rgba(28, 70, 47, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+    .val-name { font-weight: 600; color: var(--ink); }
+    .val-meta { color: var(--ink-45); font-family: var(--font-mono); font-size: 11.5px; }
+
+    /* ============================================================
+       6. CORE DATA KPI STRIP (border-dashed vertical dividers)
+       ============================================================ */
+    .core-data-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 2.1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .kpi-cell {
+      padding: 8px 28px;
+      border-left: 1px dashed rgba(0, 0, 0, 0.12);
+    }
+    .kpi-num {
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 400;
+      color: var(--emerald-text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .kpi-label {
+      font-size: 14px;
+      color: var(--ink-58);
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       7. ASYMMETRIC SPLIT FAQ (0.7fr / 1.3fr)
+       ============================================================ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .faq-item {
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .faq-btn {
+      width: 100%;
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .faq-btn:hover { color: var(--emerald); }
+    .faq-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      line-height: 1;
+      transition: background 0.2s, transform 0.25s;
+    }
+    .faq-item.open .faq-icon {
+      background: var(--emerald);
+      transform: rotate(45deg);
+    }
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item.open .faq-panel { grid-template-rows: 1fr; }
+    .faq-body {
+      overflow: hidden;
+    }
+    .faq-body p {
+      padding-bottom: 20px;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--ink-58);
+    }
+
+    /* ============================================================
+       8. PRE-FOOTER SPLIT CTA WITH CONCENTRIC RADIAL DOT MATRIX
+       ============================================================ */
+    .cta-band {
+      position: relative;
+      background: #ffffff;
+      border-top: 1px solid var(--hairline);
+      overflow: hidden;
+    }
+    .cta-dots-bg {
+      position: absolute;
+      right: -30px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 520px;
+      height: 360px;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    .cta-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      position: relative;
+      z-index: 2;
+    }
+    .cta-title {
+      font-size: clamp(24px, 2.5vw, 32px);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .cta-sub {
+      font-size: clamp(20px, 2.2vw, 30px);
+      font-weight: 400;
+      line-height: 1.45;
+      color: rgba(32, 37, 33, 0.44);
+      max-width: 700px;
+    }
+    .btn-cta-dark {
+      flex-shrink: 0;
+      height: 48px;
+      padding: 0 32px;
+      border-radius: 7px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .btn-cta-dark:hover {
+      background: var(--emerald-text);
+      transform: translateY(-1px);
+    }
+
+    /* ============================================================
+       9. DARK ARCHITECTURAL FOOTER (#050706) + HUGE OUTLINED WORDMARK
+       ============================================================ */
+    .site-footer {
+      background: var(--footer-bg);
+      color: #ffffff;
+    }
+    .footer-spine {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 72px 24px 36px 34px;
+      border-left: 1px solid var(--rail-dark);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.2fr 1.8fr;
+      gap: 48px;
+      margin-bottom: 72px;
+    }
+    .footer-tagline {
+      font-size: 18px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 340px;
+      margin-bottom: 18px;
+    }
+    .footer-copy {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.42);
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+    .footer-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-lang-pill {
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #161b18;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .footer-lang-pill:hover { background: #e8f5ee; }
+    .footer-social {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      color: rgba(255, 255, 255, 0.72);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .footer-social:hover {
+      border-color: var(--emerald-neon);
+      color: var(--emerald-neon);
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.40);
+      margin-bottom: 16px;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.80);
+    }
+    .footer-col a:hover { color: var(--emerald-neon); }
+
+    .wordmark-wrap {
+      width: 100%;
+      padding: 12px 0 8px;
+    }
+    .wordmark-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .footer-bottom-note {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.34);
+      margin-top: 16px;
+    }
+
+    /* ============================================================
+       10. INTERACTIVE PREVIEW MODAL (Hero Play Button)
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 10, 8, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 960px;
+      background: #0d1712;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      overflow: hidden;
+      color: #ffffff;
+    }
+    .modal-bar {
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .modal-tab {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .modal-tab.active {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      color: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 18px;
+    }
+    .modal-img-stage {
+      aspect-ratio: 16 / 9;
+      background: #060b08;
+      overflow: hidden;
+    }
+    .modal-img-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .modal-foot {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    @media (max-width: 1080px) {
+      .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .core-data-grid, .faq-grid, .footer-top { grid-template-columns: 1fr; }
+      .kpi-cell { padding: 14px 18px; }
+    }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .cap-grid, .proj-grid, .kpi-strip, .footer-cols { grid-template-columns: 1fr; }
+      .spine, .footer-spine { padding-left: 20px; padding-right: 18px; }
+      .sec-h2::before { left: -22px; }
+      .cta-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================== 1. HERO ======================== -->
+  <header class="hero-wrap">
+    <div class="hero-bg-photo" aria-hidden="true"></div>
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+    <nav class="nav-bar">
+      <a class="brand" href="/home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="8" width="6" height="12" rx="1.5" fill="#00d66a" opacity="0.88"/>
+            <rect x="20" y="8" width="6" height="12" rx="1.5" fill="#00d66a" opacity="0.88"/>
+            <rect x="10" y="5" width="8" height="18" rx="2" stroke="#ffffff" stroke-width="2" fill="#049d55"/>
+            <circle cx="14" cy="14" r="2.2" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span>SatDesign</span>
+        <span class="brand-sep"></span>
+        <span class="brand-sub" data-i18n="brandSub">星枢总体</span>
+      </a>
+
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#capabilities" data-i18n="navCap">核心能力</a>
+          <a href="#projects" data-i18n="navProj">推荐模板</a>
+          <a href="#validation" data-i18n="navBench">真星基准</a>
+          <a href="#faq" data-i18n="navFaq">常见问题</a>
+        </div>
+        <button type="button" class="lang-toggle" id="topLangBtn" title="Switch language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+          </svg>
+          <span id="topLangLabel">English</span>
+        </button>
+        <div class="nav-actions">
+          <a class="btn-nav-white" href="https://github.com/AstroUpLab/dsh-satdesign-studio" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn-nav-green" href="/" data-i18n="navLaunch">启动工作台</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero-main">
+      <div class="hero-eyebrow" data-i18n="heroEyebrow">AI · SPACECRAFT DESIGN PLATFORM</div>
+      <h1 class="hero-h1" data-i18n="heroH1">卫星概念设计，快人一步。</h1>
+      <p class="hero-sub" data-i18n="heroSub">
+        轨道与链路闭环 · 跨吨位单机智能选型 · 三维无干涉装星与热控验证<br/>
+        用自然语言驱动 Phase 0/A 卫星总体论证，150 ms 输出可导出工程交付物
+      </p>
+
+      <button type="button" class="play-ring-btn" id="openPreviewBtn" aria-label="预览 3D 工作台与 CAE 实景">
+        <span class="play-inner">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+        </span>
+      </button>
+      <div class="play-caption" data-i18n="heroPlayCap">点击查看 8K PBR 三维装星 / 16×16 热控云图 / Walker 星座实景</div>
+    </div>
+  </header>
+
+  <!-- ======================== 2. CORE CAPABILITIES ======================== -->
+  <section class="band band-first" id="capabilities">
+    <div class="spine">
+      <h2 class="sec-h2" data-i18n="capH2">重新定义卫星总体设计</h2>
+      <p class="sec-sub" data-i18n="capSub">
+        把任务需求澄清、多学科耦合预算、69 款真实货架单机选型、三维无干涉装星与热控/结构校核整合到同一套确定性流水线中，把方案论证从数周压缩到分钟级。
+      </p>
+
+      <div class="cap-grid">
+        <!-- Card 1 -->
+        <article class="cap-card">
+          <div class="cap-stage mesh-1">
+            <div class="glass-pill">
+              <span class="pill-dot">◉</span>
+              <span data-i18n="pill1">任务洞察与需求闭环</span>
+              <span class="pill-chev">⌄</span>
+            </div>
+            <div class="cap-ui-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;">
+                <strong>MBSE 需求拆解与物理约束核查</strong>
+                <span class="mini-tag tag-green">6/6 门禁通过</span>
+              </div>
+              <div class="mini-trace-row">
+                <span>轨道 &amp; 大气阻力 (MSIS-00 高年)</span>
+                <code>520 km SSO · ΔV 496 m/s</code>
+              </div>
+              <div class="mini-trace-row">
+                <span>Ka / X 链路雨衰 (ITU-R P.618)</span>
+                <code>Eb/N0 +6.4 dB · PASS</code>
+              </div>
+            </div>
+          </div>
+          <div class="cap-foot">
+            <div>
+              <h3 class="cap-title" data-i18n="cap1Title">任务洞察与需求闭环</h3>
+              <p class="cap-desc" data-i18n="cap1Desc">自然语言解析轨道、分辨率与太阳活动年，缺参主动追问，拒绝编造指标</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="cap-card">
+          <div class="cap-stage mesh-2">
+            <div class="glass-pill">
+              <span class="pill-dot">⬡</span>
+              <span data-i18n="pill2">三维装星与热控校核</span>
+              <span class="pill-chev">⌄</span>
+            </div>
+            <div class="cap-ui-panel">
+              <div class="mini-thermal-wrap">
+                <img src="/images/thermal_cae_16x16.png" alt="16x16 表面热控 2D-FDM 云图" />
+                <div style="font-size:11.5px;line-height:1.6;">
+                  <div style="font-weight:600;color:#202521;margin-bottom:4px;">16×16 表面热网络 + 3D 零干涉</div>
+                  <div style="color:#5a655e;">碰撞体积：<strong style="color:#049d55;">0.0 cm³</strong> · 质心偏移 <strong>12.4 mm</strong></div>
+                  <div style="color:#5a655e;">太阳翼辐射：<strong>+68.4 °C / -69.4 °C</strong></div>
+                  <div style="margin-top:4px;"><span class="mini-tag tag-green">STEP / STL / CalculiX .inp</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cap-foot">
+            <div>
+              <h3 class="cap-title" data-i18n="cap2Title">三维装星与热控校核</h3>
+              <p class="cap-desc" data-i18n="cap2Desc">12 mm 铝蜂窝隔板双层布局、质心惯量配平与 ECSS 集总热网络自动终审</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 (Revealed by default like JetV's Smart Selection card!) -->
+        <article class="cap-card">
+          <div class="cap-stage mesh-3 revealed">
+            <div class="glass-pill">
+              <span class="pill-dot">⌖</span>
+              <span data-i18n="pill3">跨吨位智能选型</span>
+              <span class="pill-chev">⌄</span>
+            </div>
+            <div class="cap-ui-panel">
+              <table class="mini-bom">
+                <thead>
+                  <tr><th>编号</th><th>真实货架单机 (COTS)</th><th>量级</th><th>状态</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mini-id">PL-1</td>
+                    <td>SATLANTIS iSIM-170 (8.0 kg)</td>
+                    <td><span class="mini-tag tag-blue">微纳星</span></td>
+                    <td><span class="mini-tag tag-green">主选</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mini-id">PL-2</td>
+                    <td>Simera TriScape50 (0.48 kg)</td>
+                    <td><span class="mini-tag tag-purple">立方星</span></td>
+                    <td><span class="mini-tag tag-green">主选</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mini-id">EPS-1</td>
+                    <td>Saft VES180-2400 (24 kg)</td>
+                    <td><span class="mini-tag tag-amber">300kg级</span></td>
+                    <td><span class="mini-tag tag-green">主选</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mini-id">PR-2</td>
+                    <td>Exotrail Spaceware-M (4.4 kg)</td>
+                    <td><span class="mini-tag tag-blue">微纳星</span></td>
+                    <td><span class="mini-tag tag-purple">备选替代</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="cap-foot">
+            <div>
+              <h3 class="cap-title" data-i18n="cap3Title">跨吨位智能单机选型</h3>
+              <p class="cap-desc" data-i18n="cap3Desc">内置 69 款真实货架单机，覆盖 6U 立方星到 500 kg 小卫星，支持二供替代对比</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="cap-card">
+          <div class="cap-stage mesh-4">
+            <div class="glass-pill">
+              <span class="pill-dot">❖</span>
+              <span data-i18n="pill4">DSH 深度权衡与原子工具</span>
+              <span class="pill-chev">⌄</span>
+            </div>
+            <div class="cap-ui-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:12px;">
+                <strong>DeepSeek Harness 8 学科原子工具编排</strong>
+                <span class="mini-tag tag-blue">Working: 152 ms</span>
+              </div>
+              <div class="mini-trace-row">
+                <code>satdesign_mdo_size(apply=false)</code>
+                <span>500 vs 700 km 湿重扫参</span>
+              </div>
+              <div class="mini-trace-row">
+                <code>satdesign_thermal_check + icd_audit</code>
+                <span style="color:#049d55;font-weight:600;">3 轮修复全通过</span>
+              </div>
+            </div>
+          </div>
+          <div class="cap-foot">
+            <div>
+              <h3 class="cap-title" data-i18n="cap4Title">DSH 深度权衡与原子工具</h3>
+              <p class="cap-desc" data-i18n="cap4Desc">作为原生插件接入 DeepSeek Harness，支持无状态多路径权衡与一键打包 .zip 交付</p>
+            </div>
+            <a class="btn-try-outline" href="/?preset=sar-520" data-i18n="tryBtn">立即体验 →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 3. RECOMMENDED PROJECTS ======================== -->
+  <section class="band" id="projects">
+    <div class="spine">
+      <div class="sec-eyebrow">Recommend</div>
+      <h2 class="sec-h2" data-i18n="projH2">推荐工程模板</h2>
+      <p class="sec-sub" data-i18n="projSub">点击任意典型卫星工程模板，直接进入 3D 工作台实时重算、拖拽装星并一键导出全套交付物。</p>
+
+      <div class="proj-grid">
+        <a class="proj-card" href="/?preset=sar-520">
+          <div class="proj-thumb">
+            <img src="/images/hero_pbr_8k.png" alt="520 km 商业 SAR 卫星模板" />
+          </div>
+          <div class="proj-head">
+            <h3 class="proj-title" data-i18n="p1Title">520 km 商业 SAR 太阳高年论证</h3>
+            <span class="proj-pill tag-green" data-i18n="p1Tag">雷达成像</span>
+          </div>
+          <p class="proj-desc" data-i18n="p1Desc">太阳活动高年（F10.7≈210）与 85 W 雷达散热叠加，自动配平 OSR 散热面、霍尔电推进与 24h 电池放电。</p>
+          <div class="proj-meta">
+            <span><strong>108.8 kg</strong> / 9 单机 / 全闭环</span>
+            <span>~150 ms</span>
+          </div>
+        </a>
+
+        <a class="proj-card" href="/?preset=eo-500">
+          <div class="proj-thumb">
+            <img src="/images/thermal_cae_16x16.png" alt="500 km 亚米级光学遥感微纳星" />
+          </div>
+          <div class="proj-head">
+            <h3 class="proj-title" data-i18n="p2Title">500 km 亚米级光学遥感微纳星</h3>
+            <span class="proj-pill tag-blue" data-i18n="p2Tag">光学遥感</span>
+          </div>
+          <p class="proj-desc" data-i18n="p2Desc">0.8 m 光学相机 + 星载 AI 压缩 + X 波段 400 Mbps 数传，自动校核星敏遮光罩视场与 16×16 表面热分布。</p>
+          <div class="proj-meta">
+            <span><strong>80.8 kg</strong> / 0.8m GSD / 零干涉</span>
+            <span>~140 ms</span>
+          </div>
+        </a>
+
+        <a class="proj-card" href="/?preset=comms-550">
+          <div class="proj-thumb">
+            <img src="/images/constellation_8k.png" alt="550 km Ka 宽带通信小卫星" />
+          </div>
+          <div class="proj-head">
+            <h3 class="proj-title" data-i18n="p3Title">550 km Ka 宽带通信与星座</h3>
+            <span class="proj-pill tag-purple" data-i18n="p3Tag">低轨通信</span>
+          </div>
+          <p class="proj-desc" data-i18n="p3Desc">53° 倾斜轨道 Ka 波段相控阵载荷，完整计入 ITU-R P.618 6.8 dB 99% 降雨衰减与 Walker 星座重访分析。</p>
+          <div class="proj-meta">
+            <span><strong>100.3 kg</strong> / 800 Mbps / Ka 频段</span>
+            <span>~135 ms</span>
+          </div>
+        </a>
+
+        <a class="proj-card" href="/?preset=smallsat-350">
+          <div class="proj-thumb">
+            <div class="proj-thumb-svg">
+              <svg viewBox="0 0 320 180" width="100%" height="100%" fill="none">
+                <rect x="20" y="24" width="128" height="132" rx="10" fill="#ffffff" stroke="#d3dfd7"/>
+                <rect x="48" y="48" width="72" height="58" rx="6" fill="#049d55" fill-opacity="0.14" stroke="#049d55" stroke-width="1.5"/>
+                <rect x="64" y="60" width="40" height="34" rx="4" fill="#049d55"/>
+                <text x="84" y="128" text-anchor="middle" fill="#202521" font-size="11" font-weight="600">350 kg 级小卫星</text>
+                <text x="84" y="144" text-anchor="middle" fill="#00a85b" font-size="10" font-family="monospace">误差 11.98% MAPE</text>
+                <rect x="172" y="24" width="128" height="132" rx="10" fill="#ffffff" stroke="#d3dfd7"/>
+                <rect x="218" y="52" width="36" height="54" rx="4" fill="#4b70b8" fill-opacity="0.14" stroke="#4b70b8" stroke-width="1.5"/>
+                <rect x="226" y="62" width="20" height="34" rx="2" fill="#4b70b8"/>
+                <text x="236" y="128" text-anchor="middle" fill="#202521" font-size="11" font-weight="600">6U 立方星平台</text>
+                <text x="236" y="144" text-anchor="middle" fill="#4b70b8" font-size="10" font-family="monospace">7.3 kg · 220×340mm</text>
+              </svg>
+            </div>
+          </div>
+          <div class="proj-head">
+            <h3 class="proj-title" data-i18n="p4Title">350 kg 级高分小卫星 &amp; 6U 立方星</h3>
+            <span class="proj-pill tag-green" data-i18n="p4Tag">跨吨位目录</span>
+          </div>
+          <p class="proj-desc" data-i18n="p4Desc">全新扩展 3U–12U 立方星与 250–500 kg 小卫星单机目录，按任务吨位自动切换结构构型、能源与推力体系。</p>
+          <div class="proj-meta">
+            <span><strong>330.8 kg</strong> (大星) · <strong>7.3 kg</strong> (6U)</span>
+            <span>v1.5 新增</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 4. REAL ON-ORBIT VALIDATION MARQUEE ======================== -->
+  <section class="band" id="validation">
+    <div class="spine">
+      <div class="split-head">
+        <div>
+          <div class="badge-cluster" aria-hidden="true">
+            <span class="cluster-chip" style="background:#049d55;">EO</span>
+            <span class="cluster-chip" style="background:#1c462f;">SAR</span>
+            <span class="cluster-chip" style="background:#3c6bb5;">COM</span>
+            <span class="cluster-chip" style="background:#7a56a8;">6U</span>
+          </div>
+          <h2 class="sec-h2" data-i18n="valH2">77 颗真实在轨星盲测校验</h2>
+          <p class="sec-sub" data-i18n="valSub">不用虚构好评背书——直接拿 GCAT / UCS / WMO OSCAR / eoPortal 一手入轨数据做 2022–2026 时间留出盲测。</p>
+        </div>
+        <div class="split-note" data-i18n="valNote">SatDesign-Bench v0.2.0 实测记录 · 零调参</div>
+      </div>
+
+      <div class="marquee-viewport">
+        <div class="marquee-track" id="marqueeTrack">
+          <!-- Set 1 -->
+          <div class="val-card">
+            <div class="val-top"><span class="val-cospar">COSPAR 2024-095A · CN</span><span class="val-err">-4.1%</span></div>
+            <p class="val-quote">武汉一号高分光学小卫星（532 km SSO），公开湿重 345.0 kg，盲测输出 330.8 kg，300 kg 级目录自动匹配 0.75 m 光学载荷与 600 W 霍尔电推。</p>
+            <div class="val-foot"><span class="val-name">Wuhan-1 (2024)</span><span class="val-meta">held_out · Smallsat</span></div>
+          </div>
+          <div class="val-card">
+            <div class="val-top"><span class="val-cospar">COSPAR 2024-043AJ · US</span><span class="val-err">-4.6%</span></div>
+            <p class="val-quote">Orbital Sidekick GHOSt-5 高光谱微纳星（516 km SSO），公开湿重 85.0 kg，盲测输出 81.1 kg，零干涉三维装星与热控全部闭环。</p>
+            <div class="val-foot"><span class="val-name">GHOSt-5 (2024)</span><span class="val-meta">held_out · Microsat EO</span></div>
+          </div>
+          <div class="val-card">
+            <div class="val-top"><span class="val-cospar">COSPAR 2024-016D · CN</span><span class="val-err">-5.5%</span></div>
+            <p class="val-quote">泰景四号 03 星（532 km SSO），公开发射湿重 350.0 kg，盲测结果 330.8 kg，落入 ±20% 概念精度包络内。</p>
+            <div class="val-foot"><span class="val-name">Taijing-4 03 (2024)</span><span class="val-meta">held_out · Smallsat</span></div>
+          </div>
+          <div class="val-card">
+            <div class="val-top"><span class="val-cospar">COSPAR 2026-067CC · NO</span><span class="val-err">+7.2%</span></div>
+            <p class="val-quote">Mimir-1 商业低轨通信星（590 km SSO），公开发射湿重 93.0 kg，盲测输出 99.7 kg，在 2026 年最新入轨星上保持低偏差。</p>
+            <div class="val-foot"><span class="val-name">Mimir-1 (2026)</span><span class="val-meta">held_out · Microsat Comms</span></div>
+          </div>
+          <div class="val-card">
+            <div class="val-top"><span class="val-cospar">COSPAR 2023-084T · JP</span><span class="val-err">+7.9%</span></div>
+            <p class="val-quote">iQPS QPS-SAR-6 商业 X 波段雷达星（575 km SSO），公开湿重 100.0 kg，盲测输出 107.9 kg，完整复现星载雷达峰值功耗与蓄电池选型。</p>
+            <div class="val-foot"><span class="val-name">iQPS QPS-SAR-6 (2023)</span><span class="val-meta">held_out · Microsat SAR</span></div>
+          </div>
+          <div class="val-card">
+            <div class="val-top"><span class="val-cospar">COSPAR 2024-043D · US</span><span class="val-err">-8.7%</span></div>
+            <p class="val-quote">MethaneSAT 甲烷监测小卫星（594 km SSO，WMO OSCAR LTAN 13:00），公开湿重 362.0 kg，盲测输出 330.4 kg。</p>
+            <div class="val-foot"><span class="val-name">MethaneSAT (2024)</span><span class="val-meta">held_out · Smallsat</span></div>
+          </div>
+          <div class="val-card">
+            <div class="val-top"><span class="val-cospar">COSPAR 2026-100A · TW</span><span class="val-err">-17.2%</span></div>
+            <p class="val-quote">PEARL-1B 商业通信立方星（594 km SSO），公开湿重 8.8 kg，v1.5 立方星目录自动切换 6U 铝轨构型并给出 7.3 kg 闭环方案。</p>
+            <div class="val-foot"><span class="val-name">PEARL-1B (2026)</span><span class="val-meta">held_out · CubeSat</span></div>
+          </div>
+          <!-- Duplicate set for seamless CSS loop -->
+          <div class="val-card" aria-hidden="true">
+            <div class="val-top"><span class="val-cospar">COSPAR 2024-095A · CN</span><span class="val-err">-4.1%</span></div>
+            <p class="val-quote">武汉一号高分光学小卫星（532 km SSO），公开湿重 345.0 kg，盲测输出 330.8 kg，300 kg 级目录自动匹配 0.75 m 光学载荷与 600 W 霍尔电推。</p>
+            <div class="val-foot"><span class="val-name">Wuhan-1 (2024)</span><span class="val-meta">held_out · Smallsat</span></div>
+          </div>
+          <div class="val-card" aria-hidden="true">
+            <div class="val-top"><span class="val-cospar">COSPAR 2024-043AJ · US</span><span class="val-err">-4.6%</span></div>
+            <p class="val-quote">Orbital Sidekick GHOSt-5 高光谱微纳星（516 km SSO），公开湿重 85.0 kg，盲测输出 81.1 kg，零干涉三维装星与热控全部闭环。</p>
+            <div class="val-foot"><span class="val-name">GHOSt-5 (2024)</span><span class="val-meta">held_out · Microsat EO</span></div>
+          </div>
+          <div class="val-card" aria-hidden="true">
+            <div class="val-top"><span class="val-cospar">COSPAR 2024-016D · CN</span><span class="val-err">-5.5%</span></div>
+            <p class="val-quote">泰景四号 03 星（532 km SSO），公开发射湿重 350.0 kg，盲测结果 330.8 kg，落入 ±20% 概念精度包络内。</p>
+            <div class="val-foot"><span class="val-name">Taijing-4 03 (2024)</span><span class="val-meta">held_out · Smallsat</span></div>
+          </div>
+          <div class="val-card" aria-hidden="true">
+            <div class="val-top"><span class="val-cospar">COSPAR 2026-067CC · NO</span><span class="val-err">+7.2%</span></div>
+            <p class="val-quote">Mimir-1 商业低轨通信星（590 km SSO），公开发射湿重 93.0 kg，盲测输出 99.7 kg，在 2026 年最新入轨星上保持低偏差。</p>
+            <div class="val-foot"><span class="val-name">Mimir-1 (2026)</span><span class="val-meta">held_out · Microsat Comms</span></div>
+          </div>
+          <div class="val-card" aria-hidden="true">
+            <div class="val-top"><span class="val-cospar">COSPAR 2023-084T · JP</span><span class="val-err">+7.9%</span></div>
+            <p class="val-quote">iQPS QPS-SAR-6 商业 X 波段雷达星（575 km SSO），公开湿重 100.0 kg，盲测输出 107.9 kg，完整复现星载雷达峰值功耗与蓄电池选型。</p>
+            <div class="val-foot"><span class="val-name">iQPS QPS-SAR-6 (2023)</span><span class="val-meta">held_out · Microsat SAR</span></div>
+          </div>
+          <div class="val-card" aria-hidden="true">
+            <div class="val-top"><span class="val-cospar">COSPAR 2024-043D · US</span><span class="val-err">-8.7%</span></div>
+            <p class="val-quote">MethaneSAT 甲烷监测小卫星（594 km SSO，WMO OSCAR LTAN 13:00），公开湿重 362.0 kg，盲测输出 330.4 kg。</p>
+            <div class="val-foot"><span class="val-name">MethaneSAT (2024)</span><span class="val-meta">held_out · Smallsat</span></div>
+          </div>
+          <div class="val-card" aria-hidden="true">
+            <div class="val-top"><span class="val-cospar">COSPAR 2026-100A · TW</span><span class="val-err">-17.2%</span></div>
+            <p class="val-quote">PEARL-1B 商业通信立方星（594 km SSO），公开湿重 8.8 kg，v1.5 立方星目录自动切换 6U 铝轨构型并给出 7.3 kg 闭环方案。</p>
+            <div class="val-foot"><span class="val-name">PEARL-1B (2026)</span><span class="val-meta">held_out · CubeSat</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 5. CORE DATA KPI STRIP ======================== -->
+  <section class="band" id="metrics">
+    <div class="spine" style="padding-top:64px;padding-bottom:64px;">
+      <div class="core-data-grid">
+        <div>
+          <h2 class="sec-h2" data-i18n="kpiH2">核心实测数据</h2>
+          <p class="sec-sub" data-i18n="kpiSub">所有数字来自独立开源基准 SatDesign-Bench v0.2.0 实跑报告，可在本地 100% 复现。</p>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-cell">
+            <div class="kpi-num">152 ms</div>
+            <div class="kpi-label" data-i18n="kpi1">单次多学科耦合与 3D 装星平均耗时</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-num">R² 0.803</div>
+            <div class="kpi-label" data-i18n="kpi2">44 颗 2022–2026 全量级盲测相关系数（SMAD 为 -0.24）</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-num">100%</div>
+            <div class="kpi-label" data-i18n="kpi3">L1 物理验算、L3 压测陷阱与 L4 协同通过率</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 6. FAQ ACCORDION ======================== -->
+  <section class="band" id="faq">
+    <div class="spine">
+      <div class="faq-grid">
+        <div>
+          <div class="sec-eyebrow">FAQ</div>
+          <h2 class="sec-h2" data-i18n="faqH2">常见问题</h2>
+          <p class="sec-sub" data-i18n="faqSub">关于物理求解边界、多吨位支持与工程交付物。</p>
+        </div>
+
+        <div id="faqList">
+          <div class="faq-item open">
+            <button type="button" class="faq-btn">
+              <span data-i18n="q1">这套软件能直接替代 Nastran、Thermal Desktop 或 STK 做发射放行吗？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-body">
+              <p data-i18n="a1">不能，也不应该。SatDesign Studio 明确服务于 Phase 0 / 早期 Phase A 总体概念论证、竞标摸底与多方案权衡。结构模态采用 1D 6 站 Timoshenko 悬臂梁估算（±15–20%），热控采用 ECSS 集总网络 + 16×16 表面 2D-FDM（±10 °C）。进入 Phase B 详设时，可直接导出标准 STEP AP214、CalculiX .inp 有限元卡片与 CCSDS .oem 星历无缝衔接传统专业软件。</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn">
+              <span data-i18n="q2">和直接把需求发给 DeepSeek / GPT 相比，核心区别在哪里？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-body">
+              <p data-i18n="a2">在 SatDesign-Bench 受控 A/B 实测中，纯大模型（无工具）会出现三大失效：不同太阳活动年输出相同阻力 ΔV、按“质量上限 − 1.5 kg”凑数且无任何 3D 单机坐标、多约束修复率 0%。接入本工作台后，同一模型调用确定性求解器闭环验证，L4 协同通过率从 43.8% 提升至 100.0%（16/16），每项数字与求解器误差 ≤1.5%。</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn">
+              <span data-i18n="q3">现在支持哪些吨位的卫星？立方星和 300–500 kg 小卫星可以算吗？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-body">
+              <p data-i18n="a3">支持。v1.5 内置了 69 款真实公开货架单机（COTS），完整覆盖 3U–12U 立方星（&lt;20 kg）、30–250 kg 商业微纳星与 250–500 kg 小卫星三个量级，并支持 CSV/JSON 导入企业私有单机库及在线查询二供替代方案。在 2022–2026 留出盲测中，250–500 kg 级 MAPE 降至 11.98%（80% 落入 ±20%）。</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn">
+              <span data-i18n="q4">能导出哪些工程交付文件？是否支持一键打包？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-body">
+              <p data-i18n="a4">支持在工作台右上角“导出 → 一键打包全部交付物 (.zip)”一次性下载 8 份标准文件：STEP AP214 三维装配体、STL 网格、CalculiX 结构有限元卡片 (.inp)、CCSDS .oem 轨道星历、BOM 物料清单 (.csv)、Phase A/B 总体方案书 (.md)、逻辑 ICD 审计报告 (.json) 以及 MBSE 需求追溯矩阵 (.json)。</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn">
+              <span data-i18n="q5">如何作为插件接入 DeepSeek Harness (dsh)？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-body">
+              <p data-i18n="a5">本仓库本身就是标准的 dsh 插件包，内置 8 个学科级原子工具（MDO 预算、热控、结构/辐射、轨道/星座、ICD 审计、三维微调、BOM 选型与项目报告）以及右侧实时 3D 视口面板。安装后启动 dsh，Agent 可按需组合调用单学科工具，3D 视图自动实时同步刷新。</p>
+            </div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn">
+              <span data-i18n="q6">需要安装复杂的 Python 科学计算包或购买商业许可证吗？</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel"><div class="faq-body">
+              <p data-i18n="a6">完全不需要。SatDesign Studio 与 SatDesign-Bench 均采用 Apache 2.0 开源协议、纯 Python 3.10+ 标准库与原生 WebGL 实现，零第三方依赖，clone 仓库后一条命令即可在本地或内网服务器拉起服务。</p>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 7. PRE-FOOTER SPLIT CTA ======================== -->
+  <section class="cta-band">
+    <svg class="cta-dots-bg" id="ctaDotsSvg" viewBox="0 0 520 360" fill="none" aria-hidden="true"></svg>
+    <div class="spine" style="padding-top:72px;padding-bottom:72px;">
+      <div class="cta-inner">
+        <div>
+          <h2 class="cta-title" data-i18n="ctaTitle">从一句话任务需求，到可交付三维卫星方案</h2>
+          <p class="cta-sub" data-i18n="ctaSub">告别割裂的 Excel 预算表与手工试凑——让确定性物理引擎与 AI 协同完成总体摸底</p>
+        </div>
+        <a class="btn-cta-dark" href="/" data-i18n="ctaBtn">立即开始设计</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== 8. DARK ARCHITECTURAL FOOTER ======================== -->
+  <footer class="site-footer">
+    <div class="footer-spine">
+      <div class="footer-top">
+        <div>
+          <p class="footer-tagline" data-i18n="footerTag">用对话驱动可验证、可导出的商业卫星总体概念设计</p>
+          <p class="footer-copy">AstroUpLab · Open-Source Phase 0/A Spacecraft Engineering Workbench<br/>Apache License 2.0 · Zero Third-Party Dependencies</p>
+          <div class="footer-controls">
+            <button type="button" class="footer-lang-pill" id="footerLangBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+              </svg>
+              <span id="footerLangLabel">ZH</span>
+            </button>
+            <a class="footer-social" href="https://github.com/AstroUpLab/dsh-satdesign-studio" target="_blank" rel="noreferrer" aria-label="SatDesign Studio GitHub">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.72 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.95.68 1.92 0 1.39-.01 2.5-.01 2.84 0 .27.18.6.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4 data-i18n="fc1">产品入口</h4>
+            <ul>
+              <li><a href="/">3D 总体工作台</a></li>
+              <li><a href="/?preset=sar-520">商业 SAR 模板</a></li>
+              <li><a href="/?preset=cubesat-6u">6U 立方星模板</a></li>
+              <li><a href="/?preset=smallsat-350">350 kg 小卫星模板</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="fc2">展示与文档</h4>
+            <ul>
+              <li><a href="/landing">工程详解滚动页</a></li>
+              <li><a href="/showcase">路演幻灯片版</a></li>
+              <li><a href="#faq">工程边界与 FAQ</a></li>
+              <li><a href="/api/export?format=zip">下载当前方案包 (.zip)</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="fc3">开源生态</h4>
+            <ul>
+              <li><a href="https://github.com/AstroUpLab/dsh-satdesign-studio" target="_blank" rel="noreferrer">dsh-satdesign-studio</a></li>
+              <li><a href="https://github.com/AstroUpLab/satdesign-bench" target="_blank" rel="noreferrer">satdesign-bench (v0.2)</a></li>
+              <li><a href="https://github.com/AstroUpLab/satdesign-bench/blob/main/scripts/build_flight_dataset.py" target="_blank" rel="noreferrer">77 真星构建脚本</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 data-i18n="fc4">数据源与参考</h4>
+            <ul>
+              <li><a href="https://planet4589.org/space/gcat/" target="_blank" rel="noreferrer">GCAT 航天器总目录</a></li>
+              <li><a href="https://space.oscar.wmo.int/" target="_blank" rel="noreferrer">WMO OSCAR/Space</a></li>
+              <li><a href="https://www.ucs.org/resources/satellite-database" target="_blank" rel="noreferrer">UCS Satellite DB</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Giant outlined architectural wordmark (JetV signature) -->
+      <div class="wordmark-wrap" aria-hidden="true">
+        <svg viewBox="0 0 1160 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="wmStroke" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.44"/>
+              <stop offset="55%" stop-color="#00d66a" stop-opacity="0.20"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04"/>
+            </linearGradient>
+          </defs>
+          <text x="580" y="182" text-anchor="middle"
+                font-family="Inter, PingFang SC, -apple-system, sans-serif"
+                font-size="198" font-weight="600" letter-spacing="8"
+                fill="none" stroke="url(#wmStroke)" stroke-width="1.55">SatDesign</text>
+        </svg>
+      </div>
+      <div class="footer-bottom-note">SatDesign Studio v1.5 · SatDesign-Bench v0.2.0 (77 Real Flight Spacecraft)</div>
+    </div>
+  </footer>
+
+  <!-- ======================== PREVIEW MODAL ======================== -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-label="工作台实景预览">
+    <div class="modal-box">
+      <div class="modal-bar">
+        <div class="modal-tabs" id="modalTabs">
+          <button type="button" class="modal-tab active" data-src="/images/hero_pbr_8k.png" data-cap="8K NASA Blue Marble 离线地球 + 金属铝蜂窝隔板与开源飞行单机 STL 实机 PBR 渲染">8K PBR 三维装星</button>
+          <button type="button" class="modal-tab" data-src="/images/thermal_cae_16x16.png" data-cap="ECSS 集总热网络 + 16×16 表面 2D-FDM 热云图，实时显示高温/低温工况与 OSR 散热余量">16×16 热控云图</button>
+          <button type="button" class="modal-tab" data-src="/images/constellation_8k.png" data-cap="Walker Delta 星座轨道面相位可视化与平均重访周期分析">Walker 星座仿真</button>
+        </div>
+        <button type="button" class="modal-close" id="closePreviewBtn" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-img-stage">
+        <img id="modalImg" src="/images/hero_pbr_8k.png" alt="SatDesign Studio 实机截屏" />
+      </div>
+      <div class="modal-foot">
+        <span id="modalCap">8K NASA Blue Marble 离线地球 + 金属铝蜂窝隔板与开源飞行单机 STL 实机 PBR 渲染</span>
+        <a class="btn-nav-green" href="/">进入实时 3D 工作台 →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Concentric radial dot-matrix graphic for Pre-Footer CTA (exact JetV geometric accent)
+    (function drawCtaDots() {
+      const svg = document.getElementById("ctaDotsSvg");
+      if (!svg) return;
+      const ns = "http://www.w3.org/2000/svg";
+      const cx = 365, cy = 180;
+      const rings = 12;
+      for (let r = 1; r <= rings; r++) {
+        const radius = r * 24;
+        const count = Math.max(12, Math.round(r * 7.5));
+        for (let i = 0; i < count; i++) {
+          const ang = (i / count) * Math.PI * 2;
+          const x = cx + Math.cos(ang) * radius;
+          const y = cy + Math.sin(ang) * radius;
+          if (x < 10 || x > 515 || y < 5 || y > 355) continue;
+          const c = document.createElementNS(ns, "circle");
+          c.setAttribute("cx", x.toFixed(1));
+          c.setAttribute("cy", y.toFixed(1));
+          c.setAttribute("r", (1.6 + (r / rings) * 1.4).toFixed(2));
+          const hue = i % 5 === 0 ? "#4d7cff" : (i % 3 === 0 ? "#00b861" : "#18a868");
+          const op = Math.max(0.06, 0.36 * (1 - Math.abs(r - 7) / 8));
+          c.setAttribute("fill", hue);
+          c.setAttribute("fill-opacity", op.toFixed(2));
+          svg.appendChild(c);
+        }
+      }
+    })();
+
+    // 2. FAQ single-open accordion
+    document.querySelectorAll(".faq-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        const wasOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach((el) => el.classList.remove("open"));
+        if (!wasOpen) item.classList.add("open");
+      });
+    });
+
+    // 3. Hero Preview Modal
+    const modal = document.getElementById("previewModal");
+    const openBtn = document.getElementById("openPreviewBtn");
+    const closeBtn = document.getElementById("closePreviewBtn");
+    const modalImg = document.getElementById("modalImg");
+    const modalCap = document.getElementById("modalCap");
+    openBtn.addEventListener("click", () => modal.classList.add("open"));
+    closeBtn.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("open"); });
+    document.querySelectorAll(".modal-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".modal-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        modalImg.src = tab.dataset.src;
+        modalCap.textContent = tab.dataset.cap;
+      });
+    });
+
+    // 4. Working ZH / EN Language Switcher
+    const I18N_EN = {
+      brandSub: "Spacecraft MDO",
+      navCap: "Capabilities",
+      navProj: "Projects",
+      navBench: "Benchmarks",
+      navFaq: "FAQ",
+      navLaunch: "Open Studio",
+      heroEyebrow: "AI · SPACECRAFT DESIGN PLATFORM",
+      heroH1: "Spacecraft design, one step faster.",
+      heroSub: "Coupled orbit & link closure · Multi-scale COTS selection · Collision-free 3D packaging & thermal CAE<br/>Drive Phase 0/A satellite sizing with natural language — export engineering files in 150 ms.",
+      heroPlayCap: "Preview 8K PBR 3D Layout / 16×16 Thermal Map / Walker Constellation",
+      capH2: "Redefining spacecraft sizing",
+      capSub: "We unify mission clarification, multidisciplinary budgets, 69 flight-proven COTS units, 3D packaging, and thermal/structural gates into one deterministic workflow.",
+      pill1: "Mission insight & closure",
+      cap1Title: "Mission insight & closure",
+      cap1Desc: "Parse orbits, GSD, and solar-cycle F10.7 in natural language with zero fabricated specs",
+      pill2: "3D layout & thermal CAE",
+      cap2Title: "3D layout & thermal CAE",
+      cap2Desc: "Tiered 12 mm honeycomb decks, CoM balancing, 0.0 cm³ overlap, and ECSS thermal gating",
+      pill3: "Smart COTS selection",
+      cap3Title: "Multi-scale COTS selection",
+      cap3Desc: "69 real flight components spanning 6U CubeSats to 500 kg smallsats with second-source scoring",
+      pill4: "Deep trade & DSH tools",
+      cap4Title: "Deep trade & DSH plugin",
+      cap4Desc: "Native DeepSeek Harness plugin with 8 atomic discipline tools and one-click .zip bundle export",
+      tryBtn: "Try it →",
+      projH2: "Recommended Projects",
+      projSub: "Click any spacecraft mission template to launch directly into the live 3D workbench.",
+      p1Title: "520 km High-Solar Commercial SAR",
+      p1Tag: "SAR Radar",
+      p1Desc: "High-F10.7 atmospheric drag and 85 W SAR heat closure with auto-sized OSR radiators and Hall EP.",
+      p2Title: "500 km Sub-Meter Optical Microsat",
+      p2Tag: "Optical EO",
+      p2Desc: "0.8 m imager, onboard AI compression, 400 Mbps X-band downlink, and 16×16 surface thermal CAE.",
+      p3Title: "550 km Ka Broadband Comms",
+      p3Tag: "LEO Comms",
+      p3Desc: "53° inclined LEO Ka-band AESA payload with ITU-R P.618 6.8 dB rain fade and Walker revisit analysis.",
+      p4Title: "350 kg Smallsat & 6U CubeSat",
+      p4Tag: "Multi-Scale",
+      p4Desc: "Expanded v1.5 COTS catalog automatically switches chassis, power, and propulsion across mass scales.",
+      valH2: "Blind-calibrated on 77 real satellites",
+      valSub: "Zero invented testimonials — verified blind against 2022–2026 orbiting spacecraft from GCAT, UCS, WMO OSCAR, and eoPortal.",
+      valNote: "SatDesign-Bench v0.2.0 live records · zero held-out tuning",
+      kpiH2: "Core data",
+      kpiSub: "Every number comes from reproducible SatDesign-Bench v0.2.0 runs.",
+      kpi1: "Mean coupled MDO + 3D packaging solve time",
+      kpi2: "Cross-scale R² on 44 unseen 2022–2026 sats (vs SMAD -0.24)",
+      kpi3: "L1 Physics V&V, L3 MDO/Traps & L4 Agent Co-Design pass rate",
+      faqH2: "Frequently asked questions",
+      faqSub: "Engineering scope, multi-scale accuracy, and export formats.",
+      q1: "Can SatDesign Studio replace Nastran, Thermal Desktop, or STK for flight sign-off?",
+      a1: "No. It targets Phase 0 / early Phase A sizing and trade studies (1D Timoshenko beam modal ±15–20%, ECSS lumped + 16×16 2D-FDM thermal ±10 °C). Export STEP AP214, CalculiX .inp, and CCSDS .oem to continue into Phase B/C qualification.",
+      q2: "How does it differ from asking an LLM like DeepSeek or GPT directly?",
+      a2: "In controlled A/B tests on SatDesign-Bench, raw LLMs hallucinate static drag delta-V across solar cycles, hug mass caps with 0 3D boxes, and score 0% on constraint repair. Coupled to SatDesign Studio, the same model reaches 100% (16/16) on L4 with ≤1.5% numerical grounding.",
+      q3: "Which satellite mass classes are supported?",
+      a3: "v1.5 ships 69 flight-proven COTS units spanning 3U–12U CubeSats (<20 kg), 30–250 kg commercial microsats, and 250–500 kg smallsats (11.98% MAPE on unseen 2022–2026 smallsats), plus CSV import and second-source alternative ranking.",
+      q4: "What engineering deliverables can be exported?",
+      a4: "Download individually or as a single one-click .zip review bundle containing STEP AP214, STL, CalculiX .inp, CCSDS .oem, BOM CSV, Phase A/B Markdown report, logical ICD audit JSON, and MBSE RTM JSON.",
+      q5: "How does it integrate with DeepSeek Harness (dsh)?",
+      a5: "The repository is a native dsh plugin exposing 8 atomic discipline tools (MDO, thermal, structure, orbit, ICD, layout edit, COTS select, report) plus a live right-sidebar 3D viewport tab.",
+      q6: "Are any paid licenses or heavy Python dependencies required?",
+      a6: "None. Both SatDesign Studio and SatDesign-Bench are Apache 2.0 open-source, pure Python 3.10+ stdlib + native WebGL.",
+      ctaTitle: "From an idea to a verified 3D spacecraft",
+      ctaSub: "Replace fragmented spreadsheets with a deterministic physics workbench built for AI co-design",
+      ctaBtn: "Start Design",
+      footerTag: "Verifiable, export-ready spacecraft conceptual design through conversation",
+      fc1: "Workspace",
+      fc2: "Resources",
+      fc3: "Open Source",
+      fc4: "Primary Data"
+    };
+
+    const I18N_ZH = {};
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      I18N_ZH[el.dataset.i18n] = el.innerHTML;
+    });
+
+    let currentLang = "zh";
+    function toggleLanguage() {
+      currentLang = currentLang === "zh" ? "en" : "zh";
+      const dict = currentLang === "en" ? I18N_EN : I18N_ZH;
+      document.documentElement.lang = currentLang === "en" ? "en" : "zh-CN";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        if (dict[el.dataset.i18n]) el.innerHTML = dict[el.dataset.i18n];
+      });
+      document.getElementById("topLangLabel").textContent = currentLang === "zh" ? "English" : "简体中文";
+      document.getElementById("footerLangLabel").textContent = currentLang === "zh" ? "ZH" : "EN";
+    }
+    document.getElementById("topLangBtn").addEventListener("click", toggleLanguage);
+    document.getElementById("footerLangBtn").addEventListener("click", toggleLanguage);
+  </script>
+</body>
+</html>
