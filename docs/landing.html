@@ -323,8 +323,8 @@
           <div class="stat-label">SatDesign-Bench L1 物理与 L4 协同通过率</div>
         </div>
         <div>
-          <div class="stat-num">18 / 8</div>
-          <div class="stat-label">18 颗真实在轨星盲测 · 8 个 DSH 学科原子工具</div>
+          <div class="stat-num">77 / 8</div>
+          <div class="stat-label">77 颗真实在轨星盲测 · 8 个 DSH 学科原子工具</div>
         </div>
       </div>
 
@@ -537,7 +537,7 @@
     <div class="wrap">
       <div class="eyebrow">06 / Flight Calibration &amp; Engineering Boundaries</div>
       <h2>在真实入轨型号上验证，也如实交代软件不能做什么。</h2>
-      <p class="sub">SatDesign-Bench 收录了 18 颗公开资料齐全的在轨卫星，并严格区分 dev 与 held_out 盲测集，不针对测试星调参。</p>
+      <p class="sub">SatDesign-Bench v0.2 收录了 77 颗来自 GCAT / UCS / WMO OSCAR / eoPortal 的真实在轨卫星，严格按发射年份拆分为 dev（≤2021）与 held_out（2022–2026）盲测集，不针对测试星调参。</p>
 
       <div class="calib-grid">
         <div>
@@ -545,7 +545,7 @@
             <thead>
               <tr>
                 <th>在轨型号</th>
-                <th>划分</th>
+                <th>年份 / 划分</th>
                 <th>任务类别</th>
                 <th class="num">公开湿重</th>
                 <th class="num">盲测结果</th>
@@ -553,17 +553,18 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td>Capella Whitney</td><td class="mono dim">dev</td><td class="muted">X 波段 SAR</td><td class="num">107.0 kg</td><td class="num">107.5 kg</td><td class="num ok">+0.5%</td></tr>
-              <tr><td>Synspective StriX-α</td><td class="mono" style="color:var(--accent);">held_out</td><td class="muted">X 波段 SAR</td><td class="num">100.0 kg</td><td class="num">107.5 kg</td><td class="num ok">+7.5%</td></tr>
-              <tr><td>iQPS QPS-SAR</td><td class="mono" style="color:var(--accent);">held_out</td><td class="muted">X 波段 SAR</td><td class="num">100.0 kg</td><td class="num">107.9 kg</td><td class="num ok">+7.9%</td></tr>
-              <tr><td>ICEYE-X Class</td><td class="mono dim">dev</td><td class="muted">轻量化 SAR</td><td class="num">92.0 kg</td><td class="num">107.4 kg</td><td class="num ok">+16.8%</td></tr>
-              <tr><td>SSTL Carbonite-2</td><td class="mono" style="color:var(--accent);">held_out</td><td class="muted">1.0m 光学 EO</td><td class="num">100.0 kg</td><td class="num">80.7 kg</td><td class="num ok">-19.3%</td></tr>
-              <tr><td>SkySat-C (Planet)</td><td class="mono dim">dev</td><td class="muted">0.65m 光学 EO</td><td class="num">110.0 kg</td><td class="num">81.5 kg</td><td class="num warn">-25.9%</td></tr>
-              <tr><td>Varda W-1</td><td class="mono dim">dev</td><td class="muted">返回式卫星</td><td class="num">140.0 kg</td><td class="num">79.8 kg</td><td class="num warn">-43.0%</td></tr>
+              <tr><td>Capella Whitney</td><td class="mono dim">2020 / dev</td><td class="muted">X 波段 SAR</td><td class="num">107.0 kg</td><td class="num">107.5 kg</td><td class="num ok">+0.5%</td></tr>
+              <tr><td>GHOSt-5</td><td class="mono" style="color:var(--accent);">2024 / held_out</td><td class="muted">高光谱光学 EO</td><td class="num">85.0 kg</td><td class="num">81.1 kg</td><td class="num ok">-4.6%</td></tr>
+              <tr><td>Mimir-1</td><td class="mono" style="color:var(--accent);">2026 / held_out</td><td class="muted">商业低轨通信</td><td class="num">93.0 kg</td><td class="num">99.7 kg</td><td class="num ok">+7.2%</td></tr>
+              <tr><td>iQPS QPS-SAR-6</td><td class="mono" style="color:var(--accent);">2023 / held_out</td><td class="muted">X 波段 SAR</td><td class="num">100.0 kg</td><td class="num">107.9 kg</td><td class="num ok">+7.9%</td></tr>
+              <tr><td>SIGI 1</td><td class="mono" style="color:var(--accent);">2025 / held_out</td><td class="muted">商业低轨通信</td><td class="num">109.0 kg</td><td class="num">100.1 kg</td><td class="num ok">-8.2%</td></tr>
+              <tr><td>ICEYE-X Gen-2/3</td><td class="mono" style="color:var(--accent);">2022 / held_out</td><td class="muted">轻量化 SAR</td><td class="num">92.0 kg</td><td class="num">107.4 kg</td><td class="num ok">+16.8%</td></tr>
+              <tr><td>SkySat-C (Planet)</td><td class="mono dim">2016 / dev</td><td class="muted">0.65m 光学 EO</td><td class="num">110.0 kg</td><td class="num">81.5 kg</td><td class="num warn">-25.9%</td></tr>
+              <tr><td>Varda W-1</td><td class="mono" style="color:var(--accent);">2023 / held_out</td><td class="muted">返回式卫星</td><td class="num">140.0 kg</td><td class="num">79.8 kg</td><td class="num warn">-43.0%</td></tr>
             </tbody>
           </table>
           <p class="dim" style="font-size:12.5px;margin-top:12px;">
-            8 颗未见 30–250 kg 留出微纳星平均绝对误差（MAPE）为 43.17%，低于 SMAD 教材参数基线的 55.33%。在 &lt;20 kg 立方星与 400 kg 级平台上的误差偏大，源于当前内置器件库聚焦 80–150 kg 微纳平台。
+            26 颗 2022–2026 未见 30–250 kg 留出微纳星平均绝对误差（MAPE）为 45.05%（系统偏差仅 -0.3%），优于 SMAD 教材参数基线的 48.80%（偏差 -11.2%）。在 &lt;20 kg 立方星与 250–500 kg 平台上的误差偏大，源于当前内置器件库聚焦 80–150 kg 微纳平台。
           </p>
         </div>
 

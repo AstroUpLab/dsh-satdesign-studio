@@ -38,11 +38,11 @@ On the other hand, asking an LLM directly to "design a satellite" produces fluen
 
 We evaluated the **exact same model (`deepseek-chat`, `temperature=0.1`)** with and without SatDesign Studio on the independent, open-source **[`AstroUpLab/satdesign-bench`](https://github.com/AstroUpLab/satdesign-bench)** suite (zero cherry-picking, 100% reproducible):
 
-| System / Setup | L1 Physics V&V (`6` checks) | L2 Held-Out Microsat Calib (`8` unseen real sats) | L4 Agent Co-Design (`16` tasks) | L4 Constraint Repair | L4 Trade Study | L4 Anti-Hallucination | Real 3D / CAD / Thermal / ICD |
+| System / Setup | L1 Physics V&V (`6` checks) | L2 Held-Out Microsat Calib (`26` unseen `2022–2026` sats, `v0.2`) | L4 Agent Co-Design (`16` tasks) | L4 Constraint Repair | L4 Trade Study | L4 Anti-Hallucination | Real 3D / CAD / Thermal / ICD |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`deepseek-chat` + SatDesign Studio** | **`100.0%`** (`6/6`) | **`43.17%` MAPE** *(beats SMAD)* | **`100.0%`** (`16/16`) | **`100.0%`** (`4/4`) | **`100.0%`** (`4/4`) | **`100.0%`** (`4/4`) | **Yes** (`0.0 cm³` overlap, STEP/STL/OEM) |
+| **`deepseek-chat` + SatDesign Studio** | **`100.0%`** (`6/6`) | **`45.05%` MAPE** *(bias `-0.3%`, beats SMAD)* | **`100.0%`** (`16/16`) | **`100.0%`** (`4/4`) | **`100.0%`** (`4/4`) | **`100.0%`** (`4/4`) | **Yes** (`0.0 cm³` overlap, STEP/STL/OEM) |
 | **Pure `deepseek-chat` (No Studio)** | `83.3%` (`5/6`) | — *(no solver)* | `43.8%` (`7/16`) | **`0.0%`** (`0/4`) | **`0.0%`** (`0/4`) | `75.0%` (`3/4`) | **No** (`0` 3D boxes, text only) |
-| **SMAD Parametric Baseline** | `100.0%` (`6/6`) | `55.33%` MAPE | — | — | — | — | **No** (parametric formulas only) |
+| **SMAD Parametric Baseline** | `100.0%` (`6/6`) | `48.80%` MAPE *(bias `-11.2%`)* | — | — | — | — | **No** (parametric formulas only) |
 
 ### 3 Empirical Failure Modes of Pure LLMs Exposed by `SatDesign-Bench`
 
@@ -149,21 +149,22 @@ Every core solver is grounded in primary aerospace handbooks — zero arbitrary 
 
 ---
 
-## 📊 Real-Flight Blind Calibration (`SatDesign-Bench` L2)
+## 📊 Real-Flight Blind Calibration (`SatDesign-Bench v0.2.0` L2)
 
-Blind zero-tuning calibration across **18 publicly documented orbiting spacecraft** (`6 dev` + `12 held_out`) on [`AstroUpLab/satdesign-bench`](https://github.com/AstroUpLab/satdesign-bench):
+Blind zero-tuning calibration across **77 publicly documented orbiting spacecraft** (GCAT + UCS + WMO OSCAR + eoPortal/FCC, strictly split by launch year: `33 dev ≤2021` + `44 held_out 2022–2026`) on [`AstroUpLab/satdesign-bench`](https://github.com/AstroUpLab/satdesign-bench):
 
-| Flight-Proven Spacecraft | Split | Mission Class | Public Wet Mass | SatDesign Studio | Error | Status (`±20%`) |
+| Flight-Proven Spacecraft | Year / Split | Mission Class | Public Wet Mass | SatDesign Studio | Error | Status (`±20%`) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| **Capella Whitney** | `dev` | Commercial X-band Micro-SAR | 107.0 kg | **107.5 kg** | `+0.5%` | `PASS` |
-| **Synspective StriX-α** | `held_out` | Commercial X-band SAR | 100.0 kg | **107.5 kg** | `+7.5%` | `PASS` |
-| **iQPS QPS-SAR** | `held_out` | Commercial X-band SAR | 100.0 kg | **107.9 kg** | `+7.9%` | `PASS` |
-| **ICEYE-X Class** | `dev` | Lightweight X-band SAR | 92.0 kg | **107.4 kg** | `+16.8%` | `PASS` |
-| **SSTL Carbonite-2** | `held_out` | 1.0 m HD Video Optical EO | 100.0 kg | **80.7 kg** | `-19.3%` | `PASS` |
-| **SkySat-C (Planet)** | `dev` | 0.65 m High-Res Optical EO | 110.0 kg | **81.5 kg** | `-25.9%` | `WARN` *(lighter catalog optics)* |
-| **Varda W-1** | `dev` | Returnable Space Pharma Capsule | 140.0 kg | **79.8 kg** | `-43.0%` | `WARN` *(smaller catalog capsule)* |
+| **Capella Whitney** | `2020 / dev` | Commercial X-band Micro-SAR | 107.0 kg | **107.5 kg** | `+0.5%` | `PASS` |
+| **GHOSt-5** | `2024 / held_out` | Hyperspectral Optical EO | 85.0 kg | **81.1 kg** | `-4.6%` | `PASS` |
+| **Mimir-1** | `2026 / held_out` | Commercial LEO Comms | 93.0 kg | **99.7 kg** | `+7.2%` | `PASS` |
+| **iQPS QPS-SAR-6** | `2023 / held_out` | Commercial X-band SAR | 100.0 kg | **107.9 kg** | `+7.9%` | `PASS` |
+| **SIGI 1** | `2025 / held_out` | Commercial LEO Comms | 109.0 kg | **100.1 kg** | `-8.2%` | `PASS` |
+| **ICEYE-X Gen-2/3** | `2022 / held_out` | Lightweight X-band SAR | 92.0 kg | **107.4 kg** | `+16.8%` | `PASS` |
+| **SkySat-C (Planet)** | `2016 / dev` | 0.65 m High-Res Optical EO | 110.0 kg | **81.5 kg** | `-25.9%` | `WARN` *(lighter catalog optics)* |
+| **Varda W-1** | `2023 / held_out` | Returnable Space Pharma Capsule | 140.0 kg | **79.8 kg** | `-43.0%` | `WARN` *(smaller catalog capsule)* |
 
-> **Full Held-Out Transparency**: Across all 8 unseen `held_out` 30–250 kg microsatellites, SatDesign Studio achieves **`43.17%` MAPE** (outperforming the textbook SMAD parametric baseline's `55.33%` MAPE by >12 points). On `<20 kg` 3U/6U CubeSats and `400+ kg` smallsats, accuracy drops because our current COTS catalog targets the 80–150 kg microsat class — adding verified 3U/6U/12U CubeSat & 300 kg bus families is our top roadmap item.
+> **Full Held-Out Transparency (`v0.2.0`)**: Across all **26 unseen `2022–2026` commercial microsatellites (30–250 kg)**, SatDesign Studio achieves **`45.05%` MAPE** with virtually zero systematic bias (`-0.3%` signed bias, `23.1%` within `±20%`; EO `52.14%`, SAR `41.57%`, Comms `35.51%` / `50%` within `±20%`), outperforming the textbook SMAD parametric baseline (`48.80%` MAPE, `-11.2%` bias, `19.2%` coverage). On out-of-scale `250–500 kg` smallsats (`71.76%` MAPE) and `<20 kg` 3U–12U CubeSats, errors remain high because our current COTS catalog targets the 80–150 kg microsat class — adding verified 3U/6U/12U CubeSat & 300 kg bus families is our top roadmap item.
 
 ---
 
