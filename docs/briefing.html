@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SatDesign Studio — 打造卫星设计制造领域的“ARM”战略汇报</title>
+  <style>
+    :root {
+      --navy: #0c1933;
+      --navy-card: #13264a;
+      --paper: #f2f5fa;
+      --surface: #ffffff;
+      --ink: #141b26;
+      --ink-75: rgba(20, 27, 38, 0.78);
+      --ink-58: rgba(20, 27, 38, 0.58);
+      --ink-42: rgba(20, 27, 38, 0.44);
+      --blue: #123b8a;
+      --blue-bright: #1e56c2;
+      --sky: #60a5fa;
+      --blue-tint: rgba(18, 59, 138, 0.07);
+      --rule: rgba(18, 59, 138, 0.16);
+      --rule-strong: rgba(18, 59, 138, 0.28);
+      --ok: #0d8a53;
+      --ok-bg: #e7f7ef;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --red: #c81e1e;
+      --red-bg: #fde8e8;
+      --font-sans: "Inter", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--paper); }
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(18, 59, 138, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(18, 59, 138, 0.08) 1px, transparent 1px),
+        linear-gradient(rgba(18, 59, 138, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(18, 59, 138, 0.035) 1px, transparent 1px);
+      background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    img { display: block; max-width: 100%; }
+
+    /* Sticky Top Executive Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(12, 25, 51, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(96, 165, 250, 0.25);
+      color: #ffffff;
+    }
+    .top-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      height: 62px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background: rgba(96, 165, 250, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      color: rgba(226, 232, 240, 0.80);
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: #93c5fd; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.18s;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    .btn-sky {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .btn-sky:hover { background: #1d4ed8; }
+    .btn-blue {
+      background: var(--blue);
+      color: #ffffff;
+      height: 40px;
+      padding: 0 18px;
+      font-size: 13.5px;
+    }
+    .btn-blue:hover { background: #0d2d6c; }
+
+    /* Container */
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+    .sheet {
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      background: rgba(242, 245, 250, 0.78);
+    }
+    .chap {
+      padding: 62px 40px;
+      border-bottom: 1px solid var(--rule);
+      position: relative;
+    }
+    .chap-dark {
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(96, 165, 250, 0.22);
+    }
+
+    /* Section Headings */
+    .ch-fig {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .chap-dark .ch-fig { color: var(--sky); }
+    .ch-h2 {
+      font-size: clamp(24px, 2.7vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .ch-sub {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--ink-58);
+      max-width: 840px;
+      margin-bottom: 30px;
+    }
+    .chap-dark .ch-sub { color: #cbd5e1; }
+
+    /* Cover Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 38px;
+      align-items: center;
+    }
+    .hero-h1 {
+      font-size: clamp(32px, 3.8vw, 48px);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin: 14px 0 18px;
+    }
+    .hero-h1 span { color: var(--sky); }
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .hk-card {
+      background: var(--navy-card);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      border-radius: 5px;
+      padding: 14px;
+    }
+    .hk-val { font-family: var(--font-mono); font-size: 21px; font-weight: 700; color: var(--sky); }
+    .hk-lbl { font-size: 11.5px; color: #cbd5e1; margin-top: 4px; line-height: 1.35; }
+    .hero-plate {
+      background: var(--navy-card);
+      border: 1px solid rgba(96, 165, 250, 0.34);
+      border-radius: 6px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-plate img { width: 100%; border-radius: 4px; border: 1px solid rgba(96, 165, 250, 0.26); }
+
+    /* Phase 0 -> Phase E Interactive Flow */
+    .phase-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .phase-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+      display: flex;
+      flex-direction: column;
+    }
+    .phase-card:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .phase-card.covered { border: 1.5px solid var(--blue); }
+    .phase-card.active { box-shadow: 0 0 0 2px var(--blue-bright), 0 12px 24px rgba(18, 59, 138, 0.14); }
+    .phase-hd {
+      padding: 10px 10px;
+      background: #e2e8f0;
+      text-align: center;
+    }
+    .phase-card.covered .phase-hd { background: var(--blue); color: #ffffff; }
+    .phase-code { font-family: var(--font-mono); font-size: 10px; font-weight: 700; opacity: 0.8; }
+    .phase-name { font-size: 14px; font-weight: 700; margin-top: 2px; }
+    .phase-bd { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .phase-dur { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--blue); }
+    .phase-txt { font-size: 12px; line-height: 1.5; color: var(--ink-58); flex: 1; }
+    .pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 3px;
+      text-align: center;
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok); }
+    .pill-blue { background: var(--blue-tint); color: var(--blue); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); }
+    .pill-red { background: var(--red-bg); color: var(--red); }
+
+    .phase-detail-box {
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-left: 4px solid var(--blue);
+      border-radius: 4px;
+      padding: 18px 22px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    /* Before/After Problem Rows */
+    .prob-list { display: flex; flex-direction: column; gap: 12px; }
+    .prob-row {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      display: grid;
+      grid-template-columns: 56px 190px 1fr 28px 1.1fr 120px;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+    }
+    .prob-idx { font-family: var(--font-mono); font-size: 17px; font-weight: 700; color: var(--blue); text-align: center; }
+    .prob-name { font-size: 14.5px; font-weight: 700; }
+    .prob-old { background: var(--red-bg); color: #991b1b; padding: 9px 12px; border-radius: 4px; font-size: 12.5px; line-height: 1.45; }
+    .prob-new { background: var(--blue-tint); color: var(--ink); padding: 9px 12px; border-radius: 4px; font-size: 12.5px; line-height: 1.45; }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-dark {
+      background: var(--navy-card);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      border-radius: 5px;
+      padding: 20px;
+      color: #e2e8f0;
+    }
+    .preset-mini {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .preset-mini:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .preset-mini img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+    .preset-mini-cap { padding: 10px 12px; font-size: 12.5px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Tables */
+    .tbl-wrap { background: var(--surface); border: 1px solid var(--rule); border-radius: 5px; overflow-x: auto; }
+    table.std-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.std-tbl th {
+      background: var(--blue);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-align: left;
+      padding: 10px 12px;
+      white-space: nowrap;
+    }
+    table.std-tbl td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(18, 59, 138, 0.08);
+      color: var(--ink-75);
+      line-height: 1.45;
+    }
+    table.std-tbl tr:nth-child(even) td { background: #f8fafd; }
+    table.std-tbl tr.tot-row td { background: var(--blue-tint); font-weight: 700; color: var(--blue); }
+    .mono { font-family: var(--font-mono); font-size: 11.8px; }
+
+    /* Product Matrix Cards */
+    .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .prod-hd { padding: 16px 18px; color: #ffffff; }
+    .prod-bd { padding: 16px 18px; flex: 1; display: flex; flex-direction: column; gap: 10px; font-size: 12.8px; line-height: 1.55; color: var(--ink-58); }
+    .prod-bd ul { padding-left: 16px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .prod-ft { padding: 10px 14px; font-size: 12px; font-weight: 700; border-top: 1px solid var(--rule); background: #f8fafd; text-align: center; }
+
+    /* Flywheel */
+    .fly-step {
+      background: rgba(12, 25, 51, 0.72);
+      border: 1px solid rgba(96, 165, 250, 0.30);
+      border-radius: 5px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .fly-step h4 { font-size: 14px; color: var(--sky); margin-bottom: 5px; }
+    .fly-step p { font-size: 12.5px; color: #cbd5e1; line-height: 1.55; }
+
+    /* Fullscreen Slide Deck Mode */
+    body.deck-mode { overflow: hidden; }
+    body.deck-mode .sheet { border: none; background: transparent; }
+    body.deck-mode .wrap { max-width: 100%; padding: 0; }
+    body.deck-mode .chap {
+      display: none;
+      min-height: calc(100vh - 62px);
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 36px 40px 80px;
+      border-bottom: none;
+    }
+    body.deck-mode .chap.chap-dark { max-width: 100%; padding-left: max(40px, calc((100vw - 1240px)/2)); padding-right: max(40px, calc((100vw - 1240px)/2)); }
+    body.deck-mode .chap.deck-active { display: block; overflow-y: auto; max-height: calc(100vh - 62px); }
+    .deck-hud {
+      display: none;
+      position: fixed;
+      bottom: 18px;
+      right: 24px;
+      z-index: 80;
+      background: rgba(12, 25, 51, 0.92);
+      border: 1px solid rgba(96, 165, 250, 0.38);
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: #ffffff;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+    body.deck-mode .deck-hud { display: inline-flex; }
+    .deck-hud button {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .deck-hud button:hover { background: #2563eb; }
+
+    @media (max-width: 1080px) {
+      .hero-grid, .phase-detail-box, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .phase-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .prob-row { grid-template-columns: 1fr; gap: 8px; }
+      .nav-links { display: none; }
+      .chap { padding: 36px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Executive Navigation -->
+  <header class="top-bar">
+    <div class="top-inner">
+      <a class="brand" href="#ch-cover">
+        <span>SatDesign Studio</span>
+        <span class="brand-tag">EXECUTIVE BRIEFING</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#ch-lifecycle">全流程断点</a>
+        <a href="#ch-problems">解决什么问题</a>
+        <a href="#ch-highlights">功能亮点</a>
+        <a href="#ch-bench">77星盲测</a>
+        <a href="#ch-next">下一步产品</a>
+        <a href="#ch-arm">航天 ARM 战略</a>
+        <a href="#ch-roadmap">路线图与演示</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" id="btnToggleDeck">⤢ 切换 PPT 翻页模式</button>
+        <a class="btn btn-ghost" href="/briefing.pptx" download>↓ 下载 PPTX</a>
+        <a class="btn btn-sky" href="/?preset=eo-500" target="_blank">打开实时 3D 工作台 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="sheet">
+
+      <!-- ==================== CH 01: COVER ==================== -->
+      <section class="chap chap-dark deck-active" id="ch-cover">
+        <div class="hero-grid">
+          <div>
+            <div class="ch-fig">DOC.STRAT-2026 // EXECUTIVE BRIEFING · AEROSPACE ARM VISION</div>
+            <h1 class="hero-h1">SatDesign Studio<br/>打造卫星设计制造领域的<br/><span>“ARM” 标准平台</span></h1>
+            <p class="ch-sub" style="margin-bottom:20px;">
+              从商业卫星全流程研发断点切入，以 <strong>确定性多学科物理引擎 + 160 款实测 COTS 单机库 + 77 颗真星盲测标准</strong> 为底座，向上延伸 Phase B/C 详设与 AIT 工具链，向下沉淀经验证的标准化卫星母线参考 IP。
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="btn btn-sky" style="height:40px;padding:0 18px;" href="/?preset=eo-500" target="_blank">现场打开 3D 工作台 →</a>
+              <a class="btn btn-ghost" style="height:40px;padding:0 16px;" href="/home#catalog" target="_blank">浏览 160 款 COTS 单机库</a>
+              <a class="btn btn-ghost" style="height:40px;padding:0 16px;" href="/briefing.pptx" download>↓ 下载 12 页 PPTX 文件</a>
+            </div>
+            <div class="hero-kpis">
+              <div class="hk-card"><div class="hk-val">152 ms</div><div class="hk-lbl">多学科耦合求解与三维无干涉装星</div></div>
+              <div class="hk-card"><div class="hk-val">160 款</div><div class="hk-lbl">109 家厂商跨吨位真实 COTS 单机</div></div>
+              <div class="hk-card"><div class="hk-val">77 颗</div><div class="hk-lbl">真星留出盲测 (R²=0.803 · 11.98% MAPE)</div></div>
+              <div class="hk-card"><div class="hk-val">100%</div><div class="hk-lbl">L1 物理 / L3 压测 / L4 Agent 协同</div></div>
+            </div>
+          </div>
+          <div class="hero-plate">
+            <div style="font-family:var(--font-mono);font-size:10.5px;color:#93c5fd;display:flex;justify-content:space-between;">
+              <span>FIG 01 // SUBMETER-EO-500 · WEBGL PBR &amp; CAD BLUEPRINT</span>
+              <span>V1.6 · ZIZHE WANG</span>
+            </div>
+            <img src="/images/hero_3d_clean.png" alt="Real 3D WebGL PBR Render" />
+            <img src="/images/hero_blueprint_clean.png" alt="Pixel-Aligned CAD Blueprint" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CH 02: FULL SPACECRAFT LIFECYCLE ==================== -->
+      <section class="chap" id="ch-lifecycle">
+        <div class="ch-fig">CH 01 // SPACECRAFT DESIGN &amp; MANUFACTURING LIFECYCLE (PHASE 0 → PHASE E)</div>
+        <h2 class="ch-h2">卫星设计制造全流程全景与行业核心断点</h2>
+        <p class="ch-sub">
+          航天系统工程经典规律：<strong>Phase 0/A 仅花掉总研发费用的 5%–8%，却锁定了整星 70%–80% 的制造成本与研制周期</strong>。但目前商业航天最缺标准化工具的，恰恰是前端总体论证到详设的衔接。点击下方任意阶段查看断点与我们的产品规划：
+        </p>
+
+        <div class="phase-row" id="phaseRow">
+          <div class="phase-card covered active" data-phase="0">
+            <div class="phase-hd"><div class="phase-code">PHASE 0</div><div class="phase-name">任务论证</div></div>
+            <div class="phase-bd">
+              <div class="phase-dur">周期：1–2 周</div>
+              <div class="phase-txt">用户需求拆解、轨道高度与倾角选择、分辨率/通信容量摸底。</div>
+              <span class="pill pill-ok">当前软件已覆盖</span>
+            </div>
+          </div>
+          <div class="phase-card covered" data-phase="1">
+            <div class="phase-hd"><div class="phase-code">PHASE A</div><div class="phase-name">总体概念设计</div></div>
+            <div class="phase-bd">
+              <div class="phase-dur">周期：1–3 月</div>
+              <div class="phase-txt">MDO 预算闭环、COTS 选型、3D 装星、热/力/CONOPS/ICD 校验。</div>
+              <span class="pill pill-ok">当前软件已覆盖</span>
+            </div>
+          </div>
+          <div class="phase-card" data-phase="2">
+            <div class="phase-hd"><div class="phase-code">PHASE B</div><div class="phase-name">初样详设仿真</div></div>
+            <div class="phase-bd">
+              <div class="phase-dur">周期：3–6 月</div>
+              <div class="phase-txt">高精度 3D 结构 FEA、蒙特卡洛热辐射、线束原理图与初样评审。</div>
+              <span class="pill pill-blue">二期 Pro 切入</span>
+            </div>
+          </div>
+          <div class="phase-card" data-phase="3">
+            <div class="phase-hd"><div class="phase-code">PHASE C</div><div class="phase-name">正样投产 AIT</div></div>
+            <div class="phase-bd">
+              <div class="phase-dur">周期：6–12 月</div>
+              <div class="phase-txt">结构机加、线束下料、总装集成、电测/热真空/振动试验。</div>
+              <span class="pill pill-warn">中远期 AIT 闭环</span>
+            </div>
+          </div>
+          <div class="phase-card" data-phase="4">
+            <div class="phase-hd"><div class="phase-code">PHASE D</div><div class="phase-name">发射在轨交付</div></div>
+            <div class="phase-bd">
+              <div class="phase-dur">周期：2–4 月</div>
+              <div class="phase-txt">靶场测试、星箭对接分离、入轨展开与在轨功能验收。</div>
+              <span class="pill pill-blue">发射合规前置</span>
+            </div>
+          </div>
+          <div class="phase-card" data-phase="5">
+            <div class="phase-hd"><div class="phase-code">PHASE E</div><div class="phase-name">星座运控离轨</div></div>
+            <div class="phase-bd">
+              <div class="phase-dur">周期：3–7 年</div>
+              <div class="phase-txt">星座日常运控、在轨健康监测、寿命末期 FCC 5年主动离轨。</div>
+              <span class="pill pill-blue">孪生数据反演</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase-detail-box" id="phaseDetailBox">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--blue);margin-bottom:6px;" id="pdTag">PHASE 0 &amp; A // 决定 70–80% 整星成本的黄金入口</div>
+            <h3 style="font-size:18px;margin-bottom:8px;" id="pdTitle">当前最大断点：工具烟囱割裂 + 纸面闭合实物撞车 + AI 物理幻觉</h3>
+            <p style="font-size:13.5px;line-height:1.7;color:var(--ink-58);" id="pdDesc">
+              传统总体论证依赖 6 个专业组分别用 Excel、STK、SolidWorks、Thermal Desktop 人工传表，改一个轨道高度或载荷型号往往返工 2–4 周；同时单机参数散落在上百份 PDF 规格书中，纸面预算没做三维装星，进入 Phase B 才暴露干涉与散热不足，变更代价放大 10 倍。
+            </p>
+          </div>
+          <div style="background:#f8fafd;border:1px solid var(--rule);border-radius:4px;padding:12px;">
+            <svg viewBox="0 0 360 155" width="100%" fill="none">
+              <text x="10" y="14" fill="#123b8a" font-family="monospace" font-size="9.5" font-weight="700">COST LOCKED vs CHANGE PENALTY (NASA SP-2016)</text>
+              <line x1="28" y1="130" x2="345" y2="130" stroke="#94a3b8" stroke-width="1"/>
+              <line x1="28" y1="24" x2="28" y2="130" stroke="#94a3b8" stroke-width="1"/>
+              <!-- Phase 0/A Highlight Zone -->
+              <rect x="29" y="24" width="106" height="106" fill="rgba(18,59,138,0.08)"/>
+              <text x="82" y="38" text-anchor="middle" fill="#123b8a" font-family="monospace" font-size="8.5" font-weight="700">PHASE 0/A (75% LOCK)</text>
+              <!-- Cost Committed Curve -->
+              <path d="M 30 124 C 70 65, 110 42, 165 36 L 340 30" stroke="#123b8a" stroke-width="2.2"/>
+              <text x="242" y="25" fill="#123b8a" font-size="8.5" font-weight="700">已锁定成本 (70-80%)</text>
+              <!-- Change Cost Curve -->
+              <path d="M 30 126 C 140 124, 230 112, 338 38" stroke="#c81e1e" stroke-width="2" stroke-dasharray="4 2"/>
+              <text x="166" y="78" fill="#c81e1e" font-size="8.5" font-weight="700">后期变更代价 (10×-100×)</text>
+              <text x="55" y="145" fill="#475569" font-family="monospace" font-size="8.5">Ph 0/A</text>
+              <text x="148" y="145" fill="#475569" font-family="monospace" font-size="8.5">Ph B</text>
+              <text x="225" y="145" fill="#475569" font-family="monospace" font-size="8.5">Ph C AIT</text>
+              <text x="302" y="145" fill="#475569" font-family="monospace" font-size="8.5">Ph D/E</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CH 03: PROBLEMS SOLVED ==================== -->
+      <section class="chap" id="ch-problems">
+        <div class="ch-fig">CH 02 // VALUE PROPOSITION · WHAT SATDESIGN STUDIO SOLVES TODAY</div>
+        <h2 class="ch-h2">我们的软件解决了哪 5 个最痛的工程问题？</h2>
+        <p class="ch-sub">不是做一个“概念效果图工具”，而是用零依赖确定性物理求解器，把商业卫星 Phase 0/A 最容易踩坑的 5 件事做成毫秒级自动门控。</p>
+
+        <div class="prob-list">
+          <div class="prob-row">
+            <div class="prob-idx">01</div>
+            <div class="prob-name">多学科预算割裂</div>
+            <div class="prob-old"><strong>传统痛点：</strong>Excel 手工跨组迭代 2–4 周，改一个轨道高度 6 个专业重新传表。</div>
+            <div style="text-align:center;color:var(--blue);font-weight:700;">→</div>
+            <div class="prob-new"><strong>SatDesign：</strong>152 ms 耦合不动点求解，一次输入同步收敛轨道/链路/能源/推进/结构/成本。</div>
+            <span class="pill pill-ok">提效 100×+</span>
+          </div>
+          <div class="prob-row">
+            <div class="prob-idx">02</div>
+            <div class="prob-name">算得过、装不下</div>
+            <div class="prob-old"><strong>传统痛点：</strong>Phase A 无三维实体，进入 Phase B 才发现单机碰撞、太阳翼挡星敏视场。</div>
+            <div style="text-align:center;color:var(--blue);font-weight:700;">→</div>
+            <div class="prob-new"><strong>SatDesign：</strong>自动双层 12 mm 铝蜂窝装星，0.0 cm³ 碰撞检测 + 视场锥遮挡 + 3D A* 避障线束。</div>
+            <span class="pill pill-ok">零几何返工</span>
+          </div>
+          <div class="prob-row">
+            <div class="prob-idx">03</div>
+            <div class="prob-name">静态平衡、在轨掉电</div>
+            <div class="prob-old"><strong>传统痛点：</strong>只算静态日均功耗，实飞遇到连续过境把电池 SOC 拉穿或星载固存溢出。</div>
+            <div style="text-align:center;color:var(--blue);font-weight:700;">→</div>
+            <div class="prob-new"><strong>SatDesign：</strong>24h 真实 ECI→ECEF 地面站过境 + 充放电双路径 SOC/DOD + 固存排空闭环。</div>
+            <span class="pill pill-ok">贴近真实飞控</span>
+          </div>
+          <div class="prob-row">
+            <div class="prob-idx">04</div>
+            <div class="prob-name">纸面方案、发射卡壳</div>
+            <div class="prob-old"><strong>传统痛点：</strong>漏算发射收拢态动挠度，或忽视 FCC 5 年强制离轨 ΔV 导致推进剂不足。</div>
+            <div style="text-align:center;color:var(--blue);font-weight:700;">→</div>
+            <div class="prob-new"><strong>SatDesign：</strong>收拢态 2.5g 动挠度净空门控 + ISO 27852 衰减积分 + 主动霍曼离轨燃料校核。</div>
+            <span class="pill pill-ok">发射合规前置</span>
+          </div>
+          <div class="prob-row">
+            <div class="prob-idx">05</div>
+            <div class="prob-name">大模型物理幻觉</div>
+            <div class="prob-old"><strong>传统痛点：</strong>纯 LLM 写方案会在不同太阳年输出相同阻力 ΔV、凑数湿重、修复率 0%。</div>
+            <div style="text-align:center;color:var(--blue);font-weight:700;">→</div>
+            <div class="prob-new"><strong>SatDesign：</strong>DeepSeek Harness 8 个原子工具，缺参追问、数值误差 ≤1.5%、3D 视口实时联动。</div>
+            <span class="pill pill-ok">L4 实测 100%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CH 04: PRODUCT HIGHLIGHTS & 160 COTS ==================== -->
+      <section class="chap" id="ch-highlights">
+        <div class="ch-fig">CH 03 // PRODUCT FUNCTIONALITY &amp; ENGINEERING HIGHLIGHTS</div>
+        <h2 class="ch-h2">软件核心功能细节亮点：3D 装星 × 160 款 COTS × ECSS 深度物理闭环</h2>
+        <p class="ch-sub">纯 Python 3.10+ 零外部依赖后端 + 原生 60 FPS WebGL，点击下方任意实景卡片可直接在新标签页拉起实时工作台现场演示。</p>
+
+        <!-- 4 Real Preset Cards -->
+        <div class="grid-4" style="margin-bottom:24px;">
+          <a class="preset-mini" href="/?preset=sar-520" target="_blank">
+            <img src="/images/preset_sar520.png" alt="520km SAR" />
+            <div class="preset-mini-cap"><span>520 km 商业 SAR</span><span class="mono" style="color:var(--blue);">108.8 kg ↗</span></div>
+          </a>
+          <a class="preset-mini" href="/?preset=eo-500" target="_blank">
+            <img src="/images/preset_eo500.png" alt="500km EO" />
+            <div class="preset-mini-cap"><span>500 km 亚米级光学</span><span class="mono" style="color:var(--blue);">81.2 kg ↗</span></div>
+          </a>
+          <a class="preset-mini" href="/?preset=comms-550" target="_blank">
+            <img src="/images/preset_comms550.png" alt="550km Ka Comms" />
+            <div class="preset-mini-cap"><span>550 km Ka 宽带通信</span><span class="mono" style="color:var(--blue);">100.3 kg ↗</span></div>
+          </a>
+          <a class="preset-mini" href="/?preset=smallsat-350" target="_blank">
+            <img src="/images/preset_multiscale.png" alt="350kg Smallsat and 6U CubeSat" />
+            <div class="preset-mini-cap"><span>350 kg 小星 &amp; 6U</span><span class="mono" style="color:var(--ok);">330.8 / 7.3 kg ↗</span></div>
+          </a>
+        </div>
+
+        <!-- Deep Physics Screenshots + 160 COTS Matrix -->
+        <div class="grid-2">
+          <div class="card">
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--blue);">HIGHLIGHT A // 160 款跨吨位 COTS 单机库（硬件 IP 雏形）</div>
+            <h3 style="font-size:17px;">109 家厂商 · 149 款 TRL-9 · 全矩阵 ≥3 源二供评分</h3>
+            <p style="font-size:12.8px;color:var(--ink-58);line-height:1.6;">
+              涵盖光学/SAR/高光谱/热红外/甲烷/5G-NTN/100G 星间激光/QKD 与氪/碘/霍尔/FEEP/绿色双组元推进；支持实时「查二供」兼容评分与企业私有 CSV 导入。
+            </p>
+            <div class="tbl-wrap">
+              <table class="std-tbl">
+                <thead><tr><th>分系统 (9大类)</th><th>立方星</th><th>微纳星</th><th>小卫星</th><th>合计</th></tr></thead>
+                <tbody>
+                  <tr><td>有效载荷 Payload</td><td class="mono">10</td><td class="mono">26</td><td class="mono">10</td><td class="mono"><strong>46</strong></td></tr>
+                  <tr><td>姿控飞轮 + 星敏/惯组</td><td class="mono">8</td><td class="mono">16</td><td class="mono">8</td><td class="mono"><strong>32</strong></td></tr>
+                  <tr><td>电源 PCDU + 锂电池组</td><td class="mono">7</td><td class="mono">11</td><td class="mono">7</td><td class="mono"><strong>25</strong></td></tr>
+                  <tr><td>高速数传/激光 + 测控</td><td class="mono">6</td><td class="mono">11</td><td class="mono">6</td><td class="mono"><strong>23</strong></td></tr>
+                  <tr><td>推进系统 Propulsion</td><td class="mono">4</td><td class="mono">9</td><td class="mono">4</td><td class="mono"><strong>17</strong></td></tr>
+                  <tr><td>星务计算机 / 星载 AI</td><td class="mono">4</td><td class="mono">9</td><td class="mono">4</td><td class="mono"><strong>17</strong></td></tr>
+                  <tr class="tot-row"><td>全库合计 (149 TRL-9)</td><td class="mono">39</td><td class="mono">82</td><td class="mono">39</td><td class="mono">160</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--blue);">HIGHLIGHT B // ECSS · NASA · FCC 深度工程闭环与 8 文件交付包</div>
+            <h3 style="font-size:17px;">真实 24h 过境、16×16 热控、收拢态离轨与 ECSS 指向预算</h3>
+            <img src="/images/wb_conops_live.png" alt="Live CONOPS and ADCS Workbench" style="border-radius:4px;border:1px solid var(--rule);" />
+            <div class="grid-2" style="gap:10px;margin-top:4px;">
+              <div style="background:#f8fafd;border:1px solid var(--rule);border-radius:4px;padding:10px;">
+                <div style="font-family:var(--font-mono);font-size:10px;color:var(--blue);font-weight:700;">ADCS &amp; 指向 (ECSS-E-ST-60-10C)</div>
+                <div style="font-size:12px;color:var(--ink-75);margin-top:4px;">30°/45° 侧摆 <strong>29.2s/34.7s</strong> · 磁卸载 <strong>12.9×</strong> · 像元抖动 <strong>0.199 px</strong> (≤0.35 px)</div>
+              </div>
+              <div style="background:#f8fafd;border:1px solid var(--rule);border-radius:4px;padding:10px;">
+                <div style="font-family:var(--font-mono);font-size:10px;color:var(--ok);font-weight:700;">发射收拢 + FCC 5年离轨 + 一键出包</div>
+                <div style="font-size:12px;color:var(--ink-75);margin-top:4px;">2.5g 动挠度净空门控 + ISO 27852 离轨积分 + 一键导出 <strong>8 文件 .zip</strong> (STEP/CalculiX/OEM/BOM)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CH 05: 77 REAL SATELLITES BLIND VALIDATION ==================== -->
+      <section class="chap" id="ch-bench">
+        <div class="ch-fig">CH 04 // INDEPENDENT VALIDATION MOAT · SATDESIGN-BENCH V0.2.0</div>
+        <h2 class="ch-h2">硬核背书：77 颗真实在轨卫星时间留出盲测</h2>
+        <p class="ch-sub">
+          通过开源评测仓库 <strong>AstroUpLab/satdesign-bench</strong>，自动联结 GCAT / UCS / WMO OSCAR / eoPortal 数据，严格按发射年份切分 <code>dev (≤2021)</code> 与 <code>held_out (2022–2026)</code>，零调参实测超越经典航天教材 SMAD 基线。
+        </p>
+
+        <div class="grid-3" style="margin-bottom:22px;">
+          <div class="card" style="border-top:3px solid var(--blue);">
+            <div style="font-family:var(--font-mono);font-size:28px;font-weight:700;color:var(--blue);">11.98% MAPE</div>
+            <div style="font-size:13px;color:var(--ink-58);">250–500 kg 小卫星留出盲测，<strong>80.0%</strong> 落入 ±20% 概念精度包络（SMAD 基线 74.55%）</div>
+          </div>
+          <div class="card" style="border-top:3px solid var(--ok);">
+            <div style="font-family:var(--font-mono);font-size:28px;font-weight:700;color:var(--ok);">R² = 0.803</div>
+            <div style="font-size:13px;color:var(--ink-58);">全量级 44 颗 2022–2026 留出真星盲测（MAPE 37.96% vs SMAD 65.29%, R² -0.243）</div>
+          </div>
+          <div class="card" style="border-top:3px solid var(--warn);">
+            <div style="font-family:var(--font-mono);font-size:28px;font-weight:700;color:var(--warn);">100% / 100%</div>
+            <div style="font-size:13px;color:var(--ink-58);">L1 物理校验 / L3 压测陷阱 / L4 Agent 协同全满分（纯 LLM 脱离工具 L4 仅 43.8%）</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="tbl-wrap">
+            <table class="std-tbl">
+              <thead><tr><th>评测切片 (2022–2026 HELD-OUT)</th><th>N</th><th>SatDesign v1.5</th><th>SMAD 基线</th><th>纯大模型</th></tr></thead>
+              <tbody>
+                <tr><td>L2 全量级留出真星 (CubeSat→500kg)</td><td class="mono">44</td><td class="mono" style="color:var(--blue);font-weight:700;">37.96% · R² 0.803</td><td class="mono">65.29% · R² -0.24</td><td class="mono">—</td></tr>
+                <tr><td>L2 250–500 kg 小卫星留出盲测</td><td class="mono">10</td><td class="mono" style="color:var(--blue);font-weight:700;">11.98% (80%±20%)</td><td class="mono">74.55% (0%±20%)</td><td class="mono">—</td></tr>
+                <tr><td>L2 30–250 kg 商业微纳星盲测</td><td class="mono">26</td><td class="mono" style="color:var(--blue);font-weight:700;">45.05% · Bias -0.3%</td><td class="mono">48.80% · -11.2%</td><td class="mono">—</td></tr>
+                <tr><td>L1 物理 / L3 压测 / L4 协同</td><td class="mono">30</td><td class="mono" style="color:var(--blue);font-weight:700;">100% / 100% / 100%</td><td class="mono">100% / 无3D / —</td><td class="mono">83% / 自报 / 44%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-wrap">
+            <table class="std-tbl">
+              <thead><tr><th>真实在轨卫星 (2023–2026)</th><th>国家/类</th><th>公开湿重</th><th>盲测输出</th><th>误差</th></tr></thead>
+              <tbody>
+                <tr><td><strong>武汉一号 (Wuhan-1)</strong></td><td class="mono">CN · 小星</td><td class="mono">345.0 kg</td><td class="mono">330.8 kg</td><td><span class="pill pill-ok">-4.1%</span></td></tr>
+                <tr><td><strong>GHOSt-5 (Orbital Sidekick)</strong></td><td class="mono">US · 微纳</td><td class="mono">85.0 kg</td><td class="mono">81.1 kg</td><td><span class="pill pill-ok">-4.6%</span></td></tr>
+                <tr><td><strong>泰景四号 03 星</strong></td><td class="mono">CN · 小星</td><td class="mono">350.0 kg</td><td class="mono">330.8 kg</td><td><span class="pill pill-ok">-5.5%</span></td></tr>
+                <tr><td><strong>Mimir-1 (2026)</strong></td><td class="mono">NO · 通信</td><td class="mono">93.0 kg</td><td class="mono">99.7 kg</td><td><span class="pill pill-ok">+7.2%</span></td></tr>
+                <tr><td><strong>iQPS QPS-SAR-6</strong></td><td class="mono">JP · SAR</td><td class="mono">100.0 kg</td><td class="mono">107.9 kg</td><td><span class="pill pill-ok">+7.9%</span></td></tr>
+                <tr><td><strong>MethaneSAT</strong></td><td class="mono">US · 小星</td><td class="mono">362.0 kg</td><td class="mono">330.4 kg</td><td><span class="pill pill-ok">-8.7%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CH 06: REMAINING GAPS & NEXT-GEN SOFTWARE FAMILY ==================== -->
+      <section class="chap" id="ch-next">
+        <div class="ch-fig">CH 05 // REMAINING GAPS &amp; NEXT-GEN SOFTWARE PRODUCT MATRIX</div>
+        <h2 class="ch-h2">剩下 80% 的硬骨头 &amp; 下一步我们要做的四款软件</h2>
+        <p class="ch-sub">
+          清醒界定边界：当前 SatDesign Studio 拿下的是前端 Phase 0/A 入口；真正卡住商业航天批产交付的四大深水区（详设仿真、线束与 DFM、AIT 测试脱节、平台不标准），对应我们下一步的四款软件产品家族：
+        </p>
+
+        <div class="grid-4">
+          <div class="prod-card">
+            <div class="prod-hd" style="background:var(--blue);">
+              <div style="font-family:var(--font-mono);font-size:10px;opacity:0.85;">PROD 01 · 近期优先 (6个月)</div>
+              <div style="font-size:18px;font-weight:700;margin-top:4px;">SatDesign Pro</div>
+              <div style="font-size:12px;opacity:0.88;">Phase A → B 详设协同引擎</div>
+            </div>
+            <div class="prod-bd">
+              <ul>
+                <li>桥接 OpenCASCADE + CalculiX 3D 壳体 FEA 与蒙特卡洛热辐射角系数，从概念到初样不断链。</li>
+                <li>扩展<strong>平板堆叠星（Flat-Sat）</strong>与大口径网状 SAR 构型，引入 AIAA/ECSS 分级质量裕度。</li>
+                <li>一键输出带图正式评审 Word (.docx) 与帕累托权衡前沿图。</li>
+              </ul>
+            </div>
+            <div class="prod-ft" style="color:var(--blue);">解决：初样详设返工 &amp; 竞标放行</div>
+          </div>
+
+          <div class="prod-card">
+            <div class="prod-hd" style="background:var(--warn);">
+              <div style="font-family:var(--font-mono);font-size:10px;opacity:0.85;">PROD 02 · 高痛点切入 (9个月)</div>
+              <div style="font-size:18px;font-weight:700;margin-top:4px;">SatHarness &amp; ICD</div>
+              <div style="font-size:12px;opacity:0.88;">机热电接口与线束布线软件</div>
+            </div>
+            <div class="prod-bd">
+              <ul>
+                <li>从单机接口模型自动生成全星供配电/数据系统原理图与接插件防呆校验。</li>
+                <li>3D 舱内实景避障布线 → 一键输出 2D 线束展平下料图、接插件 BOM 与 EMC 屏蔽核查。</li>
+                <li>把传统 3–4 周人工线束设计压缩至 2 天，切入卫星厂最耗人力的卡点。</li>
+              </ul>
+            </div>
+            <div class="prod-ft" style="color:var(--warn);">解决：接口冲突 &amp; 线束返工瓶颈</div>
+          </div>
+
+          <div class="prod-card">
+            <div class="prod-hd" style="background:var(--ok);">
+              <div style="font-family:var(--font-mono);font-size:10px;opacity:0.85;">PROD 03 · 闭环验证 (12个月)</div>
+              <div style="font-size:18px;font-weight:700;margin-top:4px;">SatAIT Twin</div>
+              <div style="font-size:12px;opacity:0.88;">数字化总装测试与在轨孪生</div>
+            </div>
+            <div class="prod-bd">
+              <ul>
+                <li>由设计 ICD 自动生成地面综合电测脚本（EGSE 测试序列）与 FDIR 故障注入树。</li>
+                <li>回流热真空/振动试验实测传感器数据，自动反演修正仿真参数。</li>
+                <li>延伸至在轨运控健康监测，真正打通「设计—试验—在轨」数据闭环。</li>
+              </ul>
+            </div>
+            <div class="prod-ft" style="color:var(--ok);">解决：设计与 AIT 脱节 &amp; 试验周期长</div>
+          </div>
+
+          <div class="prod-card" style="border:1.5px solid var(--navy);">
+            <div class="prod-hd" style="background:var(--navy);">
+              <div style="font-family:var(--font-mono);font-size:10px;color:var(--sky);">PROD 04 · 终局变现 (18个月)</div>
+              <div style="font-size:18px;font-weight:700;margin-top:4px;">SatFab Hub</div>
+              <div style="font-size:12px;color:#cbd5e1;">标准母线参考 IP 与供应链平台</div>
+            </div>
+            <div class="prod-bd">
+              <ul>
+                <li>沉淀经仿真与飞行验证的<strong>公版参考卫星母线 IP</strong>（6U / 100kg / 350kg / Flat-Sat）。</li>
+                <li>300–1000+ 认证 COTS 厂商提交标准数字模型入库，下游直连机加/PCB/总装代工。</li>
+                <li>让商业团队像用 ARM 公版核做芯片一样，3 个月交付成熟可靠的定制星座。</li>
+              </ul>
+            </div>
+            <div class="prod-ft" style="color:var(--navy);">解决：百星批产成本 &amp; 供应链碎片化</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CH 07: THE AEROSPACE ARM STRATEGIC ENDGAME ==================== -->
+      <section class="chap chap-dark" id="ch-arm">
+        <div class="ch-fig">CH 06 // STRATEGIC ENDGAME · BECOMING THE "ARM" OF SATELLITE DESIGN &amp; MANUFACTURING</div>
+        <h2 class="ch-h2">终局战略：为什么我们要做卫星设计制造领域的“ARM”？</h2>
+        <p class="ch-sub">
+          不重资产建厂与客户竞争，而是像 ARM 定义移动芯片一样——用 <strong>开源工具链 + 行业验证标准 + 认证单机生态 + 标准化参考母线 IP</strong>，掌握商业航天低轨万星时代的设计标准与复利分成。
+        </p>
+
+        <div class="grid-2" style="align-items:start;">
+          <div class="tbl-wrap" style="background:var(--navy-card);border-color:rgba(96,165,250,0.3);">
+            <table class="std-tbl">
+              <thead>
+                <tr>
+                  <th style="background:#0a1326;">战略维度</th>
+                  <th style="background:#0a1326;">ARM（芯片半导体）</th>
+                  <th style="background:#1e40af;">我们的“航天 ARM”体系</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="background:var(--navy-card);color:#93c5fd;font-weight:700;">核心资产<br/>(IP Core)</td>
+                  <td style="background:var(--navy-card);color:#cbd5e1;">ARM 指令集 + Cortex 公版核，芯片厂免于从零造轮子</td>
+                  <td style="background:rgba(37,99,235,0.18);color:#ffffff;"><strong>标准化卫星参考母线 IP</strong>（6U/100kg/350kg/平板星），热力电预验证开箱即用</td>
+                </tr>
+                <tr>
+                  <td style="background:#10203f;color:#93c5fd;font-weight:700;">互联标准<br/>(Bus Std)</td>
+                  <td style="background:#10203f;color:#cbd5e1;">AMBA 片上总线标准，全球 IP 核即插即用</td>
+                  <td style="background:rgba(37,99,235,0.24);color:#ffffff;"><strong>标准化机/热/电 ICD 与单机数字模型规范</strong>，160→1000+ COTS 即插即用</td>
+                </tr>
+                <tr>
+                  <td style="background:var(--navy-card);color:#93c5fd;font-weight:700;">工具与标尺<br/>(Toolchain)</td>
+                  <td style="background:var(--navy-card);color:#cbd5e1;">Keil / Arm DS 工具链 + CoreMark 性能标尺</td>
+                  <td style="background:rgba(37,99,235,0.18);color:#ffffff;"><strong>SatDesign Studio + Pro/Harness/AIT</strong> + <strong>SatDesign-Bench</strong> 公开盲测基准</td>
+                </tr>
+                <tr>
+                  <td style="background:#10203f;color:#93c5fd;font-weight:700;">中立定位<br/>(Neutrality)</td>
+                  <td style="background:#10203f;color:#cbd5e1;">不自己造手机，赋能高通/苹果/华为/联发科</td>
+                  <td style="background:rgba(37,99,235,0.24);color:#ffffff;"><strong>不与卫星厂争造单一星座</strong>，赋能全部商业卫星公司、院所与单机厂</td>
+                </tr>
+                <tr>
+                  <td style="background:var(--navy-card);color:#93c5fd;font-weight:700;">商业变现<br/>(Revenue)</td>
+                  <td style="background:var(--navy-card);color:#cbd5e1;">前期架构授权 (License) + 芯片出货按颗版税 (Royalty)</td>
+                  <td style="background:rgba(37,99,235,0.18);color:#ffffff;">① 工业软件订阅 ② 参考母线 IP 授权 + <strong>星座批产按星分成</strong> ③ 认证单机目录撮合</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--sky);font-weight:700;margin-bottom:12px;">SELF-REINFORCING FLYWHEEL // 四大正反馈生态飞轮</div>
+            <div class="fly-step">
+              <h4>01 · 开源工具 + 公开基准占领总体设计师入口</h4>
+              <p>免费/开源的 SatDesign Studio 与 77 真星基准 SatDesign-Bench 成为高校、商业航天总体团队与 AI Agent 的默认 Phase 0/A 起点。</p>
+            </div>
+            <div class="fly-step">
+              <h4>02 · 反向吸引上下游单机厂商提交认证数字模型</h4>
+              <p>设计师在哪里选型，硬件厂就在哪里投递模型——国内外主流单机厂主动入库真实 3D/热/电参数，换取进入 BOM 的商机。</p>
+            </div>
+            <div class="fly-step">
+              <h4>03 · 沉淀高频复用的“参考卫星母线 IP”</h4>
+              <p>经验证的单机组合、结构构型与热控策略沉淀为公版参考平台，把客户新星座 NRE 费用与研制周期砍半。</p>
+            </div>
+            <div class="fly-step" style="margin-bottom:0;border-color:var(--sky);">
+              <h4>04 · 锁定下游制造协同与批产按星长期复利</h4>
+              <p>从单套工具软件升维为商业航天事实标准制定者，伴随全球低轨万星组网获得长期复利收入。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CH 08: 18-MONTH ROADMAP & LIVE DEMO ASKS ==================== -->
+      <section class="chap" id="ch-roadmap">
+        <div class="ch-fig">CH 07 // 18-MONTH EXECUTION ROADMAP &amp; EXECUTIVE DECISIONS</div>
+        <h2 class="ch-h2">18 个月落地路线图、现场演示清单与资源决策</h2>
+        <p class="ch-sub">每 6 个月均有明确软件交付、标杆客户验证与商业收入节点，小步快跑、拒绝空谈。</p>
+
+        <div class="grid-3" style="margin-bottom:26px;">
+          <div class="card" style="border-top:4px solid var(--blue);">
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--blue);">STAGE 1 // 0–6 个月</div>
+            <h3 style="font-size:16.5px;">夯实 Phase A 标杆与生态入口</h3>
+            <span class="pill pill-blue" style="align-self:flex-start;">目标：2–3 家商业卫星标杆试点</span>
+            <p style="font-size:12.8px;line-height:1.65;color:var(--ink-58);">
+              打磨企业私有化版（一键 Word 评审书、TRL 分级质量裕度、帕累托权衡图）；COTS 库从 160 款扩至 <strong>300+</strong>（重点接入 10–15 家国产主力单机厂）；发布 SatDesign-Bench v1.0 行业榜单并签下首批企业订阅。
+            </p>
+          </div>
+          <div class="card" style="border-top:4px solid var(--ok);">
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ok);">STAGE 2 // 6–12 个月</div>
+            <h3 style="font-size:16.5px;">切入 Phase B 详设与线束刚需</h3>
+            <span class="pill pill-ok" style="align-self:flex-start;">目标：发布 Pro/Harness + 3 套公版 IP</span>
+            <p style="font-size:12.8px;line-height:1.65;color:var(--ink-58);">
+              发布 <strong>SatDesign Pro</strong>（3D 壳体 FEA、蒙特卡洛热辐射、平板星）与 <strong>SatHarness ICD</strong>；联合试点客户推出 3 套经验证参考母线 IP（6U / 100kg / 350kg）；上线厂商认证入库，单机库突破 500 款。
+            </p>
+          </div>
+          <div class="card" style="border-top:4px solid var(--warn);">
+            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--warn);">STAGE 3 // 12–18 个月</div>
+            <h3 style="font-size:16.5px;">打通 AIT 与制造，成型“航天 ARM”</h3>
+            <span class="pill pill-warn" style="align-self:flex-start;">目标：设计→试验→供应链全栈飞轮</span>
+            <p style="font-size:12.8px;line-height:1.65;color:var(--ink-58);">
+              上线 <strong>SatAIT Twin</strong>（ICD 自动生成电测序列 + 试验数据反演标定）与 <strong>SatFab Hub</strong>；打通 EBOM→MBOM 制造协同与「软件订阅 + 认证单机 + 参考母线按星分成」三层商业模式。
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="background:var(--navy);color:#ffffff;border-color:var(--blue);">
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--sky);font-weight:700;">LIVE DEMO // 3 分钟现场实景演示直达</div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;font-size:13px;color:#cbd5e1;">
+              <div>1. <a href="/home" target="_blank" style="color:#93c5fd;text-decoration:underline;">打开官网蓝图对比 (/home)</a> — 拖拽蓝图↔3D 对比中线 + 检索 160 款 COTS 点击「查二供」</div>
+              <div>2. <a href="/?preset=eo-500" target="_blank" style="color:#93c5fd;text-decoration:underline;">打开实时 3D 工作台 (EO-500)</a> — 切换 PBR 半剖 / 16×16 热云图 / 收拢态整流罩 / 3D 星座</div>
+              <div>3. 切入「深度仿真 → 时序/ICD &amp; 空间/火箭」— 现场看 24h 过境 SOC 曲线、FCC 5年离轨与 0.199 px 指向预算</div>
+              <div>4. <a href="/api/export?format=zip" style="color:#93c5fd;text-decoration:underline;">一键导出 8 文件标准交付包 (.zip)</a> — STEP / CalculiX .inp / OEM / BOM / 论证方案书</div>
+            </div>
+          </div>
+
+          <div class="card" style="border-color:var(--blue);">
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--blue);font-weight:700;">DECISIONS // 需老板支持拍板的 3 项关键事项</div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px;font-size:13px;color:var(--ink-75);line-height:1.55;">
+              <div><strong>① 锁定 2–3 家商业卫星标杆试点：</strong>用真实在研型号联合打磨 Phase A 评审书与私有库导入。</div>
+              <div><strong>② 启动国产主力单机厂认证入库：</strong>优先对接姿控、电源、载荷、推进头部厂，6 个月扩至 300+ 款。</div>
+              <div><strong>③ 立项二期详设与线束研发：</strong>配置 2–3 名核心研发（CAE 仿真 + 航天总体/线束），启动 Pro &amp; Harness。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Fullscreen Slide Deck Floating HUD -->
+  <div class="deck-hud" id="deckHud">
+    <button type="button" id="deckPrev">← 上一页</button>
+    <span id="deckCounter">01 / 07</span>
+    <button type="button" id="deckNext">下一页 →</button>
+    <button type="button" id="deckExit">退出全屏</button>
+  </div>
+
+  <script>
+    // 1. Interactive Phase 0 -> Phase E Detail Switcher
+    const PHASE_INFO = [
+      {
+        tag: "PHASE 0 // 任务论证（1–2 周）· 当前软件核心覆盖",
+        title: "快速完成需求拆解、轨道选择与可行性摸底，杜绝“拍脑袋立项”",
+        desc: "自然语言输入任务需求，SatDesign Studio 自动解析轨道高度、太阳活动年、分辨率与寿命约束，缺参主动追问不猜数，152 ms 内给出可行性边界与初步湿重/成本摸底。"
+      },
+      {
+        tag: "PHASE A // 总体概念设计（1–3 月）· 当前软件核心覆盖",
+        title: "锁定 70%–80% 整星成本：多学科 MDO + 160 款 COTS + 3D 无干涉装星 + 全套门控",
+        desc: "在 Phase A 阶段即完成真实 160 款 COTS 选型、三维无干涉装星（0.0 cm³）、16×16 热云图、24h 过境 SOC/固存闭环、收拢态净空与 FCC 5年离轨及 ECSS 指向误差预算，直接打包 8 份交付物无缝衔接 Phase B。"
+      },
+      {
+        tag: "PHASE B // 初样详设仿真（3–6 月）· 二期 SatDesign Pro & SatHarness 重点切入",
+        title: "打通概念到初样断层：3D 壳体 FEA + 蒙特卡洛辐射热控 + 全星线束出图",
+        desc: "当前软件导出 STEP 与 CalculiX .inp 衔接人工详设；下一步通过 SatDesign Pro 内置高精度 3D 力学/热辐射内核，并以 SatHarness 自动生成全星供配电/数据原理图与 2D 线束下料图，消灭最耗人力的详设返工。"
+      },
+      {
+        tag: "PHASE C // 正样投产与 AIT（6–12 月）· 三期 SatAIT Twin 闭环",
+        title: "消灭设计与总装脱节：ICD 自动生成电测用例 + 试验数据反演标定",
+        desc: "传统卫星设计模型到了 AIT 工厂即作废。我们的 SatAIT Twin 将直接由设计 ICD 与状态机自动生成地面电测序列（EGSE）与 FDIR 故障树，并用热真空/振动实测数据反演修正模型参数。"
+      },
+      {
+        tag: "PHASE D // 发射与在轨交付（2–4 月）· 合规门控已前置至 Phase A",
+        title: "发射收拢态动挠度净空与主流商业火箭拼车接口前置校核",
+        desc: "目前已在 Phase A 前置校核 6 款主流商业运载（长二丁/长六/朱雀/Falcon 9/谷神星）的一箭多星包络与 2.5g 侧载动挠度；后续通过 SatFab Hub 直连发射拼车与靶场数字化交付。"
+      },
+      {
+        tag: "PHASE E // 星座运控与离轨（3–7 年）· 离轨合规前置 + 孪生演进",
+        title: "FCC 5年离轨合规前置闭环 + 星座在轨健康数字孪生",
+        desc: "目前已在设计端通过 ISO 27852 数值衰减积分强制核算 EOL 主动离轨 ΔV 与燃料；远期回流在轨遥测数据持续标定我们的参考母线 IP，反哺下一代卫星设计。"
+      }
+    ];
+
+    document.querySelectorAll("#phaseRow .phase-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll("#phaseRow .phase-card").forEach((c) => c.classList.remove("active"));
+        card.classList.add("active");
+        const info = PHASE_INFO[Number(card.dataset.phase || 0)];
+        if (info) {
+          document.getElementById("pdTag").textContent = info.tag;
+          document.getElementById("pdTitle").textContent = info.title;
+          document.getElementById("pdDesc").textContent = info.desc;
+        }
+      });
+    });
+
+    // 2. Dual Mode: Scroll Executive Brief <-> Fullscreen PPT Slide Deck Mode
+    const chapters = Array.from(document.querySelectorAll("section.chap"));
+    let deckIdx = 0;
+    const toggleBtn = document.getElementById("btnToggleDeck");
+    const counterEl = document.getElementById("deckCounter");
+
+    function showSlide(idx) {
+      deckIdx = Math.max(0, Math.min(chapters.length - 1, idx));
+      chapters.forEach((c, i) => c.classList.toggle("deck-active", i === deckIdx));
+      if (counterEl) counterEl.textContent = `${String(deckIdx + 1).padStart(2, "0")} / ${String(chapters.length).padStart(2, "0")}`;
+      if (chapters[deckIdx]) chapters[deckIdx].scrollTop = 0;
+    }
+
+    function setDeckMode(on) {
+      document.body.classList.toggle("deck-mode", on);
+      toggleBtn.textContent = on ? "☰ 返回长卷阅读模式" : "⤢ 切换 PPT 翻页模式";
+      if (on) showSlide(deckIdx);
+    }
+
+    toggleBtn.addEventListener("click", () => setDeckMode(!document.body.classList.contains("deck-mode")));
+    document.getElementById("deckPrev").addEventListener("click", () => showSlide(deckIdx - 1));
+    document.getElementById("deckNext").addEventListener("click", () => showSlide(deckIdx + 1));
+    document.getElementById("deckExit").addEventListener("click", () => setDeckMode(false));
+
+    window.addEventListener("keydown", (e) => {
+      if (!document.body.classList.contains("deck-mode")) return;
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); showSlide(deckIdx + 1); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); showSlide(deckIdx - 1); }
+      else if (e.key === "Escape") { setDeckMode(false); }
+    });
+  </script>
+</body>
+</html>

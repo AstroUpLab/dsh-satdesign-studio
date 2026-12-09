@@ -308,6 +308,17 @@ class SatDesignHandler(BaseHTTPRequestHandler):
         if path == "/home" or path == "/home/":
             self._send_file(ROOT_DIR / "docs" / "home.html", "text/html; charset=utf-8")
             return
+        if path == "/briefing" or path == "/briefing/":
+            self._send_file(ROOT_DIR / "docs" / "briefing.html", "text/html; charset=utf-8")
+            return
+        if path == "/briefing.pptx":
+            pptx_fp = ROOT_DIR / "docs" / "SatDesign_Studio_Executive_Briefing.pptx"
+            if pptx_fp.is_file():
+                self._send_file(
+                    pptx_fp,
+                    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                )
+                return
         if path.startswith("/showcase/images/") or path.startswith("/images/"):
             fname = path.rsplit("/", 1)[-1]
             if "/" not in fname and "\\" not in fname and ".." not in fname:
