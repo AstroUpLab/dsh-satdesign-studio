@@ -614,6 +614,102 @@ class TestSatDesignV06(unittest.TestCase):
             srv.shutdown()
             srv.server_close()
 
+    def test_v16_phase_a_conops_launch_deorbit_and_adcs_budget(self) -> None:
+        """Verify Milestone 1 (ECI/ECEF CONOPS), Milestone 2 (Stowed + FCC 5-yr De-Orbit), Milestone 3 (ADCS ECSS Pointing)."""
+        from satdesign.adcs_budget import compute_adcs_budget
+        from satdesign.launch_compliance import analyze_launch_compliance
+        from satdesign.server import SatDesignHandler
+        from satdesign.timeline import simulate_mission_timeline
+        from http.server import ThreadingHTTPServer
+        import json
+        import threading
+        import urllib.request
+
+        cat = COTSCatalog()
+        self.assertGreaterEqual(len(cat.components), 160)
+
+        # 1. Standard 500 km EO microsat: CONOPS + Stowed Clearance + ADCS Pointing Budget
+        eo_req = MissionRequirements(
+            mission_name="Test-EO-500-PhaseA",
+            mission_type="eo_optical",
+            orbit_type="SSO",
+            altitude_km=500.0,
+            lifetime_years=5.0,
+            target_resolution_m=0.8,
+            onboard_ai=True,
+            solar_activity="moderate",
+            max_wet_mass_kg=160.0,
+            max_budget_usd=2400000.0,
+        )
+        eo_res = run_design_pipeline(requirements=eo_req, catalog=cat)
+        tl = simulate_mission_timeline(eo_res, eo_res.recommended_layout)
+        self.assertGreater(tl["daily_contacts_count"], 0)
+        self.assertGreater(tl["daily_contact_min"], 15)
+        self.assertGreater(tl["daily_downlink_cap_gb"], tl["daily_data_gen_gb"])
+        self.assertTrue(tl["soc_pass"])
+        self.assertTrue(tl["storage_pass"])
+        self.assertIn("ground_access", tl["formulas"])
+
+        # 2. Launch Stowed Clearance + FCC 5-Year EOL De-Orbit (420 km passive vs 650 km active Hohmann burn)
+        lc_500 = analyze_launch_compliance(eo_res, eo_res.recommended_layout)
+        self.assertTrue(lc_500["stowed"]["clearance_pass"])
+        self.assertGreater(lc_500["stowed"]["dynamic_tip_deflection_mm"], 0.0)
+        self.assertGreater(lc_500["deorbit"]["ballistic_coeff_kg_m2"], 10.0)
+        self.assertTrue(lc_500["deorbit"]["deorbit_compliant"])
+
+        low_req = MissionRequirements(
+            mission_name="Test-420km-Passive",
+            mission_type="eo_optical",
+            orbit_type="SSO",
+            altitude_km=420.0,
+            lifetime_years=3.0,
+            solar_activity="moderate",
+        )
+        low_res = run_design_pipeline(requirements=low_req, catalog=cat)
+        lc_low = analyze_launch_compliance(low_res, low_res.recommended_layout)
+        self.assertLessEqual(lc_low["deorbit"]["passive_decay_years"], 5.0)
+        self.assertTrue(lc_low["deorbit"]["fcc_5yr_passive_compliant"])
+        self.assertEqual(lc_low["deorbit"]["eol_deorbit_dv_ms"], 0.0)
+
+        hi_req = MissionRequirements(
+            mission_name="Test-650km-ActiveDeorbit",
+            mission_type="eo_optical",
+            orbit_type="SSO",
+            altitude_km=650.0,
+            lifetime_years=5.0,
+            solar_activity="moderate",
+        )
+        hi_res = run_design_pipeline(requirements=hi_req, catalog=cat)
+        lc_hi = analyze_launch_compliance(hi_res, hi_res.recommended_layout)
+        self.assertGreater(lc_hi["deorbit"]["passive_decay_years"], 5.0)
+        self.assertFalse(lc_hi["deorbit"]["fcc_5yr_passive_compliant"])
+        self.assertGreater(lc_hi["deorbit"]["eol_deorbit_dv_ms"], 80.0)
+        self.assertGreater(lc_hi["deorbit"]["eol_deorbit_prop_kg"], 0.0)
+
+        # 3. True-MoI ADCS 30/45-deg Bang-Coast-Bang Slew + ECSS-E-ST-60-10C Pointing Budget
+        adcs = compute_adcs_budget(eo_res, eo_res.recommended_layout)
+        self.assertGreater(adcs["slew_45deg_sec"], adcs["slew_30deg_sec"])
+        self.assertGreaterEqual(adcs["mtq_authority_ratio"], 3.0)
+        pb = adcs["pointing_budget"]
+        self.assertGreater(pb["ape_3sigma_arcsec"], pb["ake_3sigma_arcsec"])
+        self.assertGreater(pb["rpe_3sigma_arcsec"], 0.0)
+        self.assertLessEqual(pb["pixel_jitter_px"], 0.35)
+        self.assertTrue(adcs["passed"])
+
+        # 4. Atomic HTTP API endpoints
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), SatDesignHandler)
+        port = srv.server_address[1]
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        try:
+            for ep in ("/api/tools/conops", "/api/tools/launch_compliance", "/api/tools/adcs_budget"):
+                with urllib.request.urlopen(f"http://127.0.0.1:{port}{ep}", timeout=15) as r:
+                    body = json.loads(r.read().decode("utf-8"))
+                self.assertTrue(body["ok"], f"{ep} failed")
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

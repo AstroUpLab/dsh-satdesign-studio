@@ -10,6 +10,7 @@ import heapq
 import math
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from .launch_compliance import analyze_launch_compliance
 from .schema import LayoutCandidate, PlacedComponent, SatelliteDesignResult
 
 Vec3 = Tuple[float, float, float]
@@ -513,7 +514,7 @@ def analyze_layout_spatial(
     layout: LayoutCandidate,
     constellation_sats: int = 12,
 ) -> Dict[str, Any]:
-    """Run all V0.8 spatial checks (collisions, FOV cones, 3D A* harness, launcher fairings)."""
+    """Run all spatial & Phase A launch compliance checks (collisions, FOV, 3D harness, stowed fairings, EOL deorbit)."""
     bus_dims = result.budgets.bus_dims_m
     ext_top_h = sum(
         p.effective_dims[2] + 0.01 for p in layout.placements if p.spec.mount_face == "+Z_EXTERNAL"
@@ -521,11 +522,17 @@ def analyze_layout_spatial(
     collisions = find_collision_pairs(layout.placements, gap_m=0.0)
     fov = analyze_fov_cones(layout.placements, bus_dims, result.budgets.solar_array_area_m2)
     harness = route_3d_harness(layout.placements, bus_dims, result.budgets.wall_thickness_m)
+    launch_comp = analyze_launch_compliance(result, layout)
     fairings = evaluate_launcher_fairings(bus_dims, result.budgets.wet_mass_kg, constellation_sats, extra_top_height_m=ext_top_h)
+    # Sync physical folded-panel stowed dimensions from launch_compliance into fairings summary
+    st_mm = launch_comp["stowed"]["stowed_dims_mm"]
+    fairings["stowed_dims_m"] = [round(v / 1000.0, 3) for v in st_mm]
+    fairings["stowed_diag_m"] = round(launch_comp["stowed"]["stowed_diag_mm"] / 1000.0, 3)
 
     return {
         "collision_pairs": collisions,
         "fov": fov,
         "harness": harness,
         "fairings": fairings,
+        "launch_compliance": launch_comp,
     }

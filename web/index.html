@@ -180,7 +180,7 @@
                 </span>
                 <button id="btnToggleHarness" class="stage-pill active">3D 线束</button>
                 <button id="btnToggleFov" class="stage-pill active">视场锥</button>
-                <button id="btnToggleFairing" class="stage-pill">整流罩</button>
+                <button id="btnToggleFairing" class="stage-pill">收拢态 / 整流罩</button>
                 <button class="stage-pill geom-btn active" data-geom="mesh">实模</button>
                 <button class="stage-pill geom-btn" data-geom="box">包络</button>
               </div>
@@ -293,10 +293,11 @@
                 </div>
                 <div class="flat-section">
                   <div class="section-head">
-                    <h2>3×3 转动惯量与姿控机动闭环 (ADCS)</h2>
+                    <h2>3×3 转动惯量、敏捷侧摆与 ECSS 指向误差预算 (ADCS)</h2>
                     <span id="adcsBadge" class="badge">--</span>
                   </div>
                   <div id="adcsKpiGrid" class="kpi-grid"></div>
+                  <div id="adcsPointingDetail" class="thermal-summary" style="margin-top:8px;"></div>
                 </div>
                 <div class="flat-section">
                   <div class="section-head">
@@ -402,11 +403,19 @@
                   <div id="harnessSummary" class="thermal-summary" style="margin-top:10px;"></div>
                 </div>
                 <div class="flat-section">
+                  <div class="section-head">
+                    <h2>发射收拢态动态间隙 &amp; FCC 5年 / IADC 25年离轨合规</h2>
+                    <span id="launchCompBadge" class="badge">--</span>
+                  </div>
+                  <div id="launchCompGrid" class="kpi-grid"></div>
+                  <div id="launchCompDetail" class="thermal-summary" style="margin-top:8px;"></div>
+                </div>
+                <div class="flat-section">
                   <div class="section-head"><h2>商业运载火箭整流罩匹配</h2></div>
                   <div id="stowedSummary" class="thermal-summary"></div>
                   <div class="table-wrap" style="margin-top:8px;">
                     <table class="data-table">
-                      <thead><tr><th>运载火箭</th><th>一箭多星</th><th>受限瓶颈</th><th>发次</th></tr></thead>
+                      <thead><tr><th>运载火箭</th><th>整流罩 (m)</th><th>适配</th><th>一箭多星</th><th>受限瓶颈</th></tr></thead>
                       <tbody id="fairingTableBody"></tbody>
                     </table>
                   </div>

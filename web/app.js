@@ -752,6 +752,58 @@ function renderSpatialPanel(sp) {
     <div class="metric-item"><span>正交拐点总数</span><strong>${hr.total_bends} 处</strong></div>
   `;
 
+  // 2.5 Launch Stowed Clearance & FCC 5-Year / IADC 25-Year EOL De-Orbit Compliance
+  const lc = sp.launch_compliance;
+  if (lc && lc.stowed && lc.deorbit) {
+    const st = lc.stowed;
+    const de = lc.deorbit;
+    const lcBadge = document.getElementById("launchCompBadge");
+    if (lcBadge) {
+      lcBadge.textContent = lc.passed ? "发射与离轨合规 PASS" : "存在合规风险";
+      lcBadge.className = "badge " + (lc.passed ? "badge-pass" : "badge-warn");
+    }
+    const lcGrid = document.getElementById("launchCompGrid");
+    if (lcGrid) {
+      const lcItems = [
+        {
+          label: "收拢态径向净空",
+          val: `${st.radial_clearance_mm} mm`,
+          sub: `要求 ≥ ${st.required_radial_clearance_mm} mm (25mm + 2.5g动挠度 ${st.dynamic_tip_deflection_mm}mm)`,
+          pass: st.clearance_pass,
+        },
+        {
+          label: "折叠翼堆叠 / 质心高",
+          val: `${st.n_panels_per_wing}折 · CG ${st.cg_height_mm}mm`,
+          sub: `单侧折叠厚 ${st.wing_stack_per_side_mm} mm · 基频 ${st.first_mode_hz} Hz`,
+          pass: st.clearance_pass,
+        },
+        {
+          label: "自然离轨衰减年限",
+          val: `${de.passive_decay_years} yr`,
+          sub: `弹道系数 B=${de.ballistic_coeff_kg_m2} kg/m² · FCC≤5yr:${de.fcc_5yr_passive_compliant ? "自然达标" : "需主动离轨"}`,
+          pass: de.fcc_5yr_passive_compliant || de.deorbit_compliant,
+        },
+        {
+          label: "EOL 主动离轨 ΔV / 燃料",
+          val: `${de.eol_deorbit_dv_ms} m/s`,
+          sub: `需 ${de.eol_deorbit_prop_kg} kg / 携 ${de.carried_prop_kg} kg (Isp=${de.propulsion_isp_s}s)`,
+          pass: de.deorbit_compliant,
+        },
+      ];
+      lcGrid.innerHTML = lcItems.map((k) =>
+        `<div class="kpi ${k.pass ? "pass" : "fail"}"><div class="label">${k.label}</div><div class="val">${k.val}</div><div class="sub">${k.sub}</div></div>`
+      ).join("");
+    }
+    const lcDet = document.getElementById("launchCompDetail");
+    if (lcDet) {
+      lcDet.innerHTML =
+        `<div><b>参考接口包络：</b>${st.ref_envelope_name} · 收拢尺寸 <code>${st.stowed_dims_mm.join("×")} mm</code> · 轴向余量 <b>${st.axial_clearance_mm} mm</b></div>` +
+        `<div style="margin-top:4px;"><b>离轨处置策略：</b>${de.disposal_mode} · IADC 25年规则: <b>${de.iadc_25yr_passive_compliant ? "自然达标" : "需主动降轨"}</b></div>` +
+        `<div style="margin-top:4px;font-size:10.5px;color:#a1a1aa;font-family:ui-monospace,monospace;">` +
+        `${de.formulas.ballistic}<br>${de.formulas.decay}<br>${de.formulas.hohmann_eol}</div>`;
+    }
+  }
+
   // 3. Fairings table
   const fr = sp.fairings;
   document.getElementById("stowedSummary").innerHTML =
@@ -2410,8 +2462,9 @@ function renderTimelineAndIcd(data) {
     const tlGrid = document.getElementById("timelineKpiGrid");
     if (tlGrid) {
       const items = [
-        { label: "24h 最低 SOC", val: `${tl.min_soc_pct}%`, sub: `末期要求 ≥ ${tl.min_soc_req_pct}% · 终值 ${tl.end_soc_pct}%`, pass: tl.soc_pass },
+        { label: "24h 最低 SOC / 最大 DOD", val: `${tl.min_soc_pct}% / ${tl.max_dod_pct ?? (100 - tl.min_soc_pct).toFixed(1)}%`, sub: `末期要求 SOC ≥ ${tl.min_soc_req_pct}% · 终值 ${tl.end_soc_pct}%`, pass: tl.soc_pass },
         { label: "EOL 发电/负载比", val: `${tl.energy_balance_ratio}x`, sub: `EOL 系数 ${tl.eol_solar_factor} · 日照发电 ${tl.solar_gen_sunlit_eol_w}W`, pass: tl.energy_balance_ratio >= 1.0 },
+        { label: "24h 地面过境 (ECI→ECEF)", val: `${tl.daily_contacts_count ?? "--"} 圈 / ${tl.daily_contact_min ?? "--"} min`, sub: `日下传能力 ${tl.daily_downlink_cap_gb ?? "--"} GB vs 产出 ${tl.daily_data_gen_gb ?? "--"} GB`, pass: tl.storage_pass },
         { label: "峰值固存占用", val: `${tl.peak_storage_gb} GB`, sub: `容量 ${tl.storage_cap_gb} GB · 24h 残余 ${tl.end_storage_gb} GB`, pass: tl.storage_pass },
       ];
       tlGrid.innerHTML = items.map((k) =>
@@ -2420,7 +2473,12 @@ function renderTimelineAndIcd(data) {
     }
     const assumpEl = document.getElementById("timelineAssumptions");
     if (assumpEl && Array.isArray(tl.assumptions)) {
-      assumpEl.innerHTML = tl.assumptions.map((a) => `· ${esc(a)}`).join("<br>");
+      let html = tl.assumptions.map((a) => `· ${esc(a)}`).join("<br>");
+      if (tl.formulas) {
+        html += `<div style="margin-top:6px;font-size:10.5px;color:#94a3b8;font-family:ui-monospace,monospace;">` +
+          `${esc(tl.formulas.ground_access)}<br>${esc(tl.formulas.power_path)}<br>${esc(tl.formulas.data_closure)}</div>`;
+      }
+      assumpEl.innerHTML = html;
     }
 
     // Draw crisp 24h SOC (%) + Storage (GB) + Eclipse chart
@@ -2438,11 +2496,19 @@ function renderTimelineAndIcd(data) {
       const maxGb = Math.max(10, tl.peak_storage_gb * 1.25);
       const yGb = (v) => padT + ph - (Math.min(maxGb, Math.max(0, v)) / maxGb) * ph;
 
-      // Eclipse shading strips
+      // Eclipse shading strips + ground-station contact bars
       g.fillStyle = "rgba(99, 102, 241, 0.11)";
       for (let i = 0; i < n; i++) {
         if (tl.series.in_eclipse[i]) {
           g.fillRect(xs(i), padT, Math.max(2, pw / n + 1), ph);
+        }
+      }
+      if (Array.isArray(tl.series.in_contact)) {
+        g.fillStyle = "rgba(16, 185, 129, 0.22)";
+        for (let i = 0; i < n; i++) {
+          if (tl.series.in_contact[i]) {
+            g.fillRect(xs(i), padT + ph - 10, Math.max(3, pw / n + 1), 10);
+          }
         }
       }
       // Horizontal grid lines
@@ -2493,24 +2559,54 @@ function renderTimelineAndIcd(data) {
       g.fillStyle = "#818cf8"; g.fillText("■ 地影", W - padR - 42, 12);
     }
 
-    // ADCS Inertia & Slew Closure
+    // ADCS Inertia, Bang-Coast-Bang Slew & ECSS-E-ST-60-10C Pointing Budget
     const adcs = tl.adcs;
     if (adcs) {
       const adcsBadge = document.getElementById("adcsBadge");
       if (adcsBadge) {
-        adcsBadge.textContent = adcs.passed ? "惯量机动 PASS" : "能力受限";
+        adcsBadge.textContent = adcs.passed ? "ADCS & 指向 PASS" : "存在裕度瓶颈";
         adcsBadge.className = "badge " + (adcs.passed ? "badge-pass" : "badge-warn");
       }
+      const pb = adcs.pointing_budget || {};
       const adcsGrid = document.getElementById("adcsKpiGrid");
       if (adcsGrid) {
         const aItems = [
-          { label: "30° 敏捷侧摆时间", val: `${adcs.slew_30deg_sec} s`, sub: `目标 ≤ ${adcs.slew_target_sec} s · 飞轮力矩 ${adcs.wheel_torque_nm} Nm`, pass: adcs.slew_pass },
-          { label: "单轨角动量占用", val: `${adcs.wheel_usage_per_orbit_pct}%`, sub: `干扰力矩 ${adcs.disturbance_torque_unm} µNm · 轮储 ${adcs.wheel_momentum_cap_nms} Nms`, pass: adcs.momentum_pass },
-          { label: "3×3 主转动惯量", val: `${adcs.moi_kg_m2[0]}/${adcs.moi_kg_m2[1]}/${adcs.moi_kg_m2[2]}`, sub: `单位 kg·m² (Ixx/Iyy/Izz) · ${adcs.wheel_id}`, pass: true },
+          {
+            label: "30° / 45° 敏捷侧摆 (含稳定)",
+            val: `${adcs.slew_30deg_sec}s / ${adcs.slew_45deg_sec ?? "--"}s`,
+            sub: `目标 ≤ ${adcs.slew_target_sec} s · ${adcs.slew_30_detail ? adcs.slew_30_detail.profile : "bang-bang"} · τ=${adcs.wheel_torque_nm} Nm`,
+            pass: adcs.slew_pass,
+          },
+          {
+            label: "单轨角动量 & 磁卸载裕度",
+            val: `${adcs.wheel_usage_per_orbit_pct}% · ${adcs.mtq_authority_ratio ?? "--"}×`,
+            sub: `扰动力矩 ${adcs.disturbance_torque_unm} µNm · 卸载周期 ${adcs.desat_interval_orbits ?? "--"} 轨 (MTQ≥3×)`,
+            pass: adcs.momentum_pass,
+          },
+          {
+            label: "ECSS 指向精度 (AKE / APE)",
+            val: `${pb.ake_3sigma_arcsec ?? "--"}" / ${pb.ape_3sigma_arcsec ?? "--"}"`,
+            sub: `3σ 地面定位误差 ${pb.geolocation_err_m ?? "--"} m · 星敏 ${adcs.star_tracker_id || "--"}`,
+            pass: pb.passed !== false,
+          },
+          {
+            label: "指向稳定度 RPE / 像元抖动",
+            val: `${pb.rpe_3sigma_arcsec ?? "--"}" · ${pb.pixel_jitter_px ?? "--"} px`,
+            sub: `${pb.requirement || "ECSS-E-ST-60-10C"} · I=${adcs.moi_kg_m2.join("/")}`,
+            pass: pb.passed !== false,
+          },
         ];
         adcsGrid.innerHTML = aItems.map((k) =>
           `<div class="kpi ${k.pass ? "pass" : "fail"}"><div class="label">${k.label}</div><div class="val">${k.val}</div><div class="sub">${k.sub}</div></div>`
         ).join("");
+      }
+      const ptDet = document.getElementById("adcsPointingDetail");
+      if (ptDet && adcs.disturbance_breakdown_unm && adcs.formulas) {
+        const db = adcs.disturbance_breakdown_unm;
+        ptDet.innerHTML =
+          `<div><b>环境干扰力矩分解 (SMAD Ch.11)：</b>重力梯度 <code>${db.gravity_gradient} µNm</code> · 气动 <code>${db.aerodynamic} µNm</code> · 太阳光压 <code>${db.solar_pressure} µNm</code> · 残余磁矩 <code>${db.magnetic_dipole} µNm</code></div>` +
+          `<div style="margin-top:4px;"><b>热弹性耦合误差：</b>结构面板温差 ΔT=${pb.struct_dt_c ?? "--"}°C → 瞄准线漂移 <code>${pb.thermo_elastic_arcsec ?? "--"}"</code> · 星敏噪声 <code>${pb.star_tracker_nea_arcsec ?? "--"}"</code></div>` +
+          `<div style="margin-top:4px;font-size:10.5px;color:#94a3b8;font-family:ui-monospace,monospace;">${esc(adcs.formulas.slew)}<br>${esc(adcs.formulas.pointing)}</div>`;
       }
     }
   }

@@ -17,6 +17,7 @@ from typing import Dict, List, Sequence, Tuple
 
 from . import __version__
 from .cad_assets import fit_and_transform_mesh, load_raw_mesh, triangle_normal
+from .launch_compliance import analyze_launch_compliance
 from .layout import compute_mid_deck_z
 from .orbit import propagate_eci_orbit
 from .schema import LayoutCandidate, SatelliteDesignResult
@@ -26,6 +27,7 @@ from .solvers.rad_raytrace import solve_3d_sector_shielding
 from .solvers.struct_fem import export_calculix_inp, solve_structural_fem
 from .solvers.thermal_2d_fdm import solve_radiator_panels_2d_fdm
 from .spatial import analyze_layout_spatial
+from .timeline import simulate_mission_timeline
 
 
 def _box_vertices_and_quads(
@@ -520,7 +522,22 @@ def export_phase_ab_report_md(
         f"- **2D 有限差分散热板温度场 ({fdm['total_nodes']} 节点)**：最热散热面 `{fdm['hottest_panel']}` 局部热点峰值 **`{fdm['peak_hotspot_c']}°C`**，最大面内温差 ΔT = `{fdm['max_panel_gradient_c']}°C`",
         f"- **64 射线 3D 扇区屏蔽辐射**：载荷等效平均屏蔽 `{rad3d['payload']['mean_shield_mm_al']} mm Al`（最小 `{rad3d['payload']['min_shield_mm_al']} mm Al`），3D 屏蔽后 TID = `{rad3d['payload']['mission_tid_krad']} krad`，生物剂量率 **`{rad3d['payload']['bio_dose_mgy_day']} mGy/day`**",
         "",
-        "## 7. 总体智能评审意见",
+        "## 7. Phase A 任务时序 (CONOPS)、收拢态/离轨合规与 ADCS 指向预算",
+        "",
+    ])
+    tl = simulate_mission_timeline(result, layout)
+    lc = analyze_launch_compliance(result, layout)
+    ad = tl["adcs"]
+    pb = ad["pointing_budget"]
+    st = lc["stowed"]
+    de = lc["deorbit"]
+    lines.extend([
+        f"- **24h ECI→ECEF 任务剖面与能源/固存闭环 (ECSS-E-ST-20C)**：地面站网（{'/'.join(tl['ground_stations'])}）24h 过境 **`{tl['daily_contacts_count']} 圈 / {tl['daily_contact_min']} min`**，日下传能力 `{tl['daily_downlink_cap_gb']} GB` vs 产出 `{tl['daily_data_gen_gb']} GB`；最恶劣电池 SOC = **`{tl['min_soc_pct']}%`**（最大 DOD `{tl['max_dod_pct']}%` ≤ `{tl['max_dod_limit_pct']}%`），峰值固存 `{tl['peak_storage_gb']}/{tl['storage_cap_gb']} GB`（**{'PASS' if (tl['soc_pass'] and tl['storage_pass']) else 'WARN'}**）",
+        f"- **发射收拢态动态净空校核**：太阳翼单侧 `{st['n_panels_per_wing']} 折`（堆叠厚 `{st['wing_stack_per_side_mm']} mm`），收拢包络 `{st['stowed_dims_mm'][0]}×{st['stowed_dims_mm'][1]}×{st['stowed_dims_mm'][2]} mm`（质心高 `{st['cg_height_mm']} mm`），2.5g 侧载动挠度 `{st['dynamic_tip_deflection_mm']} mm`，相对 `{st['ref_envelope_name']}` 径向净空 **`{st['radial_clearance_mm']} mm`** ≥ `{st['required_radial_clearance_mm']} mm`（**{'PASS' if st['clearance_pass'] else 'FAIL'}**）",
+        f"- **FCC 5年 / IADC 25年离轨合规 (ISO 27852)**：翻滚弹道系数 B = `{de['ballistic_coeff_kg_m2']} kg/m²`，自然衰减寿命 **`{de['passive_decay_years']} yr`**；处置模式 `{de['disposal_mode']}`，主动离轨 ΔV = `{de['eol_deorbit_dv_ms']} m/s`（需 `{de['eol_deorbit_prop_kg']} kg` / 携 `{de['carried_prop_kg']} kg`，**{'PASS' if de['deorbit_compliant'] else 'FAIL'}**）",
+        f"- **真实惯量 ADCS 敏捷度与 ECSS-E-ST-60-10C 指向预算**：30° / 45° 侧摆含稳定时间 = **`{ad['slew_30deg_sec']} s / {ad['slew_45deg_sec']} s`**（`{ad['slew_30_detail']['profile']}`），环境扰动力矩 `{ad['disturbance_torque_unm']} µNm`（磁卸载裕度 `{ad['mtq_authority_ratio']}×` ≥ `3×`，卸载周期 `{ad['desat_interval_orbits']} 轨`）；3σ 指向误差 **AKE = `{pb['ake_3sigma_arcsec']}\"`, APE = `{pb['ape_3sigma_arcsec']}\"`, RPE = `{pb['rpe_3sigma_arcsec']}\"`**，地面像元抖动 **`{pb['pixel_jitter_px']} px`**，地理定位误差 `{pb['geolocation_err_m']} m`（**{'PASS' if ad['passed'] else 'WARN'}**）",
+        "",
+        "## 8. 总体智能评审意见",
         "",
     ])
     for note in result.copilot_notes:

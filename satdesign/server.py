@@ -48,6 +48,8 @@ from .solvers.orbit_rk4 import propagate_24h_rk4_and_access
 from .solvers.rad_raytrace import solve_3d_sector_shielding
 from .solvers.struct_fem import export_calculix_inp, solve_structural_fem
 from .solvers.thermal_2d_fdm import solve_full_spacecraft_thermal_fields, solve_radiator_panels_2d_fdm
+from .adcs_budget import compute_adcs_budget
+from .launch_compliance import analyze_launch_compliance
 from .spatial import analyze_layout_spatial
 from .thermal import AI4SThermalSurrogate, verify_thermal_with_gate
 from .timeline import simulate_mission_timeline
@@ -386,6 +388,24 @@ class SatDesignHandler(BaseHTTPRequestHandler):
             if _STATE.get("benchmarks_cache") is None:
                 _STATE["benchmarks_cache"] = run_flight_benchmarks(_STATE["catalog"])
             self._send_json(_STATE["benchmarks_cache"])
+            return
+
+        if path == "/api/tools/conops":
+            res = _ensure_latest()
+            tl = simulate_mission_timeline(res, res.recommended_layout)
+            self._send_json({"ok": True, "discipline": "conops_timeline", "design_id": res.design_id, "conops": tl})
+            return
+
+        if path == "/api/tools/launch_compliance":
+            res = _ensure_latest()
+            lc = analyze_launch_compliance(res, res.recommended_layout)
+            self._send_json({"ok": True, "discipline": "launch_compliance", "design_id": res.design_id, "launch_compliance": lc})
+            return
+
+        if path == "/api/tools/adcs_budget":
+            res = _ensure_latest()
+            ab = compute_adcs_budget(res, res.recommended_layout)
+            self._send_json({"ok": True, "discipline": "adcs_budget", "design_id": res.design_id, "adcs_budget": ab})
             return
 
         if path == "/api/tools/icd":
