@@ -358,6 +358,38 @@
     .prod-bd ul { padding-left: 16px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
     .prod-ft { padding: 10px 14px; font-size: 12px; font-weight: 700; border-top: 1px solid var(--rule); background: #f8fafd; text-align: center; }
 
+    /* Custom Vector Diagram Frame */
+    .diag-frame {
+      background: #ffffff;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(12, 25, 51, 0.05);
+    }
+    .diag-frame.diag-dark {
+      background: #0c1933;
+      border-color: rgba(96, 165, 250, 0.32);
+      padding: 6px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .diag-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    .diag-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 6px 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-58);
+    }
+    .diag-dark .diag-cap { color: #93c5fd; }
+
     /* Flywheel */
     .fly-step {
       background: rgba(12, 25, 51, 0.72);
@@ -560,7 +592,7 @@
               <text x="242" y="25" fill="#123b8a" font-size="8.5" font-weight="700">已锁定成本 (70-80%)</text>
               <!-- Change Cost Curve -->
               <path d="M 30 126 C 140 124, 230 112, 338 38" stroke="#c81e1e" stroke-width="2" stroke-dasharray="4 2"/>
-              <text x="166" y="78" fill="#c81e1e" font-size="8.5" font-weight="700">后期变更代价 (10×-100×)</text>
+              <text x="136" y="72" fill="#c81e1e" font-size="8.5" font-weight="700">后期变更代价 (10×-100×)</text>
               <text x="55" y="145" fill="#475569" font-family="monospace" font-size="8.5">Ph 0/A</text>
               <text x="148" y="145" fill="#475569" font-family="monospace" font-size="8.5">Ph B</text>
               <text x="225" y="145" fill="#475569" font-family="monospace" font-size="8.5">Ph C AIT</text>
@@ -575,6 +607,14 @@
         <div class="ch-fig">CH 02 // VALUE PROPOSITION · WHAT SATDESIGN STUDIO SOLVES TODAY</div>
         <h2 class="ch-h2">我们的软件解决了哪 5 个最痛的工程问题？</h2>
         <p class="ch-sub">不是做一个“概念效果图工具”，而是用零依赖确定性物理求解器，把商业卫星 Phase 0/A 最容易踩坑的 5 件事做成毫秒级自动门控。</p>
+
+        <div class="diag-frame">
+          <img src="/images/diag_01_workflow_contrast.svg" alt="传统串行割裂模式 vs SatDesign 152ms 同步闭环引擎架构对比" />
+          <div class="diag-cap">
+            <span>FIG 02 // SERIAL SILOS (2–4 WEEKS) vs SATDESIGN CLOSED-LOOP ENGINE (152 ms)</span>
+            <span>一次输入 · 6 专业同步收敛 · 8 份标准交付包</span>
+          </div>
+        </div>
 
         <div class="prob-list">
           <div class="prob-row">
@@ -711,6 +751,14 @@
           </div>
         </div>
 
+        <div class="diag-frame">
+          <img src="/images/diag_02_bench_scatter.svg" alt="44 颗 2022-2026 真实在轨卫星留出盲测对数散点图与 SMAD/LLM 对比" />
+          <div class="diag-cap">
+            <span>FIG 03 // 44 REAL HELD-OUT FLIGHT SATELLITES (2022–2026) · PREDICTED vs ACTUAL WET MASS</span>
+            <span>数据源：AstroUpLab/satdesign-bench v0.2.0 实测 JSON</span>
+          </div>
+        </div>
+
         <div class="grid-2">
           <div class="tbl-wrap">
             <table class="std-tbl">
@@ -746,6 +794,14 @@
         <p class="ch-sub">
           清醒界定边界：当前 SatDesign Studio 拿下的是前端 Phase 0/A 入口；真正卡住商业航天批产交付的四大深水区（详设仿真、线束与 DFM、AIT 测试脱节、平台不标准），对应我们下一步的四款软件产品家族：
         </p>
+
+        <div class="diag-frame">
+          <img src="/images/diag_03_product_landscape.svg" alt="Phase 0 到 Phase E 卫星研发制造全生命周期产品版图覆盖全景" />
+          <div class="diag-cap">
+            <span>FIG 04 // FULL-LIFECYCLE SOFTWARE PRODUCT LANDSCAPE (PHASE 0 → PHASE E)</span>
+            <span>绿色：已上线入口  ·  蓝/橙/深海蓝：下一步四款软件补齐全栈断层</span>
+          </div>
+        </div>
 
         <div class="grid-4">
           <div class="prod-card">
@@ -822,65 +878,51 @@
           不重资产建厂与客户竞争，而是像 ARM 定义移动芯片一样——用 <strong>开源工具链 + 行业验证标准 + 认证单机生态 + 标准化参考母线 IP</strong>，掌握商业航天低轨万星时代的设计标准与复利分成。
         </p>
 
-        <div class="grid-2" style="align-items:start;">
-          <div class="tbl-wrap" style="background:var(--navy-card);border-color:rgba(96,165,250,0.3);">
-            <table class="std-tbl">
-              <thead>
-                <tr>
-                  <th style="background:#0a1326;">战略维度</th>
-                  <th style="background:#0a1326;">ARM（芯片半导体）</th>
-                  <th style="background:#1e40af;">我们的“航天 ARM”体系</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td style="background:var(--navy-card);color:#93c5fd;font-weight:700;">核心资产<br/>(IP Core)</td>
-                  <td style="background:var(--navy-card);color:#cbd5e1;">ARM 指令集 + Cortex 公版核，芯片厂免于从零造轮子</td>
-                  <td style="background:rgba(37,99,235,0.18);color:#ffffff;"><strong>标准化卫星参考母线 IP</strong>（6U/100kg/350kg/平板星），热力电预验证开箱即用</td>
-                </tr>
-                <tr>
-                  <td style="background:#10203f;color:#93c5fd;font-weight:700;">互联标准<br/>(Bus Std)</td>
-                  <td style="background:#10203f;color:#cbd5e1;">AMBA 片上总线标准，全球 IP 核即插即用</td>
-                  <td style="background:rgba(37,99,235,0.24);color:#ffffff;"><strong>标准化机/热/电 ICD 与单机数字模型规范</strong>，160→1000+ COTS 即插即用</td>
-                </tr>
-                <tr>
-                  <td style="background:var(--navy-card);color:#93c5fd;font-weight:700;">工具与标尺<br/>(Toolchain)</td>
-                  <td style="background:var(--navy-card);color:#cbd5e1;">Keil / Arm DS 工具链 + CoreMark 性能标尺</td>
-                  <td style="background:rgba(37,99,235,0.18);color:#ffffff;"><strong>SatDesign Studio + Pro/Harness/AIT</strong> + <strong>SatDesign-Bench</strong> 公开盲测基准</td>
-                </tr>
-                <tr>
-                  <td style="background:#10203f;color:#93c5fd;font-weight:700;">中立定位<br/>(Neutrality)</td>
-                  <td style="background:#10203f;color:#cbd5e1;">不自己造手机，赋能高通/苹果/华为/联发科</td>
-                  <td style="background:rgba(37,99,235,0.24);color:#ffffff;"><strong>不与卫星厂争造单一星座</strong>，赋能全部商业卫星公司、院所与单机厂</td>
-                </tr>
-                <tr>
-                  <td style="background:var(--navy-card);color:#93c5fd;font-weight:700;">商业变现<br/>(Revenue)</td>
-                  <td style="background:var(--navy-card);color:#cbd5e1;">前期架构授权 (License) + 芯片出货按颗版税 (Royalty)</td>
-                  <td style="background:rgba(37,99,235,0.18);color:#ffffff;">① 工业软件订阅 ② 参考母线 IP 授权 + <strong>星座批产按星分成</strong> ③ 认证单机目录撮合</td>
-                </tr>
-              </tbody>
-            </table>
+        <div class="diag-frame diag-dark">
+          <img src="/images/diag_04_aerospace_arm.svg" alt="航天界 ARM 三层中立平台架构与四大正反馈生态飞轮" />
+          <div class="diag-cap">
+            <span>FIG 05 // "AEROSPACE ARM" 3-LAYER PLATFORM ARCHITECTURE &amp; SELF-REINFORCING FLYWHEEL</span>
+            <span>中立赋能不与客户竞合 · 公版母线 IP + 认证单机生态 + 按星批产复利</span>
           </div>
+        </div>
 
-          <div>
-            <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--sky);font-weight:700;margin-bottom:12px;">SELF-REINFORCING FLYWHEEL // 四大正反馈生态飞轮</div>
-            <div class="fly-step">
-              <h4>01 · 开源工具 + 公开基准占领总体设计师入口</h4>
-              <p>免费/开源的 SatDesign Studio 与 77 真星基准 SatDesign-Bench 成为高校、商业航天总体团队与 AI Agent 的默认 Phase 0/A 起点。</p>
-            </div>
-            <div class="fly-step">
-              <h4>02 · 反向吸引上下游单机厂商提交认证数字模型</h4>
-              <p>设计师在哪里选型，硬件厂就在哪里投递模型——国内外主流单机厂主动入库真实 3D/热/电参数，换取进入 BOM 的商机。</p>
-            </div>
-            <div class="fly-step">
-              <h4>03 · 沉淀高频复用的“参考卫星母线 IP”</h4>
-              <p>经验证的单机组合、结构构型与热控策略沉淀为公版参考平台，把客户新星座 NRE 费用与研制周期砍半。</p>
-            </div>
-            <div class="fly-step" style="margin-bottom:0;border-color:var(--sky);">
-              <h4>04 · 锁定下游制造协同与批产按星长期复利</h4>
-              <p>从单套工具软件升维为商业航天事实标准制定者，伴随全球低轨万星组网获得长期复利收入。</p>
-            </div>
-          </div>
+        <div class="tbl-wrap" style="background:var(--navy-card);border-color:rgba(96,165,250,0.3);">
+          <table class="std-tbl">
+            <thead>
+              <tr>
+                <th style="background:#0a1326;width:16%;">战略维度</th>
+                <th style="background:#0a1326;width:38%;">ARM（芯片半导体模式）</th>
+                <th style="background:#1e40af;width:46%;">我们的“航天 ARM”体系</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="background:var(--navy-card);color:#93c5fd;font-weight:700;">核心资产 (IP Core)</td>
+                <td style="background:var(--navy-card);color:#cbd5e1;">ARM 指令集 + Cortex 公版核，芯片厂免于从零造轮子</td>
+                <td style="background:rgba(37,99,235,0.18);color:#ffffff;"><strong>标准化卫星参考母线 IP</strong>（6U/100kg/350kg/平板星），热力电预验证开箱即用</td>
+              </tr>
+              <tr>
+                <td style="background:#10203f;color:#93c5fd;font-weight:700;">互联标准 (Bus Std)</td>
+                <td style="background:#10203f;color:#cbd5e1;">AMBA 片上总线标准，全球 IP 核即插即用</td>
+                <td style="background:rgba(37,99,235,0.24);color:#ffffff;"><strong>标准化机/热/电 ICD 与单机数字模型规范</strong>，160→1000+ COTS 即插即用</td>
+              </tr>
+              <tr>
+                <td style="background:var(--navy-card);color:#93c5fd;font-weight:700;">工具与标尺 (Toolchain)</td>
+                <td style="background:var(--navy-card);color:#cbd5e1;">Keil / Arm DS 工具链 + CoreMark 性能标尺</td>
+                <td style="background:rgba(37,99,235,0.18);color:#ffffff;"><strong>SatDesign Studio + Pro/Harness/AIT</strong> + <strong>SatDesign-Bench</strong> 公开盲测基准</td>
+              </tr>
+              <tr>
+                <td style="background:#10203f;color:#93c5fd;font-weight:700;">中立定位 (Neutrality)</td>
+                <td style="background:#10203f;color:#cbd5e1;">不自己造手机，赋能高通/苹果/华为/联发科</td>
+                <td style="background:rgba(37,99,235,0.24);color:#ffffff;"><strong>不与卫星厂争造单一星座</strong>，赋能全部商业卫星公司、院所与单机厂</td>
+              </tr>
+              <tr>
+                <td style="background:var(--navy-card);color:#93c5fd;font-weight:700;">商业变现 (Revenue)</td>
+                <td style="background:var(--navy-card);color:#cbd5e1;">前期架构授权 (License) + 芯片出货按颗版税 (Royalty)</td>
+                <td style="background:rgba(37,99,235,0.18);color:#ffffff;">① 工业软件订阅 ② 参考母线 IP 授权 + <strong>星座批产按星分成</strong> ③ 认证单机目录撮合</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -888,32 +930,13 @@
       <section class="chap" id="ch-roadmap">
         <div class="ch-fig">CH 07 // 18-MONTH EXECUTION ROADMAP &amp; EXECUTIVE DECISIONS</div>
         <h2 class="ch-h2">18 个月落地路线图、现场演示清单与资源决策</h2>
-        <p class="ch-sub">每 6 个月均有明确软件交付、标杆客户验证与商业收入节点，小步快跑、拒绝空谈。</p>
+        <p class="ch-sub">每 6 个月均有明确软件交付、单机生态扩张、公版母线 IP 与商业变现叠层节点，小步快跑、拒绝空谈。</p>
 
-        <div class="grid-3" style="margin-bottom:26px;">
-          <div class="card" style="border-top:4px solid var(--blue);">
-            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--blue);">STAGE 1 // 0–6 个月</div>
-            <h3 style="font-size:16.5px;">夯实 Phase A 标杆与生态入口</h3>
-            <span class="pill pill-blue" style="align-self:flex-start;">目标：2–3 家商业卫星标杆试点</span>
-            <p style="font-size:12.8px;line-height:1.65;color:var(--ink-58);">
-              打磨企业私有化版（一键 Word 评审书、TRL 分级质量裕度、帕累托权衡图）；COTS 库从 160 款扩至 <strong>300+</strong>（重点接入 10–15 家国产主力单机厂）；发布 SatDesign-Bench v1.0 行业榜单并签下首批企业订阅。
-            </p>
-          </div>
-          <div class="card" style="border-top:4px solid var(--ok);">
-            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--ok);">STAGE 2 // 6–12 个月</div>
-            <h3 style="font-size:16.5px;">切入 Phase B 详设与线束刚需</h3>
-            <span class="pill pill-ok" style="align-self:flex-start;">目标：发布 Pro/Harness + 3 套公版 IP</span>
-            <p style="font-size:12.8px;line-height:1.65;color:var(--ink-58);">
-              发布 <strong>SatDesign Pro</strong>（3D 壳体 FEA、蒙特卡洛热辐射、平板星）与 <strong>SatHarness ICD</strong>；联合试点客户推出 3 套经验证参考母线 IP（6U / 100kg / 350kg）；上线厂商认证入库，单机库突破 500 款。
-            </p>
-          </div>
-          <div class="card" style="border-top:4px solid var(--warn);">
-            <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--warn);">STAGE 3 // 12–18 个月</div>
-            <h3 style="font-size:16.5px;">打通 AIT 与制造，成型“航天 ARM”</h3>
-            <span class="pill pill-warn" style="align-self:flex-start;">目标：设计→试验→供应链全栈飞轮</span>
-            <p style="font-size:12.8px;line-height:1.65;color:var(--ink-58);">
-              上线 <strong>SatAIT Twin</strong>（ICD 自动生成电测序列 + 试验数据反演标定）与 <strong>SatFab Hub</strong>；打通 EBOM→MBOM 制造协同与「软件订阅 + 认证单机 + 参考母线按星分成」三层商业模式。
-            </p>
+        <div class="diag-frame">
+          <img src="/images/diag_05_roadmap_gantt.svg" alt="18 个月四线并行甘特路线图与商业变现叠层" />
+          <div class="diag-cap">
+            <span>FIG 06 // 18-MONTH SWIMLANE EXECUTION ROADMAP &amp; LAYERED REVENUE STACK</span>
+            <span>软件交付 × 单机生态 × 公版 IP × 商业收入三层叠加</span>
           </div>
         </div>
 
@@ -945,7 +968,8 @@
   <!-- Fullscreen Slide Deck Floating HUD -->
   <div class="deck-hud" id="deckHud">
     <button type="button" id="deckPrev">← 上一页</button>
-    <span id="deckCounter">01 / 07</span>
+    <span id="deckCounter">01 / 08</span>
+    <span id="deckTitle" style="color:#93c5fd;font-family:var(--font-sans);font-size:11.5px;">封面总纲</span>
     <button type="button" id="deckNext">下一页 →</button>
     <button type="button" id="deckExit">退出全屏</button>
   </div>
@@ -1004,10 +1028,14 @@
     const toggleBtn = document.getElementById("btnToggleDeck");
     const counterEl = document.getElementById("deckCounter");
 
+    const SLIDE_NAMES = ["封面总纲", "全流程断点", "解决什么问题", "功能与 COTS 亮点", "77 真星盲测", "下一步四款软件", "航天界 ARM 战略", "18个月路线与决策"];
+    const titleEl = document.getElementById("deckTitle");
+
     function showSlide(idx) {
       deckIdx = Math.max(0, Math.min(chapters.length - 1, idx));
       chapters.forEach((c, i) => c.classList.toggle("deck-active", i === deckIdx));
       if (counterEl) counterEl.textContent = `${String(deckIdx + 1).padStart(2, "0")} / ${String(chapters.length).padStart(2, "0")}`;
+      if (titleEl) titleEl.textContent = SLIDE_NAMES[deckIdx] || "";
       if (chapters[deckIdx]) chapters[deckIdx].scrollTop = 0;
     }
 

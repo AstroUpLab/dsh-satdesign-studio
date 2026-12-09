@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 410" width="1160" height="410" style="font-family:'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;">
+  <defs>
+    <pattern id="bpGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(18,59,138,0.055)" stroke-width="0.8"/>
+    </pattern>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#123b8a"/>
+    </marker>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c81e1e"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0e7a48"/>
+    </marker>
+    <marker id="arrMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <filter id="softShadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0c1933" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="1160" height="410" fill="#ffffff" rx="6"/>
+  <rect width="1160" height="410" fill="url(#bpGrid)"/>
+
+<rect x="1" y="1" width="1158" height="408" rx="6" fill="none" stroke="#c8d5ea" stroke-width="1.2"/>
+<rect x="20" y="20" width="468" height="370" rx="6" fill="#fffafa" stroke="#f3c6c6" stroke-width="1.3"/>
+<rect x="20" y="20" width="468" height="38" rx="6" fill="#fdecec"/>
+<rect x="20" y="50" width="468" height="8" fill="#fdecec"/>
+<text x="36" y="44" fill="#991b1b" font-size="13.5" font-weight="700">传统模式：多专业烟囱串行迭代（2–4 周 / 高返工）</text>
+<text x="472" y="43" text-anchor="end" fill="#c81e1e" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">SERIAL SILOS</text>
+<rect x="44" y="76" width="314" height="44" rx="5" fill="#ffffff" stroke="#e5b4b4" stroke-width="1.1" filter="url(#softShadow)"/>
+<text x="58" y="95" fill="#1e293b" font-size="12.5" font-weight="700">01  任务需求文档</text>
+<text x="58" y="111" fill="#64748b" font-size="11">Word / PPT 人工拆解参数</text>
+<rect x="44" y="136" width="314" height="44" rx="5" fill="#ffffff" stroke="#e5b4b4" stroke-width="1.1" filter="url(#softShadow)"/>
+<text x="58" y="155" fill="#1e293b" font-size="12.5" font-weight="700">02  轨道 · 链路 · 能源</text>
+<text x="58" y="171" fill="#64748b" font-size="11">STK / Excel 静态算日均功耗</text>
+<rect x="44" y="196" width="314" height="44" rx="5" fill="#ffffff" stroke="#e5b4b4" stroke-width="1.1" filter="url(#softShadow)"/>
+<text x="58" y="215" fill="#1e293b" font-size="12.5" font-weight="700">03  三维机械装星</text>
+<text x="58" y="231" fill="#64748b" font-size="11">SolidWorks 手工摆单机（无自动避障）</text>
+<rect x="44" y="256" width="314" height="44" rx="5" fill="#ffffff" stroke="#e5b4b4" stroke-width="1.1" filter="url(#softShadow)"/>
+<text x="58" y="275" fill="#1e293b" font-size="12.5" font-weight="700">04  热控 · 结构 · 合规</text>
+<text x="58" y="291" fill="#64748b" font-size="11">Thermal Desktop / 人工查火箭手册</text>
+<line x1="201" y1="120" x2="201" y2="134" stroke="#c81e1e" stroke-width="1.6" marker-end="url(#arrRed)"/>
+<text x="212" y="131" fill="#991b1b" font-size="9.5">人工传表 (3–5天)</text>
+<line x1="201" y1="180" x2="201" y2="194" stroke="#c81e1e" stroke-width="1.6" marker-end="url(#arrRed)"/>
+<text x="212" y="191" fill="#991b1b" font-size="9.5">人工传表 (3–5天)</text>
+<line x1="201" y1="240" x2="201" y2="254" stroke="#c81e1e" stroke-width="1.6" marker-end="url(#arrRed)"/>
+<text x="212" y="251" fill="#991b1b" font-size="9.5">人工传表 (3–5天)</text>
+<rect x="44" y="318" width="420" height="54" rx="5" fill="#c81e1e" filter="url(#softShadow)"/>
+<text x="60" y="340" fill="#ffffff" font-size="12.5" font-weight="700">✕  Phase B 暴露致命断点：纸面闭合、实物撞车</text>
+<text x="60" y="359" fill="#fee2e2" font-size="11">单机干涉 / 挡星敏视场 / 连续过境拉穿电池 / 漏算 FCC 5年离轨燃料</text>
+<line x1="201" y1="300" x2="201" y2="316" stroke="#c81e1e" stroke-width="1.8" marker-end="url(#arrRed)"/>
+<path d="M 432 318 L 432 98 L 362 98" fill="none" stroke="#c81e1e" stroke-width="2.2" stroke-dasharray="6 3" marker-end="url(#arrRed)"/>
+<rect x="374" y="168" width="96" height="62" rx="4" fill="#fdecec" stroke="#f3a6a6" stroke-width="1"/>
+<text x="422" y="188" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">恶性返工</text>
+<text x="422" y="205" text-anchor="middle" fill="#c81e1e" font-size="10.5">改一处参数</text>
+<text x="422" y="220" text-anchor="middle" fill="#c81e1e" font-size="10.5">6 组全重算</text>
+<circle cx="520" cy="205" r="24" fill="#0c1933" stroke="#60a5fa" stroke-width="2"/>
+<text x="520" y="201" text-anchor="middle" fill="#60a5fa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">100×</text>
+<text x="520" y="216" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">提效</text>
+<line x1="488" y1="205" x2="495" y2="205" stroke="#123b8a" stroke-width="2"/>
+<line x1="544" y1="205" x2="554" y2="205" stroke="#123b8a" stroke-width="2" marker-end="url(#arrBlue)"/>
+<rect x="556" y="20" width="584" height="370" rx="6" fill="#f7faff" stroke="#b8cbe8" stroke-width="1.4"/>
+<rect x="556" y="20" width="584" height="38" rx="6" fill="#123b8a"/>
+<rect x="556" y="50" width="584" height="8" fill="#123b8a"/>
+<text x="572" y="44" fill="#ffffff" font-size="13.5" font-weight="700">SatDesign Studio：确定性多学科同步闭环引擎（152 ms）</text>
+<text x="1124" y="43" text-anchor="end" fill="#93c5fd" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">CLOSED-LOOP MDO</text>
+<ellipse cx="848" cy="198" rx="172" ry="96" fill="none" stroke="#93b4e8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="676" y1="114" x2="848" y2="198" stroke="#b6c9e8" stroke-width="1.6"/>
+<line x1="1020" y1="114" x2="848" y2="198" stroke="#b6c9e8" stroke-width="1.6"/>
+<line x1="652" y1="198" x2="848" y2="198" stroke="#b6c9e8" stroke-width="1.6"/>
+<line x1="1044" y1="198" x2="848" y2="198" stroke="#b6c9e8" stroke-width="1.6"/>
+<line x1="676" y1="282" x2="848" y2="198" stroke="#b6c9e8" stroke-width="1.6"/>
+<line x1="1020" y1="282" x2="848" y2="198" stroke="#b6c9e8" stroke-width="1.6"/>
+<rect x="590.0" y="89.0" width="172" height="50" rx="5" fill="#ffffff" stroke="#123b8a" stroke-width="1.3" filter="url(#softShadow)"/>
+<rect x="590.0" y="89.0" width="4" height="50" rx="2" fill="#123b8a"/>
+<text x="601.0" y="109.0" fill="#0c1933" font-size="11.5" font-weight="700">轨道 &amp; 链路</text>
+<text x="601.0" y="126.0" fill="#475569" font-size="9.5">J2 / 阻力 / 香农链路</text>
+<rect x="934.0" y="89.0" width="172" height="50" rx="5" fill="#ffffff" stroke="#123b8a" stroke-width="1.3" filter="url(#softShadow)"/>
+<rect x="934.0" y="89.0" width="4" height="50" rx="2" fill="#123b8a"/>
+<text x="945.0" y="109.0" fill="#0c1933" font-size="11.5" font-weight="700">160 款 COTS 选型</text>
+<text x="945.0" y="126.0" fill="#475569" font-size="9.5">149 TRL-9 · 一键查二供</text>
+<rect x="566.0" y="173.0" width="172" height="50" rx="5" fill="#ffffff" stroke="#0e7a48" stroke-width="1.3" filter="url(#softShadow)"/>
+<rect x="566.0" y="173.0" width="4" height="50" rx="2" fill="#0e7a48"/>
+<text x="577.0" y="193.0" fill="#0c1933" font-size="11.5" font-weight="700">3D 无干涉装星</text>
+<text x="577.0" y="210.0" fill="#475569" font-size="9.5">0.0 cm³ · 视场 · A*线束</text>
+<rect x="958.0" y="173.0" width="172" height="50" rx="5" fill="#ffffff" stroke="#c85a10" stroke-width="1.3" filter="url(#softShadow)"/>
+<rect x="958.0" y="173.0" width="4" height="50" rx="2" fill="#c85a10"/>
+<text x="969.0" y="193.0" fill="#0c1933" font-size="11.5" font-weight="700">16×16 节点热控</text>
+<text x="969.0" y="210.0" fill="#475569" font-size="9.5">太阳/反照/红外实时云图</text>
+<rect x="590.0" y="257.0" width="172" height="50" rx="5" fill="#ffffff" stroke="#123b8a" stroke-width="1.3" filter="url(#softShadow)"/>
+<rect x="590.0" y="257.0" width="4" height="50" rx="2" fill="#123b8a"/>
+<text x="601.0" y="277.0" fill="#0c1933" font-size="11.5" font-weight="700">24h CONOPS 时序</text>
+<text x="601.0" y="294.0" fill="#475569" font-size="9.5">真实地面站 SOC / 固存</text>
+<rect x="934.0" y="257.0" width="172" height="50" rx="5" fill="#ffffff" stroke="#0e7a48" stroke-width="1.3" filter="url(#softShadow)"/>
+<rect x="934.0" y="257.0" width="4" height="50" rx="2" fill="#0e7a48"/>
+<text x="945.0" y="277.0" fill="#0c1933" font-size="11.5" font-weight="700">发射 &amp; ADCS 门控</text>
+<text x="945.0" y="294.0" fill="#475569" font-size="9.5">2.5g 动挠度 · FCC 5年 · 0.199px</text>
+<rect x="764" y="158" width="168" height="80" rx="10" fill="#0c1933" stroke="#3b82f6" stroke-width="2" filter="url(#softShadow)"/>
+<text x="848" y="184" text-anchor="middle" fill="#60a5fa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">DETERMINISTIC KERNEL</text>
+<text x="848" y="204" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="700">耦合不动点求解</text>
+<text x="848" y="223" text-anchor="middle" fill="#86efac" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">152 ms · 零物理幻觉</text>
+<line x1="848" y1="238" x2="848" y2="322" stroke="#0e7a48" stroke-width="2" marker-end="url(#arrGreen)"/>
+<rect x="580" y="324" width="536" height="50" rx="5" fill="#0e7a48" filter="url(#softShadow)"/>
+<text x="596" y="345" fill="#ffffff" font-size="12.5" font-weight="700">✓  一次输入同步收敛 → 直接导出 8 份标准工程交付包 (.zip)</text>
+<text x="596" y="363" fill="#dcfce7" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.2">STEP 3D 模型  |  CalculiX .inp  |  CCSDS OEM  |  ICD &amp; BOM  |  Phase A 论证审图报告</text>
+</svg>

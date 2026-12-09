@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 445" width="1160" height="445" style="font-family:'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;">
+  <defs>
+    <pattern id="bpGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(18,59,138,0.055)" stroke-width="0.8"/>
+    </pattern>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#123b8a"/>
+    </marker>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c81e1e"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0e7a48"/>
+    </marker>
+    <marker id="arrMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <filter id="softShadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0c1933" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="1160" height="445" fill="#ffffff" rx="6"/>
+  <rect width="1160" height="445" fill="url(#bpGrid)"/>
+
+<rect x="1" y="1" width="1158" height="443" rx="6" fill="none" stroke="#c8d5ea" stroke-width="1.2"/>
+<text x="20" y="42" fill="#123b8a" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">LIFECYCLE MAP</text>
+<text x="20" y="58" fill="#475569" font-size="11.5" font-weight="700">产品版图覆盖全景</text>
+<rect x="136" y="76" width="162" height="292" fill="#f8fbff" stroke="#e2eaf5" stroke-width="0.8"/>
+<polygon points="136,22 288,22 298,44 288,66 136,66" fill="#123b8a"/>
+<text x="219.0" y="40" text-anchor="middle" fill="#bfdbfe" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">PHASE 0</text>
+<text x="219.0" y="57" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">任务论证</text>
+<rect x="302" y="76" width="162" height="292" fill="#ffffff" stroke="#e2eaf5" stroke-width="0.8"/>
+<polygon points="302,22 454,22 464,44 454,66 302,66 312,44" fill="#123b8a"/>
+<text x="385.0" y="40" text-anchor="middle" fill="#bfdbfe" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">PHASE A</text>
+<text x="385.0" y="57" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">总体概念设计</text>
+<rect x="468" y="76" width="162" height="292" fill="#f8fbff" stroke="#e2eaf5" stroke-width="0.8"/>
+<polygon points="468,22 620,22 630,44 620,66 468,66 478,44" fill="#1d4ed8"/>
+<text x="551.0" y="40" text-anchor="middle" fill="#bfdbfe" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">PHASE B</text>
+<text x="551.0" y="57" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">初样详设仿真</text>
+<rect x="634" y="76" width="162" height="292" fill="#ffffff" stroke="#e2eaf5" stroke-width="0.8"/>
+<polygon points="634,22 786,22 796,44 786,66 634,66 644,44" fill="#c85a10"/>
+<text x="717.0" y="40" text-anchor="middle" fill="#bfdbfe" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">PHASE C</text>
+<text x="717.0" y="57" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">正样投产 AIT</text>
+<rect x="800" y="76" width="162" height="292" fill="#f8fbff" stroke="#e2eaf5" stroke-width="0.8"/>
+<polygon points="800,22 952,22 962,44 952,66 800,66 810,44" fill="#0e7a48"/>
+<text x="883.0" y="40" text-anchor="middle" fill="#bfdbfe" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">PHASE D</text>
+<text x="883.0" y="57" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">发射在轨交付</text>
+<rect x="966" y="76" width="162" height="292" fill="#ffffff" stroke="#e2eaf5" stroke-width="0.8"/>
+<polygon points="966,22 1118,22 1128,44 1118,66 966,66 976,44" fill="#0c1933"/>
+<text x="1049.0" y="40" text-anchor="middle" fill="#bfdbfe" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">PHASE E</text>
+<text x="1049.0" y="57" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">星座运控离轨</text>
+<rect x="18" y="88" width="108" height="66" rx="5" fill="#f8fafd" stroke="#0e7a48" stroke-width="1.2"/>
+<rect x="18" y="88" width="4" height="66" rx="2" fill="#0e7a48"/>
+<text x="30" y="117.0" fill="#0e7a48" font-size="11.5" font-weight="700">今日已上线</text>
+<text x="30" y="135.0" fill="#64748b" font-size="10">Phase 0/A 入口</text>
+<rect x="18" y="166" width="108" height="78" rx="5" fill="#f8fafd" stroke="#123b8a" stroke-width="1.2"/>
+<rect x="18" y="166" width="4" height="78" rx="2" fill="#123b8a"/>
+<text x="30" y="201.0" fill="#123b8a" font-size="11.5" font-weight="700">二期 6–12月</text>
+<text x="30" y="219.0" fill="#64748b" font-size="10">啃下详设/线束</text>
+<rect x="18" y="256" width="108" height="98" rx="5" fill="#f8fafd" stroke="#c85a10" stroke-width="1.2"/>
+<rect x="18" y="256" width="4" height="98" rx="2" fill="#c85a10"/>
+<text x="30" y="301.0" fill="#c85a10" font-size="11.5" font-weight="700">三期 12–18月</text>
+<text x="30" y="319.0" fill="#64748b" font-size="10">打通试验/制造</text>
+<rect x="140" y="88" width="320" height="66" rx="6" fill="#0e7a48" filter="url(#softShadow)"/>
+<text x="154" y="111" fill="#ffffff" font-size="13.5" font-weight="700">SatDesign Studio v1.6（已上线 · 开源入口）</text>
+<text x="154" y="129" fill="#dcfce7" font-size="10.4">152 ms MDO · 160 COTS · 3D装星 · 16×16热控 · CONOPS</text>
+<text x="154" y="146" fill="#bbf7d0" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5">DONE · 77-SAT BENCH VALIDATED · 20/20 TESTS PASS</text>
+<line x1="460" y1="121" x2="800" y2="121" stroke="#0e7a48" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrGreen)"/>
+<rect x="542" y="109" width="166" height="22" rx="11" fill="#ecfdf5" stroke="#0e7a48" stroke-width="1"/>
+<text x="625" y="124" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="700">合规门控前置至 Phase A</text>
+<rect x="804" y="94" width="320" height="54" rx="5" fill="#ecfdf5" stroke="#0e7a48" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="816" y="116" fill="#065f46" font-size="12" font-weight="700">发射收拢态 &amp; FCC 5年离轨前置</text>
+<text x="816" y="135" fill="#047857" font-size="10.5">6 款火箭 2.5g 动挠度 + ISO 27852 离轨燃料校核</text>
+<rect x="306.0" y="166" width="285.5" height="78" rx="6" fill="#123b8a" filter="url(#softShadow)"/>
+<text x="320.0" y="188" fill="#93c5fd" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">NEXT 01 · 6 MONTHS</text>
+<text x="320.0" y="207" fill="#ffffff" font-size="13.5" font-weight="700">SatDesign Pro（详设仿真）</text>
+<text x="320.0" y="226" fill="#dbeafe" font-size="10.5">3D 壳体 FEA · 蒙特卡洛热辐射 · 平板星 · 审图 Word</text>
+<line x1="591.5" y1="205" x2="613.5" y2="205" stroke="#123b8a" stroke-width="2" marker-end="url(#arrBlue)"/>
+<rect x="617.5" y="166" width="312.1" height="78" rx="6" fill="#c85a10" filter="url(#softShadow)"/>
+<text x="631.5" y="188" fill="#fed7aa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">NEXT 02 · 9 MONTHS</text>
+<text x="631.5" y="207" fill="#ffffff" font-size="13.5" font-weight="700">SatHarness &amp; ICD（线束布线）</text>
+<text x="631.5" y="226" fill="#ffedd5" font-size="10.5">自动电原理图 · 3D 走线 · 2D 展平下料图 (3周→2天)</text>
+<rect x="306.0" y="256" width="411.7" height="98" rx="6" fill="#0c1933" stroke="#60a5fa" stroke-width="1.6" filter="url(#softShadow)"/>
+<text x="320.0" y="278" fill="#60a5fa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">NEXT 04 · 18 MONTHS · ARM ENDGAME</text>
+<text x="320.0" y="299" fill="#ffffff" font-size="13.8" font-weight="700">SatFab Hub（公版参考母线 IP &amp; 制造协同）</text>
+<text x="320.0" y="319" fill="#cbd5e1" font-size="10.8">沉淀 6U / 100kg / 350kg / 平板星公版 IP 核 · 直连机加/PCB/总装</text>
+<text x="320.0" y="338" fill="#93c5fd" font-size="10.5" font-weight="700">商业变现：IP 授权 + 星座批产按星分成 (Royalty)</text>
+<line x1="717.7" y1="305" x2="739.7" y2="305" stroke="#123b8a" stroke-width="2" marker-end="url(#arrBlue)"/>
+<rect x="743.7" y="256" width="380.3" height="98" rx="6" fill="#0f766e" filter="url(#softShadow)"/>
+<text x="757.7" y="278" fill="#99f6e4" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">NEXT 03 · 12 MONTHS · DIGITAL TWIN</text>
+<text x="757.7" y="299" fill="#ffffff" font-size="14" font-weight="700">SatAIT Twin（总装测试与在轨孪生）</text>
+<text x="757.7" y="319" fill="#ccfbf1" font-size="11">ICD 自动生成 EGSE 电测脚本 + FDIR 故障树</text>
+<text x="757.7" y="338" fill="#99f6e4" font-size="10.5" font-weight="700">热真空/振动实测数据反演标定模型，反哺下一代 IP</text>
+<rect x="18" y="376" width="1114" height="52" rx="6" fill="#0c1933"/>
+<text x="36" y="399" fill="#60a5fa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10.5" font-weight="700">UNIFIED FOUNDATION // 统一底层数字底座（已建成并持续扩张）</text>
+<text x="36" y="418" fill="#e2e8f0" font-size="11.5">确定性物理求解内核  ·  统一机/热/电 ICD 与单机数字模型规范  ·  160 → 1000+ 认证 COTS 库  ·  SatDesign-Bench 77 真星公开验证标尺</text>
+</svg>

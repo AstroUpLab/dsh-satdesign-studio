@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 456" width="1160" height="456" style="font-family:'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;">
+  <defs>
+    <pattern id="bpGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(96,165,250,0.07)" stroke-width="0.8"/>
+    </pattern>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#123b8a"/>
+    </marker>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c81e1e"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0e7a48"/>
+    </marker>
+    <marker id="arrMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <filter id="softShadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0c1933" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="1160" height="456" fill="#0c1933" rx="6"/>
+  <rect width="1160" height="456" fill="url(#bpGrid)"/>
+
+<rect x="1" y="1" width="1158" height="454" rx="6" fill="none" stroke="rgba(96,165,250,0.35)" stroke-width="1.3"/>
+<rect x="20" y="18" width="584" height="420" rx="6" fill="rgba(19,35,68,0.65)" stroke="rgba(96,165,250,0.28)" stroke-width="1.2"/>
+<text x="38" y="42" fill="#60a5fa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">PLATFORM ARCHITECTURE // “航天界 ARM”三层中立平台架构</text>
+<rect x="38" y="58" width="548" height="86" rx="6" fill="#162b54" stroke="#60a5fa" stroke-width="1.1"/>
+<text x="52" y="78" fill="#93c5fd" font-size="11.5" font-weight="700">应用客户层 · 中立赋能，不与客户争造单一星座（如同 ARM 不造手机）</text>
+<rect x="52" y="90" width="122" height="40" rx="4" fill="#0c1933" stroke="rgba(147,197,253,0.45)" stroke-width="1"/>
+<text x="113" y="114" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">商业星座运营商</text>
+<rect x="184" y="90" width="122" height="40" rx="4" fill="#0c1933" stroke="rgba(147,197,253,0.45)" stroke-width="1"/>
+<text x="245" y="114" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">商业卫星总装厂</text>
+<rect x="316" y="90" width="122" height="40" rx="4" fill="#0c1933" stroke="rgba(147,197,253,0.45)" stroke-width="1"/>
+<text x="377" y="114" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">航天院所 / 高校</text>
+<rect x="448" y="90" width="122" height="40" rx="4" fill="#0c1933" stroke="rgba(147,197,253,0.45)" stroke-width="1"/>
+<text x="509" y="114" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">AI 总体 Agent</text>
+<line x1="186" y1="144" x2="186" y2="178" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrSky)" marker-start="url(#arrSky)"/>
+<line x1="438" y1="144" x2="438" y2="178" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrSky)" marker-start="url(#arrSky)"/>
+<rect x="200" y="150" width="224" height="22" rx="11" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1"/>
+<text x="312" y="165" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">软件订阅 + 公版 IP 授权 + 按星分成</text>
+<rect x="38" y="182" width="548" height="128" rx="6" fill="#123b8a" stroke="#93c5fd" stroke-width="2"/>
+<text x="52" y="204" fill="#ffffff" font-size="13" font-weight="700">我们的核心底座 · 商业航天设计标准与公版 IP 平台</text>
+<text x="572" y="203" text-anchor="end" fill="#bfdbfe" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="10" font-weight="700">AEROSPACE ARM CORE</text>
+<rect x="52" y="216" width="166" height="82" rx="5" fill="#0c1933" stroke="#60a5fa" stroke-width="1.1"/>
+<text x="62" y="235" fill="#ffffff" font-size="12" font-weight="700">公版卫星母线 IP</text>
+<text x="62" y="251" fill="#60a5fa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">≈ ARM Cortex 核心</text>
+<text x="62" y="269" fill="#cbd5e1" font-size="10">6U / 100kg / 350kg / 平板星</text>
+<text x="62" y="284" fill="#cbd5e1" font-size="10">热力电预验证开箱即用</text>
+<rect x="228" y="216" width="166" height="82" rx="5" fill="#0c1933" stroke="#60a5fa" stroke-width="1.1"/>
+<text x="238" y="235" fill="#ffffff" font-size="12" font-weight="700">统一机/热/电 ICD</text>
+<text x="238" y="251" fill="#60a5fa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">≈ AMBA 片上总线</text>
+<text x="238" y="269" fill="#cbd5e1" font-size="10">单机 3D/热/电数字模型规范</text>
+<text x="238" y="284" fill="#cbd5e1" font-size="10">全行业硬件即插即用</text>
+<rect x="404" y="216" width="166" height="82" rx="5" fill="#0c1933" stroke="#60a5fa" stroke-width="1.1"/>
+<text x="414" y="235" fill="#ffffff" font-size="12" font-weight="700">全栈工具链 + 标尺</text>
+<text x="414" y="251" fill="#60a5fa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">≈ Keil + CoreMark</text>
+<text x="414" y="269" fill="#cbd5e1" font-size="10">Studio/Pro/Harness/AIT</text>
+<text x="414" y="284" fill="#cbd5e1" font-size="10">+ 77星公开盲测基准</text>
+<line x1="186" y1="310" x2="186" y2="344" stroke="#34d399" stroke-width="2" marker-end="url(#arrGreen)" marker-start="url(#arrGreen)"/>
+<line x1="438" y1="310" x2="438" y2="344" stroke="#34d399" stroke-width="2" marker-end="url(#arrGreen)" marker-start="url(#arrGreen)"/>
+<rect x="196" y="316" width="232" height="22" rx="11" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
+<text x="312" y="331" text-anchor="middle" fill="#a7f3d0" font-size="10.5" font-weight="700">认证数字模型入库 ⇄ 精准 BOM 商机导流</text>
+<rect x="38" y="348" width="548" height="74" rx="6" fill="#0f2922" stroke="#34d399" stroke-width="1.2"/>
+<text x="52" y="369" fill="#6ee7b7" font-size="11.5" font-weight="700">底层硬件与制造生态 · 碎片化供应链标准化接入</text>
+<rect x="52" y="379" width="256" height="32" rx="4" fill="#0c1933" stroke="rgba(52,211,153,0.45)"/>
+<text x="180" y="399" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">160 → 1000+ 认证 COTS 单机厂</text>
+<rect x="320" y="379" width="252" height="32" rx="4" fill="#0c1933" stroke="rgba(52,211,153,0.45)"/>
+<text x="446" y="399" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">结构机加 / 线束 PCB / AIT 总装代工</text>
+<rect x="620" y="18" width="520" height="420" rx="6" fill="rgba(19,35,68,0.65)" stroke="rgba(96,165,250,0.28)" stroke-width="1.2"/>
+<text x="638" y="42" fill="#60a5fa" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="11" font-weight="700">SELF-REINFORCING FLYWHEEL // 四大正反馈生态飞轮</text>
+<circle cx="880" cy="240" r="122" fill="none" stroke="rgba(96,165,250,0.25)" stroke-width="16"/>
+<path d="M 937.3 132.3 A 122 122 0 0 1 987.7 182.7" fill="none" stroke="#60a5fa" stroke-width="3.2" marker-end="url(#arrSky)"/>
+<path d="M 987.7 297.3 A 122 122 0 0 1 937.3 347.7" fill="none" stroke="#60a5fa" stroke-width="3.2" marker-end="url(#arrSky)"/>
+<path d="M 822.7 347.7 A 122 122 0 0 1 772.3 297.3" fill="none" stroke="#60a5fa" stroke-width="3.2" marker-end="url(#arrSky)"/>
+<path d="M 772.3 182.7 A 122 122 0 0 1 822.7 132.3" fill="none" stroke="#60a5fa" stroke-width="3.2" marker-end="url(#arrSky)"/>
+<circle cx="880" cy="240" r="54" fill="#123b8a" stroke="#93c5fd" stroke-width="2.2"/>
+<text x="880" y="228" text-anchor="middle" fill="#bfdbfe" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="9.5" font-weight="700">MOAT LOOP</text>
+<text x="880" y="248" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">航天 ARM</text>
+<text x="880" y="266" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="700">行业事实标准</text>
+<rect x="775.0" y="63.0" width="210" height="62" rx="6" fill="#0c1933" stroke="#2563eb" stroke-width="1.6"/>
+<text x="880.0" y="85.0" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">01 · 开源工具 + 77星基准</text>
+<text x="880.0" y="104.0" text-anchor="middle" fill="#cbd5e1" font-size="10.2">占领全球总体设计师 &amp; Agent 入口</text>
+<rect x="941.0" y="202.0" width="178" height="76" rx="6" fill="#0c1933" stroke="#0e7a48" stroke-width="1.6"/>
+<text x="1030.0" y="224.0" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">02 · 单机厂主动入库</text>
+<text x="1030.0" y="243.0" text-anchor="middle" fill="#cbd5e1" font-size="10.2">提交真实 3D/热/电模型</text>
+<text x="1030.0" y="259.0" text-anchor="middle" fill="#cbd5e1" font-size="10.2">换取进入 BOM 商机</text>
+<rect x="768.0" y="355.0" width="224" height="62" rx="6" fill="#0c1933" stroke="#c85a10" stroke-width="1.6"/>
+<text x="880.0" y="377.0" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">03 · 沉淀“公版母线 IP”</text>
+<text x="880.0" y="396.0" text-anchor="middle" fill="#cbd5e1" font-size="10.2">高频验证构型复用，客户 NRE 砍半</text>
+<rect x="641.0" y="202.0" width="178" height="76" rx="6" fill="#0c1933" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="730.0" y="224.0" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">04 · 批产按星复利</text>
+<text x="730.0" y="243.0" text-anchor="middle" fill="#cbd5e1" font-size="10.2">从卖软件升级为定标准</text>
+<text x="730.0" y="259.0" text-anchor="middle" fill="#cbd5e1" font-size="10.2">伴随万星组网长期分成</text>
+</svg>
