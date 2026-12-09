@@ -1014,6 +1014,9 @@ body.embed-dsh .dsh-right-slot {
 body.demo-cinema .wb-header,
 body.demo-cinema .stage-overlay-top,
 body.demo-cinema .stage-overlay-bottom,
+body.demo-cinema .hud-caption,
+body.demo-cinema .selected-hud,
+body.demo-cinema .thermal-legend,
 body.demo-cinema .kpi-footer {
   display: none !important;
 }
