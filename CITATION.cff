@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use SatDesign Studio in your research or engineering workflow, please cite it as below."
+type: software
+title: "SatDesign Studio: Zero-Dependency Phase 0/A Spacecraft Conceptual Design Workbench and DSH Plugin"
+authors:
+  - family-names: "Wang"
+    given-names: "Zizhe"
+year: 2026
+license: Apache-2.0
+repository-code: "https://github.com/AstroUpLab/dsh-satdesign-studio"
+url: "https://github.com/AstroUpLab/dsh-satdesign-studio"

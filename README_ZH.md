@@ -176,9 +176,9 @@ flowchart LR
 ## 📖 引用与 Star History
 
 ```bibtex
-@software{astrouplab2026satdesign,
+@software{wang2026satdesign,
   title   = {SatDesign Studio: Zero-Dependency Phase 0/A Spacecraft Conceptual Design Workbench and DSH Plugin},
-  author  = {AstroUpLab},
+  author  = {Zizhe Wang},
   year    = {2026},
   url     = {https://github.com/AstroUpLab/dsh-satdesign-studio},
   license = {Apache-2.0}
