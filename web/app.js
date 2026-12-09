@@ -2839,7 +2839,14 @@ const URL_MISSION_PRESETS = {
       cv.addEventListener("mousedown", () => { demoUserInteracting = true; });
     });
 
-    applyDemoScene(0);
+    const initScene = Number(params.get("scene") || "0");
+    const initFreeze = params.get("freeze") === "1";
+    if (params.has("yaw")) camYaw = Number(params.get("yaw"));
+    if (params.has("pitch")) camPitch = Number(params.get("pitch"));
+    if (initFreeze) demoPlaying = false;
+
+    applyDemoScene(initScene);
+    render3D();
     let lastTs = performance.now();
     const tickDemo = (now) => {
       const dt = Math.min(0.05, (now - lastTs) / 1000);
