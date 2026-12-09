@@ -355,22 +355,28 @@
       object-fit: cover;
       pointer-events: none;
     }
-    /* Left layer: Crisp Prussian-Blue Architectural Wireframe Blueprint SVG */
+    /* Left layer: Pixel-aligned Prussian-Blue Architectural CAD Blueprint + Vector Callout Overlay */
     .compare-layer-bp {
       position: absolute;
       inset: 0;
-      background-color: #edf3fb;
-      background-image:
-        linear-gradient(rgba(18, 59, 138, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(18, 59, 138, 0.07) 1px, transparent 1px);
-      background-size: 20px 20px;
+      background-color: #eef3fb;
       clip-path: inset(0 50% 0 0);
       pointer-events: none;
     }
-    .compare-layer-bp svg {
+    .compare-layer-bp img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+    .compare-layer-bp svg.bp-overlay {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       display: block;
+      pointer-events: none;
     }
     .compare-divider {
       position: absolute;
@@ -1293,71 +1299,31 @@
                 <img src="/images/hero_3d_clean.png" alt="SatDesign 3D Spacecraft PBR Render" />
               </div>
 
-              <!-- Left Clipped Layer: Crisp Architectural Prussian-Blue Wireframe SVG -->
+              <!-- Left Clipped Layer: Pixel-Aligned 2x Retina CAD Blueprint + Vector Engineering Callouts -->
               <div class="compare-layer-bp" id="compareBp">
-                <svg viewBox="0 0 740 462" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <!-- Technical registration crosshairs & orbit arc -->
-                  <path d="M40 398 Q370 326 700 402" stroke="#123b8a" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="5 5"/>
-                  <line x1="370" y1="28" x2="370" y2="434" stroke="#123b8a" stroke-opacity="0.14" stroke-dasharray="4 4"/>
-                  <line x1="60" y1="226" x2="680" y2="226" stroke="#123b8a" stroke-opacity="0.14" stroke-dasharray="4 4"/>
+                <img src="/images/hero_blueprint_clean.png" alt="SatDesign Pixel-Aligned CAD Blueprint" />
+                <svg class="bp-overlay" viewBox="0 0 740 452" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Precision CAD Leader Callout 1: 12mm Honeycomb Structural Frame -->
+                  <circle cx="277" cy="96" r="2.8" fill="#123b8a"/>
+                  <polyline points="277,96 226,64 114,64" stroke="#123b8a" stroke-width="0.95"/>
+                  <rect x="112" y="48" width="166" height="14" rx="1.5" fill="#eef3fb" fill-opacity="0.88"/>
+                  <text x="116" y="58.5" fill="#123b8a" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">12mm Al-6061 HONEYCOMB</text>
 
-                  <!-- Left Solar Array Wing (Isometric CAD wireframe) -->
-                  <polygon points="74,116 232,126 246,320 96,306" fill="#ffffff" fill-opacity="0.72" stroke="#123b8a" stroke-width="1.6"/>
-                  <line x1="154" y1="121" x2="171" y2="313" stroke="#123b8a" stroke-width="1.3"/>
-                  <line x1="114" y1="118" x2="133" y2="309" stroke="#123b8a" stroke-opacity="0.45" stroke-width="0.8"/>
-                  <line x1="193" y1="123" x2="209" y2="316" stroke="#123b8a" stroke-opacity="0.45" stroke-width="0.8"/>
-                  <line x1="79" y1="164" x2="236" y2="174" stroke="#123b8a" stroke-opacity="0.45" stroke-width="0.8"/>
-                  <line x1="84" y1="212" x2="240" y2="222" stroke="#123b8a" stroke-opacity="0.45" stroke-width="0.8"/>
-                  <line x1="90" y1="260" x2="243" y2="271" stroke="#123b8a" stroke-opacity="0.45" stroke-width="0.8"/>
-                  <!-- Solar wing yoke -->
-                  <rect x="234" y="216" width="26" height="14" fill="#edf3fb" stroke="#123b8a" stroke-width="1.4"/>
+                  <!-- Precision CAD Leader Callout 2: Internal Avionics & Zero Overlap -->
+                  <circle cx="308" cy="306" r="2.8" fill="#123b8a"/>
+                  <polyline points="308,306 232,374 88,374" stroke="#123b8a" stroke-width="0.95"/>
+                  <rect x="86" y="358" width="154" height="14" rx="1.5" fill="#eef3fb" fill-opacity="0.90"/>
+                  <text x="90" y="368.5" fill="#123b8a" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">0.0 cm³ AABB OVERLAP</text>
 
-                  <!-- Right Solar Array Wing (Wireframe continuation) -->
-                  <polygon points="502,130 668,140 652,340 492,326" fill="#ffffff" fill-opacity="0.65" stroke="#123b8a" stroke-width="1.5"/>
-                  <line x1="585" y1="135" x2="572" y2="333" stroke="#123b8a" stroke-width="1.2"/>
-                  <line x1="498" y1="184" x2="663" y2="194" stroke="#123b8a" stroke-opacity="0.45" stroke-width="0.8"/>
-                  <line x1="495" y1="238" x2="658" y2="248" stroke="#123b8a" stroke-opacity="0.45" stroke-width="0.8"/>
-                  <line x1="493" y1="286" x2="655" y2="296" stroke="#123b8a" stroke-opacity="0.45" stroke-width="0.8"/>
+                  <!-- Precision CAD Leader Callout 3: Solar Wing Array -->
+                  <circle cx="152" cy="144" r="2.8" fill="#123b8a"/>
+                  <polyline points="152,144 128,100 32,100" stroke="#123b8a" stroke-width="0.95"/>
+                  <rect x="30" y="84" width="108" height="14" rx="1.5" fill="#eef3fb" fill-opacity="0.90"/>
+                  <text x="34" y="94.5" fill="#123b8a" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">GaAs ARRAY · 1.28m²</text>
 
-                  <!-- Main Bus Outer Structural Frame (12 mm Al-6061 Honeycomb Isometric Box) -->
-                  <polygon points="282,92 480,96 474,368 272,356" fill="#ffffff" fill-opacity="0.52" stroke="#123b8a" stroke-width="1.8"/>
-                  <polygon points="256,124 282,92 272,356 248,382" fill="#e5eefb" fill-opacity="0.72" stroke="#123b8a" stroke-width="1.6"/>
-                  <polygon points="248,382 452,394 474,368 272,356" fill="#dce7f8" fill-opacity="0.76" stroke="#123b8a" stroke-width="1.6"/>
-                  <polygon points="256,124 456,128 452,394 248,382" fill="none" stroke="#123b8a" stroke-width="2"/>
-
-                  <!-- Solid 12 mm Honeycomb Mid-Avionics Deck -->
-                  <polygon points="254,296 454,306 476,282 278,272" fill="#123b8a" fill-opacity="0.10" stroke="#123b8a" stroke-width="1.5"/>
-
-                  <!-- Optical / SAR Primary Payload Cylinder & Baffle -->
-                  <ellipse cx="358" cy="128" rx="34" ry="12" fill="#dce7f8" stroke="#123b8a" stroke-width="1.6"/>
-                  <path d="M324 128 L330 232 C330 240 386 240 386 232 L392 128" fill="#ffffff" fill-opacity="0.88" stroke="#123b8a" stroke-width="1.6"/>
-                  <ellipse cx="358" cy="176" rx="31" ry="10" stroke="#123b8a" stroke-opacity="0.45" stroke-dasharray="3 3"/>
-                  <rect x="318" y="226" width="80" height="44" fill="#edf3fb" stroke="#123b8a" stroke-width="1.5"/>
-
-                  <!-- Reaction Wheels + Battery + Star Tracker Wireframe Boxes -->
-                  <rect x="274" y="236" width="38" height="36" fill="#ffffff" stroke="#123b8a" stroke-width="1.3"/>
-                  <rect x="308" y="284" width="66" height="42" fill="#ffffff" stroke="#123b8a" stroke-width="1.4"/>
-                  <circle cx="326" cy="308" r="11" stroke="#123b8a" stroke-width="1.3"/>
-                  <circle cx="356" cy="308" r="11" stroke="#123b8a" stroke-width="1.3"/>
-                  <rect x="394" y="246" width="52" height="32" fill="#ffffff" stroke="#123b8a" stroke-width="1.3"/>
-
-                  <!-- Orthogonal Harness Routing Lines -->
-                  <path d="M398 188 H426 V246 M346 270 V284" stroke="#1e56c2" stroke-width="1.3" stroke-dasharray="4 2"/>
-
-                  <!-- Dimension Callouts & Leader Lines -->
-                  <line x1="248" y1="414" x2="452" y2="426" stroke="#123b8a" stroke-width="1"/>
-                  <line x1="248" y1="406" x2="248" y2="422" stroke="#123b8a" stroke-width="1"/>
-                  <line x1="452" y1="418" x2="452" y2="434" stroke="#123b8a" stroke-width="1"/>
-                  <text x="86" y="432" text-anchor="start" fill="#123b8a" font-family="monospace" font-size="10.5" font-weight="600">BUS ENVELOPE: 740×700×520 mm</text>
-
-                  <!-- Leader callouts (left side) -->
-                  <polyline points="282,118 214,68 134,68" stroke="#123b8a" stroke-width="1"/>
-                  <circle cx="282" cy="118" r="3" fill="#123b8a"/>
-                  <text x="134" y="62" fill="#123b8a" font-family="monospace" font-size="10.5" font-weight="600">12mm Al-6061 HONEYCOMB</text>
-
-                  <polyline points="308,308 198,368 90,368" stroke="#123b8a" stroke-width="1"/>
-                  <circle cx="308" cy="308" r="3" fill="#123b8a"/>
-                  <text x="90" y="362" fill="#123b8a" font-family="monospace" font-size="10.5" font-weight="600">0.0 cm³ AABB OVERLAP</text>
+                  <!-- Bottom-Left Technical Spec Strip (fully inside left 50% panel) -->
+                  <rect x="24" y="416" width="268" height="20" rx="2" fill="#ffffff" fill-opacity="0.88" stroke="#123b8a" stroke-opacity="0.32" stroke-width="0.8"/>
+                  <text x="32" y="429.5" fill="#123b8a" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="700">BUS: 740×700×520 mm · 9 COTS · ISO</text>
                 </svg>
               </div>
 
@@ -1379,38 +1345,13 @@
 
         <!-- Bottom 3-Card Concept C Technical Strip -->
         <div class="mono-strip">
-          <!-- Card 1: Orthographic Projections // 3-View -->
+          <!-- Card 1: Orthographic Projections // 3-View (Computed from real Commercial-SAR-520 3D CAD layout) -->
           <div class="tech-card">
             <div class="tech-card-head">
               <span>ORTHOGRAPHIC PROJECTIONS // 3-VIEW</span>
-              <span class="dim">SCALE 1:20</span>
+              <span class="dim">ISO · 9 COTS</span>
             </div>
-            <svg viewBox="0 0 340 132" width="100%" height="128" fill="none">
-              <!-- Top View (+Z) -->
-              <rect x="20" y="22" width="76" height="22" stroke="#123b8a" stroke-width="1.2" fill="#f5f8fd"/>
-              <line x1="58" y1="22" x2="58" y2="44" stroke="#123b8a" stroke-opacity="0.4"/>
-              <rect x="148" y="22" width="76" height="22" stroke="#123b8a" stroke-width="1.2" fill="#f5f8fd"/>
-              <line x1="186" y1="22" x2="186" y2="44" stroke="#123b8a" stroke-opacity="0.4"/>
-              <rect x="104" y="14" width="36" height="38" stroke="#123b8a" stroke-width="1.5" fill="#ffffff"/>
-              <circle cx="122" cy="33" r="11" stroke="#123b8a" stroke-width="1.2"/>
-              <line x1="96" y1="33" x2="104" y2="33" stroke="#123b8a" stroke-width="1.5"/>
-              <line x1="140" y1="33" x2="148" y2="33" stroke="#123b8a" stroke-width="1.5"/>
-              <text x="234" y="36" fill="#123b8a" font-family="monospace" font-size="9.5">+X AXIS</text>
-
-              <!-- Front View (-Y) -->
-              <line x1="20" y1="92" x2="98" y2="92" stroke="#123b8a" stroke-width="1.6"/>
-              <line x1="146" y1="92" x2="224" y2="92" stroke="#123b8a" stroke-width="1.6"/>
-              <rect x="104" y="72" width="36" height="40" stroke="#123b8a" stroke-width="1.5" fill="#ffffff"/>
-              <line x1="104" y1="94" x2="140" y2="94" stroke="#123b8a" stroke-dasharray="3 2"/>
-              <rect x="114" y="64" width="16" height="8" stroke="#123b8a" stroke-width="1.2" fill="#edf3fb"/>
-              <text x="122" y="126" text-anchor="middle" fill="#123b8a" font-family="monospace" font-size="9.5">X-AXIS (SPAN 2.86m)</text>
-
-              <!-- Side View (+X) -->
-              <rect x="266" y="70" width="34" height="42" stroke="#123b8a" stroke-width="1.5" fill="#ffffff"/>
-              <circle cx="283" cy="91" r="9" stroke="#123b8a" stroke-width="1.2" fill="#edf3fb"/>
-              <rect x="300" y="84" width="10" height="14" stroke="#123b8a" stroke-width="1.2"/>
-              <text x="283" y="126" text-anchor="middle" fill="#123b8a" font-family="monospace" font-size="9.5">Y-Z PLANE</text>
-            </svg>
+            <img src="/images/orthographic_3view_cad.svg" alt="Commercial-SAR-520 ISO 3-View Orthographic CAD Blueprint" style="width:100%;height:auto;border:1px solid rgba(18,59,138,0.14);border-radius:2px;" />
           </div>
 
           <!-- Card 2: Mass & Power Budget // Table 04.2 (REAL Commercial-SAR-520 numbers!) -->
@@ -1627,18 +1568,7 @@
 
           <a class="proj-card" href="/?preset=smallsat-350">
             <div class="proj-thumb light-thumb">
-              <svg viewBox="0 0 320 198" width="100%" height="100%" fill="none">
-                <rect x="18" y="22" width="132" height="154" rx="4" fill="#ffffff" stroke="rgba(18,59,138,0.22)"/>
-                <rect x="52" y="48" width="64" height="58" rx="3" fill="rgba(18,59,138,0.10)" stroke="#123b8a" stroke-width="1.5"/>
-                <rect x="66" y="60" width="36" height="34" rx="2" fill="#123b8a"/>
-                <text x="84" y="132" text-anchor="middle" fill="#141b26" font-size="11.5" font-weight="700" data-i18n="svgSmallTitle">350 kg 级小卫星</text>
-                <text x="84" y="152" text-anchor="middle" fill="#123b8a" font-size="10.5" font-family="monospace">11.98% MAPE</text>
-                <rect x="170" y="22" width="132" height="154" rx="4" fill="#ffffff" stroke="rgba(18,59,138,0.22)"/>
-                <rect x="218" y="52" width="36" height="54" rx="2" fill="rgba(13,138,83,0.10)" stroke="#0d8a53" stroke-width="1.5"/>
-                <rect x="226" y="62" width="20" height="34" rx="1.5" fill="#0d8a53"/>
-                <text x="236" y="132" text-anchor="middle" fill="#141b26" font-size="11.5" font-weight="700" data-i18n="svgCubeTitle">6U 立方星平台</text>
-                <text x="236" y="152" text-anchor="middle" fill="#0d8a53" font-size="10.5" font-family="monospace">7.3 kg · 220×340</text>
-              </svg>
+              <img src="/images/multiscale_cad_blueprint.svg" alt="350 kg Smallsat vs 6U CubeSat Multi-Scale CAD Elevation" />
             </div>
             <div class="proj-body">
               <div class="proj-top"><span class="pill-ok" data-i18n="p4Tag">跨吨位平台</span><span>PRESET // 04</span></div>
