@@ -3163,6 +3163,1932 @@
         "rf_power_w": 2.0,
         "max_rate_mbps": 4.0
       }
+    },
+    {
+      "id": "DRAGONFLY-GECKO-CUBE",
+      "name": "Dragonfly Aerospace Gecko 1U RGB CubeSat Imager (39m)",
+      "name_zh": "Dragonfly Gecko 1U 紧凑型立方星彩色相机 (39m)",
+      "vendor": "Dragonfly Aerospace",
+      "datasheet_source": "https://dragonflyaerospace.com/products/gecko/",
+      "cost_note": "Public CubeSat RGB camera reference band",
+      "subsystem": "payload",
+      "mission_types": [
+        "eo_optical"
+      ],
+      "dimensions_m": [
+        0.097,
+        0.096,
+        0.06
+      ],
+      "mass_kg": 0.48,
+      "power_nom_w": 2.4,
+      "power_peak_w": 3.5,
+      "heat_dissipation_w": 2.4,
+      "temp_min_c": -10,
+      "temp_max_c": 50,
+      "cost_usd": 45000,
+      "lead_time_weeks": 12,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 9.2,
+      "specs": {
+        "bus_class": "cubesat",
+        "gsd_at_500km_m": 39.0,
+        "aperture_m": 0.035
+      }
+    },
+    {
+      "id": "SIMERA-TRISCAPE100-CUBE",
+      "name": "Simera Sense TriScape100 1.5U Optical Imager (4.7m)",
+      "name_zh": "Simera Sense TriScape100 1.5U 立方星光学相机 (4.7m)",
+      "vendor": "Simera Sense",
+      "datasheet_source": "https://simerasense.com/products/triscape100/",
+      "cost_note": "Public CubeSat EO imager market estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "eo_optical"
+      ],
+      "dimensions_m": [
+        0.098,
+        0.098,
+        0.148
+      ],
+      "mass_kg": 1.2,
+      "power_nom_w": 3.8,
+      "power_peak_w": 6.5,
+      "heat_dissipation_w": 3.5,
+      "temp_min_c": 0,
+      "temp_max_c": 40,
+      "cost_usd": 135000,
+      "lead_time_weeks": 16,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 2.1,
+      "specs": {
+        "bus_class": "cubesat",
+        "gsd_at_500km_m": 4.7,
+        "aperture_m": 0.095
+      }
+    },
+    {
+      "id": "SATLANTIS-ISIM60-CUBE",
+      "name": "SATLANTIS iSIM-60 Ultra-Compact 6U 2.0m Optical Imager",
+      "name_zh": "SATLANTIS iSIM-60 6U 立方星 2.0m 高分光学相机",
+      "vendor": "SATLANTIS",
+      "datasheet_source": "https://www.satlantis.com/technology/",
+      "cost_note": "Commercial 6U compact binocular optical payload estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "eo_optical"
+      ],
+      "dimensions_m": [
+        0.1,
+        0.1,
+        0.21
+      ],
+      "mass_kg": 1.9,
+      "power_nom_w": 9.0,
+      "power_peak_w": 15.0,
+      "heat_dissipation_w": 8.5,
+      "temp_min_c": 0,
+      "temp_max_c": 35,
+      "cost_usd": 210000,
+      "lead_time_weeks": 18,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 1.8,
+      "specs": {
+        "bus_class": "cubesat",
+        "gsd_at_500km_m": 2.0,
+        "aperture_m": 0.06
+      }
+    },
+    {
+      "id": "ORORATECH-FOREST-TIR",
+      "name": "OroraTech FOREST-2 6U Wildfire TIR/VNIR CubeSat Payload",
+      "name_zh": "OroraTech FOREST-2 6U 森林火情红外监测载荷",
+      "vendor": "OroraTech",
+      "datasheet_source": "https://ororatech.com/space-infrastructure/ (FOREST-2 Flight Heritage)",
+      "cost_note": "Commercial 6U TIR wildfire payload estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "eo_optical"
+      ],
+      "dimensions_m": [
+        0.1,
+        0.1,
+        0.16
+      ],
+      "mass_kg": 1.4,
+      "power_nom_w": 7.5,
+      "power_peak_w": 12.0,
+      "heat_dissipation_w": 7.0,
+      "temp_min_c": -10,
+      "temp_max_c": 45,
+      "cost_usd": 175000,
+      "lead_time_weeks": 20,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 24.0,
+      "specs": {
+        "bus_class": "cubesat",
+        "gsd_at_500km_m": 200.0,
+        "tir_channel": true
+      }
+    },
+    {
+      "id": "SATELIOT-5G-NTN-CUBE",
+      "name": "Commercial 5G-NTN NB-IoT Direct-to-Device 6U CubeSat Payload",
+      "name_zh": "商用 5G-NTN 手机直连物联网 6U 立方星载荷",
+      "vendor": "Sateliot / OQ Tech Class Ref",
+      "datasheet_source": "https://sateliot.space/ (3GPP Rel-17 5G-NTN 6U Flight Ref)",
+      "cost_note": "Commercial 5G-NTN 6U SDR payload estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "comms"
+      ],
+      "dimensions_m": [
+        0.1,
+        0.1,
+        0.095
+      ],
+      "mass_kg": 1.1,
+      "power_nom_w": 11.0,
+      "power_peak_w": 24.0,
+      "heat_dissipation_w": 10.5,
+      "temp_min_c": -20,
+      "temp_max_c": 55,
+      "cost_usd": 125000,
+      "lead_time_weeks": 16,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 75.0,
+      "specs": {
+        "bus_class": "cubesat",
+        "ntn_5g": true,
+        "band": "S/L-Band"
+      }
+    },
+    {
+      "id": "ENDURO-OBC-CORTEX",
+      "name": "EnduroSat On-Board Computer (ARM Cortex-M7 CubeSat OBC)",
+      "name_zh": "EnduroSat ARM Cortex-M7 立方星星务计算机",
+      "vendor": "EnduroSat",
+      "datasheet_source": "https://www.endurosat.com/products/onboard-computer/",
+      "cost_note": "Public CubeSat OBC reference band",
+      "subsystem": "obdh",
+      "mission_types": [],
+      "dimensions_m": [
+        0.096,
+        0.09,
+        0.015
+      ],
+      "mass_kg": 0.098,
+      "power_nom_w": 0.45,
+      "power_peak_w": 1.0,
+      "heat_dissipation_w": 0.45,
+      "temp_min_c": -30,
+      "temp_max_c": 70,
+      "cost_usd": 8500,
+      "lead_time_weeks": 6,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "cubesat",
+        "cpu": "STM32H7",
+        "tops": 0.0
+      }
+    },
+    {
+      "id": "NANOAV-FC-OBC",
+      "name": "Kongsberg NanoAvionics SatBus 3C2 CubeSat Flight Computer",
+      "name_zh": "Kongsberg NanoAvionics SatBus 3C2 立方星飞控机",
+      "vendor": "Kongsberg NanoAvionics",
+      "datasheet_source": "https://nanoavionics.com/cubesat-components/cubesat-flight-computer-satbus-3c2/",
+      "cost_note": "Public CubeSat flight computer reference band",
+      "subsystem": "obdh",
+      "mission_types": [],
+      "dimensions_m": [
+        0.096,
+        0.09,
+        0.014
+      ],
+      "mass_kg": 0.11,
+      "power_nom_w": 0.55,
+      "power_peak_w": 1.2,
+      "heat_dissipation_w": 0.55,
+      "temp_min_c": -30,
+      "temp_max_c": 65,
+      "cost_usd": 11000,
+      "lead_time_weeks": 8,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "cubesat",
+        "cpu": "ARM Cortex-M7 Dual",
+        "tops": 0.0
+      }
+    },
+    {
+      "id": "BCT-XACT-50-CUBE",
+      "name": "Blue Canyon XACT-50 6U/12U Integrated ADCS (50 mNms)",
+      "name_zh": "Blue Canyon XACT-50 6U/12U 高精度一体化姿控 (50 mNms)",
+      "vendor": "Blue Canyon Technologies",
+      "datasheet_source": "https://www.bluecanyontech.com/components",
+      "cost_note": "Commercial 6U/12U integrated ADCS estimate",
+      "subsystem": "adcs",
+      "mission_types": [],
+      "dimensions_m": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "mass_kg": 1.23,
+      "power_nom_w": 2.9,
+      "power_peak_w": 10.5,
+      "heat_dissipation_w": 2.9,
+      "temp_min_c": -20,
+      "temp_max_c": 55,
+      "cost_usd": 115000,
+      "lead_time_weeks": 16,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "cubesat",
+        "momentum_nms": 0.05,
+        "pointing_deg": 0.003
+      }
+    },
+    {
+      "id": "HYPERION-IADCS200",
+      "name": "AAC Hyperion iADCS-200 3U/6U Integrated ADCS Module",
+      "name_zh": "AAC Hyperion iADCS-200 3U/6U 集成姿控模块",
+      "vendor": "AAC Hyperion",
+      "datasheet_source": "https://www.aac-clyde.space/what-we-do/space-products-components/adcs",
+      "cost_note": "Commercial CubeSat integrated ADCS estimate",
+      "subsystem": "adcs",
+      "mission_types": [],
+      "dimensions_m": [
+        0.095,
+        0.095,
+        0.036
+      ],
+      "mass_kg": 0.45,
+      "power_nom_w": 1.6,
+      "power_peak_w": 4.8,
+      "heat_dissipation_w": 1.6,
+      "temp_min_c": -20,
+      "temp_max_c": 55,
+      "cost_usd": 58000,
+      "lead_time_weeks": 14,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "cubesat",
+        "momentum_nms": 0.015,
+        "pointing_deg": 0.05
+      }
+    },
+    {
+      "id": "CUBESPACE-CUBESTAR",
+      "name": "CubeSpace CubeStar Gen2 Ultra-Micro Star Tracker (36 arcsec)",
+      "name_zh": "CubeSpace CubeStar Gen2 超微型立方星星敏感器",
+      "vendor": "CubeSpace",
+      "datasheet_source": "https://www.cubespace.co.za/products/adcs-components/cubestar/",
+      "cost_note": "Public CubeSat star tracker price band",
+      "subsystem": "adcs_sensor",
+      "mission_types": [],
+      "dimensions_m": [
+        0.05,
+        0.035,
+        0.055
+      ],
+      "mass_kg": 0.055,
+      "power_nom_w": 0.3,
+      "power_peak_w": 0.5,
+      "heat_dissipation_w": 0.3,
+      "temp_min_c": -20,
+      "temp_max_c": 60,
+      "cost_usd": 22000,
+      "lead_time_weeks": 10,
+      "trl": 9,
+      "mount_face": "-Y",
+      "fov_deg": 24.0,
+      "specs": {
+        "bus_class": "cubesat",
+        "accuracy_arcsec": 36.0,
+        "heads": 1
+      }
+    },
+    {
+      "id": "RLAB-ST16-CUBE",
+      "name": "Rocket Lab / Sinclair ST-16RT2 Single-Head CubeSat Star Tracker",
+      "name_zh": "Rocket Lab ST-16RT2 单探头立方星高精度星敏感器 (5角秒)",
+      "vendor": "Rocket Lab",
+      "datasheet_source": "https://www.rocketlabusa.com/space-systems/components/star-trackers/",
+      "cost_note": "Flight-proven single-head star tracker estimate",
+      "subsystem": "adcs_sensor",
+      "mission_types": [],
+      "dimensions_m": [
+        0.062,
+        0.056,
+        0.038
+      ],
+      "mass_kg": 0.185,
+      "power_nom_w": 1.0,
+      "power_peak_w": 1.5,
+      "heat_dissipation_w": 1.0,
+      "temp_min_c": -20,
+      "temp_max_c": 55,
+      "cost_usd": 48000,
+      "lead_time_weeks": 14,
+      "trl": 9,
+      "mount_face": "-Y",
+      "fov_deg": 20.0,
+      "specs": {
+        "bus_class": "cubesat",
+        "accuracy_arcsec": 5.0,
+        "heads": 1
+      }
+    },
+    {
+      "id": "ENDURO-EPS-II-CUBE",
+      "name": "EnduroSat EPS II 6U/12U Intelligent CubeSat Power Module",
+      "name_zh": "EnduroSat EPS II 6U/12U 智能立方星电源模块",
+      "vendor": "EnduroSat",
+      "datasheet_source": "https://www.endurosat.com/products/eps-ii/",
+      "cost_note": "Public CubeSat EPS II reference band",
+      "subsystem": "eps",
+      "mission_types": [],
+      "dimensions_m": [
+        0.096,
+        0.09,
+        0.02
+      ],
+      "mass_kg": 0.24,
+      "power_nom_w": 0.6,
+      "power_peak_w": 1.2,
+      "heat_dissipation_w": 0.8,
+      "temp_min_c": -30,
+      "temp_max_c": 65,
+      "cost_usd": 16000,
+      "lead_time_weeks": 8,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "cubesat",
+        "max_power_w": 90.0,
+        "bus_voltage_v": 14.8,
+        "efficiency": 0.92
+      }
+    },
+    {
+      "id": "NANOAV-EPS-6U",
+      "name": "Kongsberg NanoAvionics CubeSat EPS + 6U Power Conditioning Board",
+      "name_zh": "Kongsberg NanoAvionics 6U 立方星高效率电源板",
+      "vendor": "Kongsberg NanoAvionics",
+      "datasheet_source": "https://nanoavionics.com/cubesat-components/cubesat-electrical-power-system-eps/",
+      "cost_note": "Public 6U EPS reference band",
+      "subsystem": "eps",
+      "mission_types": [],
+      "dimensions_m": [
+        0.096,
+        0.09,
+        0.018
+      ],
+      "mass_kg": 0.22,
+      "power_nom_w": 0.5,
+      "power_peak_w": 1.0,
+      "heat_dissipation_w": 0.6,
+      "temp_min_c": -30,
+      "temp_max_c": 70,
+      "cost_usd": 15500,
+      "lead_time_weeks": 10,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "cubesat",
+        "max_power_w": 85.0,
+        "bus_voltage_v": 12.0,
+        "efficiency": 0.92
+      }
+    },
+    {
+      "id": "PUMPKIN-BM2-44WH",
+      "name": "Pumpkin Space BM2 44 Wh Heated CubeSat Li-Ion Battery",
+      "name_zh": "Pumpkin Space BM2 44 Wh 带加热立方星锂电池",
+      "vendor": "Pumpkin Space Systems",
+      "datasheet_source": "https://www.pumpkinspace.com/store/p146/BM2_Battery_Module.html",
+      "cost_note": "Public CubeSat battery reference price band",
+      "subsystem": "battery",
+      "mission_types": [],
+      "dimensions_m": [
+        0.096,
+        0.09,
+        0.026
+      ],
+      "mass_kg": 0.42,
+      "power_nom_w": 0.25,
+      "power_peak_w": 2.0,
+      "heat_dissipation_w": 0.6,
+      "temp_min_c": -5,
+      "temp_max_c": 45,
+      "cost_usd": 13500,
+      "lead_time_weeks": 8,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "cubesat",
+        "capacity_wh": 44.0,
+        "max_dod": 0.3,
+        "nominal_v": 7.4
+      }
+    },
+    {
+      "id": "VACCO-MIPS-COLDGAS",
+      "name": "VACCO MiPS CubeSat Cold-Gas / R-236fa Propulsion Module (MarCO Class)",
+      "name_zh": "VACCO MiPS 立方星冷气推进模块 (MarCO 飞行验证级)",
+      "vendor": "VACCO Industries",
+      "datasheet_source": "https://www.cubesat-propulsion.com/ (NASA MarCO Flight Heritage)",
+      "cost_note": "Commercial CubeSat cold-gas module estimate",
+      "subsystem": "propulsion",
+      "mission_types": [],
+      "dimensions_m": [
+        0.1,
+        0.1,
+        0.095
+      ],
+      "mass_kg": 1.5,
+      "power_nom_w": 1.5,
+      "power_peak_w": 10.0,
+      "heat_dissipation_w": 2.0,
+      "temp_min_c": 0,
+      "temp_max_c": 50,
+      "cost_usd": 120000,
+      "lead_time_weeks": 18,
+      "trl": 9,
+      "mount_face": "-X",
+      "fov_deg": 25.0,
+      "specs": {
+        "bus_class": "cubesat",
+        "isp_s": 45.0,
+        "thrust_mn": 25.0,
+        "propellant": "R-236fa"
+      }
+    },
+    {
+      "id": "EXOTRAIL-SPACEWARE-NANO",
+      "name": "Exotrail spaceware nano 50W CubeSat Hall Thruster (1.5U)",
+      "name_zh": "Exotrail spaceware nano 50W 立方星霍尔电推 (1.5U)",
+      "vendor": "Exotrail",
+      "datasheet_source": "https://www.exotrail.com/spaceware",
+      "cost_note": "Commercial 50W CubeSat Hall EP module estimate",
+      "subsystem": "propulsion",
+      "mission_types": [],
+      "dimensions_m": [
+        0.1,
+        0.1,
+        0.145
+      ],
+      "mass_kg": 1.65,
+      "power_nom_w": 9.0,
+      "power_peak_w": 60.0,
+      "heat_dissipation_w": 20.0,
+      "temp_min_c": -15,
+      "temp_max_c": 55,
+      "cost_usd": 160000,
+      "lead_time_weeks": 18,
+      "trl": 9,
+      "mount_face": "-X",
+      "fov_deg": 25.0,
+      "specs": {
+        "bus_class": "cubesat",
+        "isp_s": 850.0,
+        "thrust_mn": 2.2,
+        "propellant": "Xenon"
+      }
+    },
+    {
+      "id": "TESAT-CUBELCT-100M",
+      "name": "Tesat-Spacecom CubeLCT 100 Mbps 0.3U CubeSat Optical Downlink",
+      "name_zh": "Tesat CubeLCT 0.3U 立方星 100 Mbps 激光数传终端",
+      "vendor": "Tesat-Spacecom",
+      "datasheet_source": "https://www.tesat.de/en/products/laser-communication-terminals",
+      "cost_note": "Commercial CubeSat laser downlink terminal estimate",
+      "subsystem": "comms",
+      "mission_types": [],
+      "dimensions_m": [
+        0.095,
+        0.095,
+        0.035
+      ],
+      "mass_kg": 0.38,
+      "power_nom_w": 4.5,
+      "power_peak_w": 9.0,
+      "heat_dissipation_w": 4.0,
+      "temp_min_c": -15,
+      "temp_max_c": 50,
+      "cost_usd": 88000,
+      "lead_time_weeks": 18,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 20.0,
+      "specs": {
+        "bus_class": "cubesat",
+        "freq_ghz": 193500.0,
+        "rf_power_w": 0.5,
+        "max_rate_mbps": 100.0,
+        "ant_gain_dbi": 85.0
+      }
+    },
+    {
+      "id": "GOMSPACE-AX2150-S",
+      "name": "GomSpace NanoCom AX2150 S-Band CubeSat TT&C Transceiver",
+      "name_zh": "GomSpace NanoCom AX2150 立方星 S 波段测控机",
+      "vendor": "GomSpace",
+      "datasheet_source": "https://gomspace.com/shop/subsystems/communication/",
+      "cost_note": "Public CubeSat S-band transceiver reference band",
+      "subsystem": "ttc",
+      "mission_types": [],
+      "dimensions_m": [
+        0.096,
+        0.09,
+        0.018
+      ],
+      "mass_kg": 0.11,
+      "power_nom_w": 1.2,
+      "power_peak_w": 6.5,
+      "heat_dissipation_w": 1.5,
+      "temp_min_c": -25,
+      "temp_max_c": 65,
+      "cost_usd": 19500,
+      "lead_time_weeks": 10,
+      "trl": 9,
+      "mount_face": "-Z",
+      "fov_deg": 120.0,
+      "specs": {
+        "bus_class": "cubesat",
+        "freq_ghz": 2.25,
+        "rf_power_w": 1.0,
+        "max_rate_mbps": 2.0
+      }
+    },
+    {
+      "id": "CHANGGUANG-JL1-05M",
+      "name": "Commercial 0.5m Lightweight Microsat Optical Imager (Jilin-1 GF03 Class Ref)",
+      "name_zh": "商用 0.5m 轻量化微纳星光学相机 (吉林一号高分03参考级)",
+      "vendor": "CGSTL / Commercial EO Ref",
+      "datasheet_source": "https://directory.eoportal.org/satellite-missions/jilin-1 (Public Ref)",
+      "cost_note": "Commercial 0.5m lightweight SiC optical payload estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "eo_optical"
+      ],
+      "dimensions_m": [
+        0.32,
+        0.32,
+        0.58
+      ],
+      "mass_kg": 18.5,
+      "power_nom_w": 36.0,
+      "power_peak_w": 62.0,
+      "heat_dissipation_w": 34.0,
+      "temp_min_c": 5,
+      "temp_max_c": 35,
+      "cost_usd": 520000,
+      "lead_time_weeks": 22,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 1.9,
+      "specs": {
+        "bus_class": "microsat",
+        "gsd_at_500km_m": 0.5,
+        "aperture_m": 0.25,
+        "swath_km": 17.0
+      }
+    },
+    {
+      "id": "SPACETY-HISEA-CSAR",
+      "name": "Commercial C-Band Compact Microsat SAR Payload (Hisea-1 Class Ref)",
+      "name_zh": "商用 C 波段轻小型微纳星 SAR 雷达载荷 (海丝一号参考级)",
+      "vendor": "Spacety / Commercial SAR Ref",
+      "datasheet_source": "https://directory.eoportal.org/satellite-missions/hisea-1 (Public Ref)",
+      "cost_note": "Commercial C-band microsat SAR payload estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "sar"
+      ],
+      "dimensions_m": [
+        0.42,
+        0.34,
+        0.26
+      ],
+      "mass_kg": 42.0,
+      "power_nom_w": 75.0,
+      "power_peak_w": 650.0,
+      "heat_dissipation_w": 72.0,
+      "temp_min_c": -10,
+      "temp_max_c": 45,
+      "cost_usd": 980000,
+      "lead_time_weeks": 28,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 24.0,
+      "specs": {
+        "bus_class": "microsat",
+        "freq_ghz": 5.4,
+        "gsd_at_500km_m": 1.0,
+        "duty_cycle": 0.1
+      }
+    },
+    {
+      "id": "MINOSPACE-HSI-100",
+      "name": "Commercial 100kg-Class Pushbroom Hyperspectral Imager (128-Band Ref)",
+      "name_zh": "商用 100kg 级推扫式高光谱遥感载荷 (128谱段参考级)",
+      "vendor": "MinoSpace / Zhuhai-1 Class Ref",
+      "datasheet_source": "https://directory.eoportal.org/satellite-missions/zhuhai-1 (Public Ref)",
+      "cost_note": "Commercial microsat hyperspectral payload estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "eo_optical"
+      ],
+      "dimensions_m": [
+        0.28,
+        0.26,
+        0.42
+      ],
+      "mass_kg": 16.0,
+      "power_nom_w": 28.0,
+      "power_peak_w": 45.0,
+      "heat_dissipation_w": 26.0,
+      "temp_min_c": 5,
+      "temp_max_c": 35,
+      "cost_usd": 460000,
+      "lead_time_weeks": 24,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 6.5,
+      "specs": {
+        "bus_class": "microsat",
+        "gsd_at_500km_m": 10.0,
+        "spectral_bands": 128
+      }
+    },
+    {
+      "id": "GHGSAT-FP-CH4-PAY",
+      "name": "GHGSat-Class Fabry-Perot Methane Point-Source Spectrometer",
+      "name_zh": "GHGSat 级法布里-珀罗甲烷点源监测光谱仪",
+      "vendor": "GHGSat / ABB Class Ref",
+      "datasheet_source": "https://directory.eoportal.org/satellite-missions/ghgsat (Public Ref)",
+      "cost_note": "Commercial SWIR GHG spectrometer estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "eo_optical"
+      ],
+      "dimensions_m": [
+        0.24,
+        0.22,
+        0.34
+      ],
+      "mass_kg": 12.5,
+      "power_nom_w": 24.0,
+      "power_peak_w": 42.0,
+      "heat_dissipation_w": 22.0,
+      "temp_min_c": 0,
+      "temp_max_c": 35,
+      "cost_usd": 620000,
+      "lead_time_weeks": 26,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 1.4,
+      "specs": {
+        "bus_class": "microsat",
+        "gsd_at_500km_m": 25.0,
+        "swir_ch4": true
+      }
+    },
+    {
+      "id": "SKYSAT-350MM-EO",
+      "name": "Sub-Meter 350mm Cassegrain Video & Stereo Optical Payload Class",
+      "name_zh": "350mm 口径亚米级动态视频与立体光学载荷参考级",
+      "vendor": "Planet SkySat Class Ref",
+      "datasheet_source": "https://directory.eoportal.org/satellite-missions/skysat (Public Ref)",
+      "cost_note": "Commercial 0.5m Cassegrain telescope payload estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "eo_optical"
+      ],
+      "dimensions_m": [
+        0.38,
+        0.38,
+        0.62
+      ],
+      "mass_kg": 24.0,
+      "power_nom_w": 42.0,
+      "power_peak_w": 68.0,
+      "heat_dissipation_w": 38.0,
+      "temp_min_c": 5,
+      "temp_max_c": 35,
+      "cost_usd": 740000,
+      "lead_time_weeks": 28,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 1.1,
+      "specs": {
+        "bus_class": "microsat",
+        "gsd_at_500km_m": 0.5,
+        "aperture_m": 0.35
+      }
+    },
+    {
+      "id": "KU-AESA-BROADBAND-M",
+      "name": "Commercial Ku/Ka Dual-Band Active Phased Array Broadband Payload",
+      "name_zh": "商用 Ku/Ka 双频段有源相控阵低轨宽带通信载荷",
+      "vendor": "OneWeb / GalaxySpace Class Ref",
+      "datasheet_source": "https://directory.eoportal.org/satellite-missions/oneweb (Public Ref)",
+      "cost_note": "Commercial microsat broadband AESA payload estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "comms"
+      ],
+      "dimensions_m": [
+        0.44,
+        0.32,
+        0.19
+      ],
+      "mass_kg": 28.5,
+      "power_nom_w": 130.0,
+      "power_peak_w": 310.0,
+      "heat_dissipation_w": 115.0,
+      "temp_min_c": -15,
+      "temp_max_c": 55,
+      "cost_usd": 680000,
+      "lead_time_weeks": 24,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 55.0,
+      "specs": {
+        "bus_class": "microsat",
+        "freq_ghz": 14.2,
+        "throughput_gbps": 6.0
+      }
+    },
+    {
+      "id": "D2D-SBAND-AESA-M",
+      "name": "Direct-to-Cell S/L-Band Phased Array Comms Payload (Microsat)",
+      "name_zh": "手机直连 S/L 波段相控阵通信载荷 (微纳星级)",
+      "vendor": "Lynk / AST Class Ref",
+      "datasheet_source": "https://www.fcc.gov/ (Public FCC Direct-to-Cell Technical Filings)",
+      "cost_note": "Commercial D2D S/L-band payload estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "comms"
+      ],
+      "dimensions_m": [
+        0.38,
+        0.3,
+        0.21
+      ],
+      "mass_kg": 22.0,
+      "power_nom_w": 95.0,
+      "power_peak_w": 240.0,
+      "heat_dissipation_w": 85.0,
+      "temp_min_c": -15,
+      "temp_max_c": 55,
+      "cost_usd": 590000,
+      "lead_time_weeks": 26,
+      "trl": 8,
+      "mount_face": "+Z",
+      "fov_deg": 60.0,
+      "specs": {
+        "bus_class": "microsat",
+        "freq_ghz": 2.1,
+        "direct_to_cell": true
+      }
+    },
+    {
+      "id": "JINAN1-QKD-OPTICAL",
+      "name": "Compact Space-to-Ground Quantum Key Distribution (QKD) Payload",
+      "name_zh": "轻小型星地量子密钥分发 (QKD) 光学载荷 (济南一号级)",
+      "vendor": "USTC / CAS Microsat Ref",
+      "datasheet_source": "https://www.nature.com/articles/s41586-025-08739-z (Jinan-1 Public Ref)",
+      "cost_note": "Microsat compact QKD terminal reference estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "comms",
+        "science"
+      ],
+      "dimensions_m": [
+        0.3,
+        0.26,
+        0.32
+      ],
+      "mass_kg": 19.5,
+      "power_nom_w": 48.0,
+      "power_peak_w": 72.0,
+      "heat_dissipation_w": 44.0,
+      "temp_min_c": 5,
+      "temp_max_c": 35,
+      "cost_usd": 780000,
+      "lead_time_weeks": 30,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 15.0,
+      "specs": {
+        "bus_class": "microsat",
+        "qkd_optical": true,
+        "aperture_m": 0.2
+      }
+    },
+    {
+      "id": "COMSP-RW05-4X",
+      "name": "Commercial 0.5 Nms 4× Microsat Reaction Wheel Set (COTS)",
+      "name_zh": "商业航天 0.5 Nms 四联装微纳星反作用飞轮组",
+      "vendor": "Aerospace Commercial RW Ref",
+      "datasheet_source": "Commercial Microsat ADCS Standard Reference (0.5 Nms Class)",
+      "cost_note": "Commercial 0.5 Nms 4-wheel cluster market estimate",
+      "subsystem": "adcs",
+      "mission_types": [],
+      "dimensions_m": [
+        0.25,
+        0.25,
+        0.125
+      ],
+      "mass_kg": 4.2,
+      "power_nom_w": 12.0,
+      "power_peak_w": 44.0,
+      "heat_dissipation_w": 12.0,
+      "temp_min_c": -20,
+      "temp_max_c": 60,
+      "cost_usd": 78000,
+      "lead_time_weeks": 12,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "microsat",
+        "momentum_nms": 0.5,
+        "torque_nm": 0.02
+      }
+    },
+    {
+      "id": "SODERN-AURIGA-CP-2X",
+      "name": "ArianeGroup / Sodern Auriga-CP Dual-Head Microsat Star Tracker",
+      "name_zh": "Sodern Auriga-CP 双探头微纳星星座级星敏感器 (OneWeb同款)",
+      "vendor": "ArianeGroup / Sodern",
+      "datasheet_source": "https://www.sodern.com/en/products/auriga/ (OneWeb Flight Heritage)",
+      "cost_note": "High-volume constellation star tracker estimate",
+      "subsystem": "adcs_sensor",
+      "mission_types": [],
+      "dimensions_m": [
+        0.11,
+        0.085,
+        0.075
+      ],
+      "mass_kg": 0.48,
+      "power_nom_w": 2.4,
+      "power_peak_w": 3.5,
+      "heat_dissipation_w": 2.4,
+      "temp_min_c": -25,
+      "temp_max_c": 60,
+      "cost_usd": 75000,
+      "lead_time_weeks": 14,
+      "trl": 9,
+      "mount_face": "-Y",
+      "fov_deg": 20.0,
+      "specs": {
+        "bus_class": "microsat",
+        "accuracy_arcsec": 4.0,
+        "heads": 2
+      }
+    },
+    {
+      "id": "TY-APS-ST3-2X",
+      "name": "Commercial 3-Arcsec Dual-Head APS Microsat Star Tracker",
+      "name_zh": "商用 3角秒双探头 CMOS APS 微纳星星敏感器",
+      "vendor": "Tianyi / Commercial ADCS Ref",
+      "datasheet_source": "Commercial Microsat APS Star Tracker Public Spec (3 arcsec)",
+      "cost_note": "Commercial dual-head APS star tracker estimate",
+      "subsystem": "adcs_sensor",
+      "mission_types": [],
+      "dimensions_m": [
+        0.125,
+        0.095,
+        0.085
+      ],
+      "mass_kg": 0.95,
+      "power_nom_w": 3.2,
+      "power_peak_w": 4.8,
+      "heat_dissipation_w": 3.2,
+      "temp_min_c": -25,
+      "temp_max_c": 55,
+      "cost_usd": 56000,
+      "lead_time_weeks": 10,
+      "trl": 9,
+      "mount_face": "-Y",
+      "fov_deg": 18.0,
+      "specs": {
+        "bus_class": "microsat",
+        "accuracy_arcsec": 3.0,
+        "heads": 2
+      }
+    },
+    {
+      "id": "SENSONOR-STIM377H-IMU",
+      "name": "Safran / Sensonor STIM377H Space-Qualified Hermetic MEMS IMU",
+      "name_zh": "Safran / Sensonor STIM377H 气密宇航级战术 MEMS 惯组",
+      "vendor": "Safran / Sensonor",
+      "datasheet_source": "https://www.sensonor.com/products/inertial-measurement-units/stim377h/",
+      "cost_note": "Public space-grade MEMS IMU estimate",
+      "subsystem": "adcs_sensor",
+      "mission_types": [],
+      "dimensions_m": [
+        0.045,
+        0.039,
+        0.022
+      ],
+      "mass_kg": 0.055,
+      "power_nom_w": 1.8,
+      "power_peak_w": 2.2,
+      "heat_dissipation_w": 1.8,
+      "temp_min_c": -40,
+      "temp_max_c": 85,
+      "cost_usd": 24000,
+      "lead_time_weeks": 12,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "microsat",
+        "gyro_bias_deg_hr": 0.3
+      }
+    },
+    {
+      "id": "ZARM-MT30-3X",
+      "name": "ZARM Technik MT30-2 3-Axis Magnetorquer Rod Set (30 Am²)",
+      "name_zh": "ZARM Technik MT30-2 三轴磁力矩器组 (30 Am²)",
+      "vendor": "ZARM Technik",
+      "datasheet_source": "https://www.zarm-technik.de/products/magnetorquers/",
+      "cost_note": "Flight-proven 30 Am² 3-axis magnetorquer set estimate",
+      "subsystem": "adcs",
+      "mission_types": [],
+      "dimensions_m": [
+        0.34,
+        0.045,
+        0.045
+      ],
+      "mass_kg": 1.65,
+      "power_nom_w": 2.5,
+      "power_peak_w": 6.0,
+      "heat_dissipation_w": 2.5,
+      "temp_min_c": -40,
+      "temp_max_c": 75,
+      "cost_usd": 42000,
+      "lead_time_weeks": 14,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "microsat",
+        "dipole_am2": 30.0
+      }
+    },
+    {
+      "id": "COMSP-PCDU-500W",
+      "name": "Commercial 500W Regulated 28V Microsat Integrated PCDU",
+      "name_zh": "商用 500W 28V 稳压微纳星综合电源控制器 (PCDU)",
+      "vendor": "Commercial Space EPS Ref",
+      "datasheet_source": "Commercial Microsat 500W 28V Bus PCDU Standard Reference",
+      "cost_note": "Commercial 500W microsat PCDU market estimate",
+      "subsystem": "eps",
+      "mission_types": [],
+      "dimensions_m": [
+        0.24,
+        0.16,
+        0.11
+      ],
+      "mass_kg": 3.8,
+      "power_nom_w": 9.0,
+      "power_peak_w": 15.0,
+      "heat_dissipation_w": 12.0,
+      "temp_min_c": -30,
+      "temp_max_c": 65,
+      "cost_usd": 68000,
+      "lead_time_weeks": 12,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "microsat",
+        "max_power_w": 500.0,
+        "bus_voltage_v": 28.0,
+        "efficiency": 0.93
+      }
+    },
+    {
+      "id": "BCT-BATT-600WH",
+      "name": "Blue Canyon Space Li-Ion 600 Wh Microsat Battery Assembly",
+      "name_zh": "Blue Canyon 600 Wh 微纳星宇航级锂离子电池组",
+      "vendor": "Blue Canyon Technologies",
+      "datasheet_source": "https://www.bluecanyontech.com/spacecraft",
+      "cost_note": "Commercial 600 Wh microsat battery estimate",
+      "subsystem": "battery",
+      "mission_types": [],
+      "dimensions_m": [
+        0.22,
+        0.16,
+        0.13
+      ],
+      "mass_kg": 6.1,
+      "power_nom_w": 1.5,
+      "power_peak_w": 3.0,
+      "heat_dissipation_w": 4.0,
+      "temp_min_c": 0,
+      "temp_max_c": 40,
+      "cost_usd": 98000,
+      "lead_time_weeks": 16,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "microsat",
+        "capacity_wh": 600.0,
+        "max_dod": 0.3,
+        "nominal_v": 28.8
+      }
+    },
+    {
+      "id": "COMSP-LION-1200WH",
+      "name": "High-Energy-Density 1200 Wh Commercial Space Li-Ion Battery Pack",
+      "name_zh": "高比能 1200 Wh 商业航天微纳星锂离子电池包",
+      "vendor": "Commercial Space Battery Ref",
+      "datasheet_source": "Commercial 21700/18650 Space-Screened 1.2 kWh Pack Ref",
+      "cost_note": "Commercial 1.2 kWh space-screened battery estimate",
+      "subsystem": "battery",
+      "mission_types": [],
+      "dimensions_m": [
+        0.29,
+        0.19,
+        0.16
+      ],
+      "mass_kg": 9.8,
+      "power_nom_w": 2.2,
+      "power_peak_w": 4.5,
+      "heat_dissipation_w": 6.5,
+      "temp_min_c": 0,
+      "temp_max_c": 45,
+      "cost_usd": 82000,
+      "lead_time_weeks": 12,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "microsat",
+        "capacity_wh": 1200.0,
+        "max_dod": 0.3,
+        "nominal_v": 28.8
+      }
+    },
+    {
+      "id": "HET-200W-KR-SYS",
+      "name": "Commercial 200W Krypton Hall Effect Thruster + PPU + Tank System",
+      "name_zh": "商用 200W 低成本氪工质霍尔电推进系统 (含PPU与贮箱)",
+      "vendor": "Starlink / Domestic Hall EP Ref",
+      "datasheet_source": "Commercial 200W Krypton HET Flight Standard Reference",
+      "cost_note": "Low-cost Krypton 200W Hall thruster system estimate",
+      "subsystem": "propulsion",
+      "mission_types": [],
+      "dimensions_m": [
+        0.23,
+        0.21,
+        0.17
+      ],
+      "mass_kg": 5.9,
+      "power_nom_w": 6.0,
+      "power_peak_w": 220.0,
+      "heat_dissipation_w": 24.0,
+      "temp_min_c": -15,
+      "temp_max_c": 55,
+      "cost_usd": 145000,
+      "lead_time_weeks": 14,
+      "trl": 9,
+      "mount_face": "-X",
+      "fov_deg": 25.0,
+      "specs": {
+        "bus_class": "microsat",
+        "isp_s": 1150.0,
+        "thrust_mn": 11.5,
+        "propellant": "Krypton"
+      }
+    },
+    {
+      "id": "BENCHMARK-1N-GREEN-SYS",
+      "name": "Benchmark / Bradford 1N Green Monopropellant Blowdown Module",
+      "name_zh": "1N 级无毒绿色单组元推进模块 (HAN/ADN 吹压式)",
+      "vendor": "Benchmark Space / ECAPS Ref",
+      "datasheet_source": "https://www.benchmarkspacesystems.com/products",
+      "cost_note": "Commercial 1N green monopropellant system estimate",
+      "subsystem": "propulsion",
+      "mission_types": [],
+      "dimensions_m": [
+        0.23,
+        0.21,
+        0.19
+      ],
+      "mass_kg": 6.2,
+      "power_nom_w": 4.5,
+      "power_peak_w": 22.0,
+      "heat_dissipation_w": 6.0,
+      "temp_min_c": 5,
+      "temp_max_c": 50,
+      "cost_usd": 195000,
+      "lead_time_weeks": 18,
+      "trl": 9,
+      "mount_face": "-X",
+      "fov_deg": 25.0,
+      "specs": {
+        "bus_class": "microsat",
+        "isp_s": 230.0,
+        "thrust_mn": 1000.0,
+        "propellant": "LMP-103S/HAN"
+      }
+    },
+    {
+      "id": "PHASEFOUR-MAXWELL-RF",
+      "name": "Phase Four Maxwell Block-2 Electrodeless RF Plasma Thruster",
+      "name_zh": "Phase Four Maxwell 无电极射频等离子体电推进系统",
+      "vendor": "Phase Four",
+      "datasheet_source": "https://www.phasefour.io/product/",
+      "cost_note": "Commercial RF plasma microsat thruster estimate",
+      "subsystem": "propulsion",
+      "mission_types": [],
+      "dimensions_m": [
+        0.2,
+        0.18,
+        0.16
+      ],
+      "mass_kg": 5.2,
+      "power_nom_w": 10.0,
+      "power_peak_w": 300.0,
+      "heat_dissipation_w": 32.0,
+      "temp_min_c": -20,
+      "temp_max_c": 55,
+      "cost_usd": 185000,
+      "lead_time_weeks": 18,
+      "trl": 8,
+      "mount_face": "-X",
+      "fov_deg": 25.0,
+      "specs": {
+        "bus_class": "microsat",
+        "isp_s": 750.0,
+        "thrust_mn": 6.0,
+        "propellant": "Xenon/Multi-gas"
+      }
+    },
+    {
+      "id": "ANYWAVES-X-600M",
+      "name": "Anywaves + Syrlinks High-Gain X-Band 600 Mbps Downlink Kit",
+      "name_zh": "Anywaves + Syrlinks 600 Mbps X 波段高速数传组件",
+      "vendor": "Anywaves / Syrlinks",
+      "datasheet_source": "https://anywaves.com/products/x-band-antennas/",
+      "cost_note": "Commercial 600 Mbps X-band downlink assembly estimate",
+      "subsystem": "comms",
+      "mission_types": [],
+      "dimensions_m": [
+        0.17,
+        0.13,
+        0.07
+      ],
+      "mass_kg": 1.95,
+      "power_nom_w": 9.0,
+      "power_peak_w": 32.0,
+      "heat_dissipation_w": 12.0,
+      "temp_min_c": -25,
+      "temp_max_c": 60,
+      "cost_usd": 115000,
+      "lead_time_weeks": 14,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 35.0,
+      "specs": {
+        "bus_class": "microsat",
+        "freq_ghz": 8.2,
+        "rf_power_w": 6.0,
+        "max_rate_mbps": 600.0,
+        "ant_gain_dbi": 14.0
+      }
+    },
+    {
+      "id": "COMSP-OISL-10G-M",
+      "name": "Commercial 10 Gbps Microsat Inter-Satellite Laser Terminal",
+      "name_zh": "商用 10 Gbps 微纳星星间激光通信终端 (长光/商业级)",
+      "vendor": "Commercial Space Laser Ref",
+      "datasheet_source": "Commercial 10 Gbps Microsat OISL Terminal Flight Reference",
+      "cost_note": "Commercial 10 Gbps microsat OISL terminal estimate",
+      "subsystem": "comms",
+      "mission_types": [],
+      "dimensions_m": [
+        0.22,
+        0.18,
+        0.17
+      ],
+      "mass_kg": 4.8,
+      "power_nom_w": 32.0,
+      "power_peak_w": 55.0,
+      "heat_dissipation_w": 28.0,
+      "temp_min_c": -15,
+      "temp_max_c": 45,
+      "cost_usd": 240000,
+      "lead_time_weeks": 18,
+      "trl": 9,
+      "mount_face": "+X",
+      "fov_deg": 35.0,
+      "specs": {
+        "bus_class": "microsat",
+        "freq_ghz": 193500.0,
+        "rf_power_w": 1.5,
+        "max_rate_mbps": 10000.0,
+        "ant_gain_dbi": 96.0
+      }
+    },
+    {
+      "id": "RLAB-FRONTIER-S",
+      "name": "Rocket Lab Frontier-S Space-Qualified S-Band TT&C Radio",
+      "name_zh": "Rocket Lab Frontier-S 宇航级 S 波段测控电台",
+      "vendor": "Rocket Lab",
+      "datasheet_source": "https://www.rocketlabusa.com/space-systems/components/radios/",
+      "cost_note": "Flight-proven S-band SDR TT&C radio estimate",
+      "subsystem": "ttc",
+      "mission_types": [],
+      "dimensions_m": [
+        0.13,
+        0.11,
+        0.04
+      ],
+      "mass_kg": 0.58,
+      "power_nom_w": 4.5,
+      "power_peak_w": 12.0,
+      "heat_dissipation_w": 4.5,
+      "temp_min_c": -30,
+      "temp_max_c": 65,
+      "cost_usd": 64000,
+      "lead_time_weeks": 14,
+      "trl": 9,
+      "mount_face": "-Z",
+      "fov_deg": 120.0,
+      "specs": {
+        "bus_class": "microsat",
+        "freq_ghz": 2.25,
+        "rf_power_w": 2.0,
+        "max_rate_mbps": 4.0
+      }
+    },
+    {
+      "id": "XILINX-ZYNQ-AI-OBC",
+      "name": "Space-Grade Zynq UltraScale+ Edge AI Payload Computer (12 TOPS)",
+      "name_zh": "宇航级 Zynq UltraScale+ 星载边缘 AI 智能计算载荷 (12 TOPS)",
+      "vendor": "AMD/Xilinx Space Ecosystem",
+      "datasheet_source": "https://www.amd.com/en/solutions/aerospace-and-defense/space.html",
+      "cost_note": "Commercial space-grade MPSoC AI OBC estimate",
+      "subsystem": "obdh",
+      "mission_types": [],
+      "dimensions_m": [
+        0.145,
+        0.12,
+        0.042
+      ],
+      "mass_kg": 0.78,
+      "power_nom_w": 11.0,
+      "power_peak_w": 22.0,
+      "heat_dissipation_w": 11.0,
+      "temp_min_c": -25,
+      "temp_max_c": 65,
+      "cost_usd": 74000,
+      "lead_time_weeks": 12,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "microsat",
+        "tops": 12.0,
+        "cpu": "Zynq UltraScale+"
+      }
+    },
+    {
+      "id": "FRONTGRADE-GR740-OBC",
+      "name": "Frontgrade / Cobham Gaisler GR740 Quad-Core LEON4 Rad-Hard OBC",
+      "name_zh": "Frontgrade GR740 四核 LEON4 抗辐照星务计算机",
+      "vendor": "Frontgrade Gaisler",
+      "datasheet_source": "https://www.gaisler.com/index.php/products/components/gr740",
+      "cost_note": "Rad-hard quad-core LEON4 OBC estimate",
+      "subsystem": "obdh",
+      "mission_types": [],
+      "dimensions_m": [
+        0.175,
+        0.14,
+        0.055
+      ],
+      "mass_kg": 1.15,
+      "power_nom_w": 6.5,
+      "power_peak_w": 10.5,
+      "heat_dissipation_w": 6.5,
+      "temp_min_c": -35,
+      "temp_max_c": 70,
+      "cost_usd": 145000,
+      "lead_time_weeks": 22,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "microsat",
+        "rad_krad": 300,
+        "tops": 0.0
+      }
+    },
+    {
+      "id": "LEGION-450MM-EO350",
+      "name": "0.3m Sub-Half-Meter 450mm Aperture Smallsat Optical Imager Class",
+      "name_zh": "350kg 级 450mm 口径 0.3m 超高分辨率光学遥感载荷",
+      "vendor": "Maxar / Wuhan-1 Class Ref",
+      "datasheet_source": "https://directory.eoportal.org/satellite-missions/worldview-legion (Public Ref)",
+      "cost_note": "350-500kg class 0.3m optical telescope estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "eo_optical"
+      ],
+      "dimensions_m": [
+        0.58,
+        0.54,
+        0.78
+      ],
+      "mass_kg": 78.0,
+      "power_nom_w": 125.0,
+      "power_peak_w": 210.0,
+      "heat_dissipation_w": 115.0,
+      "temp_min_c": 5,
+      "temp_max_c": 35,
+      "cost_usd": 3200000,
+      "lead_time_weeks": 42,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 1.4,
+      "specs": {
+        "bus_class": "smallsat",
+        "gsd_at_500km_m": 0.3,
+        "aperture_m": 0.45
+      }
+    },
+    {
+      "id": "CAPELLA-ACADIA-XSAR",
+      "name": "0.25m Deployable Mesh X-Band High-Duty-Cycle SAR Payload Class",
+      "name_zh": "300kg 级 0.25m 展开式网状天线高占空比 X 波段 SAR 载荷",
+      "vendor": "Capella Space Class Ref",
+      "datasheet_source": "https://directory.eoportal.org/satellite-missions/capella-x-sar (Public Ref)",
+      "cost_note": "Smallsat deployable mesh X-SAR payload estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "sar"
+      ],
+      "dimensions_m": [
+        0.64,
+        0.54,
+        0.36
+      ],
+      "mass_kg": 68.0,
+      "power_nom_w": 165.0,
+      "power_peak_w": 1350.0,
+      "heat_dissipation_w": 155.0,
+      "temp_min_c": -10,
+      "temp_max_c": 45,
+      "cost_usd": 2900000,
+      "lead_time_weeks": 40,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 22.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "freq_ghz": 9.65,
+        "gsd_at_500km_m": 0.25,
+        "duty_cycle": 0.16
+      }
+    },
+    {
+      "id": "METHANESAT-SWIR-350",
+      "name": "MethaneSAT-Class High-SNR Wide-Swath SWIR GHG Spectrometer",
+      "name_zh": "MethaneSAT 级宽幅高信噪比短波红外温室气体光谱仪",
+      "vendor": "BAE / Ball Aerospace Class Ref",
+      "datasheet_source": "https://www.methanesat.org/satellite (Public Mission Spec)",
+      "cost_note": "Smallsat wide-swath GHG spectrometer estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "eo_optical"
+      ],
+      "dimensions_m": [
+        0.54,
+        0.46,
+        0.44
+      ],
+      "mass_kg": 54.0,
+      "power_nom_w": 105.0,
+      "power_peak_w": 165.0,
+      "heat_dissipation_w": 98.0,
+      "temp_min_c": 0,
+      "temp_max_c": 35,
+      "cost_usd": 2750000,
+      "lead_time_weeks": 44,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 21.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "swath_km": 200.0,
+        "swir_ch4": true
+      }
+    },
+    {
+      "id": "THALES-KA-HTS-350",
+      "name": "Thales-Class Ka-Band Multi-Beam HTS Digital Regenerating Payload",
+      "name_zh": "350kg 级 Ka 波段多波束高通量数字再生通信载荷",
+      "vendor": "Thales Alenia Space Ref",
+      "datasheet_source": "https://www.thalesgroup.com/en/markets/space (Public HTS Smallsat Ref)",
+      "cost_note": "Smallsat Ka-band HTS digital payload estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "comms"
+      ],
+      "dimensions_m": [
+        0.58,
+        0.48,
+        0.34
+      ],
+      "mass_kg": 65.0,
+      "power_nom_w": 360.0,
+      "power_peak_w": 720.0,
+      "heat_dissipation_w": 310.0,
+      "temp_min_c": -15,
+      "temp_max_c": 55,
+      "cost_usd": 2400000,
+      "lead_time_weeks": 38,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 50.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "freq_ghz": 20.0,
+        "throughput_gbps": 25.0
+      }
+    },
+    {
+      "id": "CAST-LSAR-350",
+      "name": "Commercial L-Band Interferometric Smallsat SAR Payload Ref",
+      "name_zh": "350kg 级 L 波段干涉型地形形变 SAR 雷达载荷",
+      "vendor": "Commercial L-SAR Ref",
+      "datasheet_source": "CEOS L-Band Smallsat Interferometric SAR Public Reference",
+      "cost_note": "Smallsat L-band InSAR payload estimate",
+      "subsystem": "payload",
+      "mission_types": [
+        "sar"
+      ],
+      "dimensions_m": [
+        0.66,
+        0.56,
+        0.38
+      ],
+      "mass_kg": 74.0,
+      "power_nom_w": 175.0,
+      "power_peak_w": 1400.0,
+      "heat_dissipation_w": 160.0,
+      "temp_min_c": -10,
+      "temp_max_c": 45,
+      "cost_usd": 2800000,
+      "lead_time_weeks": 42,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 28.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "freq_ghz": 1.26,
+        "gsd_at_500km_m": 1.5,
+        "insar": true
+      }
+    },
+    {
+      "id": "RLAB-RW12-4X-SS",
+      "name": "Rocket Lab / Sinclair 12 Nms Smallsat Reaction Wheel 4× Suite",
+      "name_zh": "Rocket Lab 12 Nms 小卫星四联装大动量飞轮组",
+      "vendor": "Rocket Lab",
+      "datasheet_source": "https://www.rocketlabusa.com/space-systems/components/reaction-wheels/",
+      "cost_note": "Smallsat 12 Nms 4-wheel cluster estimate",
+      "subsystem": "adcs",
+      "mission_types": [],
+      "dimensions_m": [
+        0.36,
+        0.36,
+        0.185
+      ],
+      "mass_kg": 14.2,
+      "power_nom_w": 28.0,
+      "power_peak_w": 110.0,
+      "heat_dissipation_w": 26.0,
+      "temp_min_c": -20,
+      "temp_max_c": 60,
+      "cost_usd": 285000,
+      "lead_time_weeks": 24,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "momentum_nms": 12.0,
+        "torque_nm": 0.08
+      }
+    },
+    {
+      "id": "BCT-RWP8000-4X",
+      "name": "Blue Canyon RWP8000 8 Nms 4× Smallsat Reaction Wheel Assembly",
+      "name_zh": "Blue Canyon RWP8000 8 Nms 小卫星高敏捷飞轮组",
+      "vendor": "Blue Canyon Technologies",
+      "datasheet_source": "https://www.bluecanyontech.com/components",
+      "cost_note": "Smallsat 8 Nms agile RW suite estimate",
+      "subsystem": "adcs",
+      "mission_types": [],
+      "dimensions_m": [
+        0.34,
+        0.34,
+        0.175
+      ],
+      "mass_kg": 12.8,
+      "power_nom_w": 24.0,
+      "power_peak_w": 95.0,
+      "heat_dissipation_w": 22.0,
+      "temp_min_c": -20,
+      "temp_max_c": 60,
+      "cost_usd": 255000,
+      "lead_time_weeks": 22,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "momentum_nms": 8.0,
+        "torque_nm": 0.06
+      }
+    },
+    {
+      "id": "JENA-ASTRO-APS3-2X",
+      "name": "Jena-Optronik ASTRO APS3 Dual-Head Rad-Hard Star Tracker (1 arcsec)",
+      "name_zh": "Jena-Optronik ASTRO APS3 双探头宇航级高精度星敏感器 (1角秒)",
+      "vendor": "Jena-Optronik",
+      "datasheet_source": "https://www.jena-optronik.de/products/star-sensors/astro-aps3.html",
+      "cost_note": "Rad-hard 1-arcsec dual-head star tracker estimate",
+      "subsystem": "adcs_sensor",
+      "mission_types": [],
+      "dimensions_m": [
+        0.19,
+        0.16,
+        0.15
+      ],
+      "mass_kg": 3.1,
+      "power_nom_w": 9.5,
+      "power_peak_w": 12.5,
+      "heat_dissipation_w": 9.5,
+      "temp_min_c": -25,
+      "temp_max_c": 55,
+      "cost_usd": 295000,
+      "lead_time_weeks": 28,
+      "trl": 9,
+      "mount_face": "-Y",
+      "fov_deg": 18.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "accuracy_arcsec": 1.0,
+        "heads": 2
+      }
+    },
+    {
+      "id": "HONEYWELL-MIMU-FOG",
+      "name": "Honeywell MIMU 3-Axis Space Fiber-Optic Gyro IRU",
+      "name_zh": "Honeywell MIMU 宇航级三轴光纤陀螺惯性基准单元",
+      "vendor": "Honeywell Aerospace",
+      "datasheet_source": "https://aerospace.honeywell.com/us/en/products-and-services/product/hardware-and-systems/space/miniature-inertial-measurement-unit",
+      "cost_note": "Space-qualified FOG IRU reference estimate",
+      "subsystem": "adcs_sensor",
+      "mission_types": [],
+      "dimensions_m": [
+        0.22,
+        0.19,
+        0.13
+      ],
+      "mass_kg": 4.5,
+      "power_nom_w": 18.0,
+      "power_peak_w": 24.0,
+      "heat_dissipation_w": 18.0,
+      "temp_min_c": -30,
+      "temp_max_c": 65,
+      "cost_usd": 360000,
+      "lead_time_weeks": 34,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "gyro_bias_deg_hr": 0.005
+      }
+    },
+    {
+      "id": "BEYONDGRAV-PCDU-2500",
+      "name": "Beyond Gravity (RUAG) 2.5 kW Modular Smallsat PCDU",
+      "name_zh": "Beyond Gravity (RUAG) 2.5 kW 模块化小卫星电源控制器",
+      "vendor": "Beyond Gravity",
+      "datasheet_source": "https://www.beyondgravity.com/en/products/satellites",
+      "cost_note": "Smallsat 2.5 kW PCDU reference estimate",
+      "subsystem": "eps",
+      "mission_types": [],
+      "dimensions_m": [
+        0.32,
+        0.23,
+        0.16
+      ],
+      "mass_kg": 7.8,
+      "power_nom_w": 18.0,
+      "power_peak_w": 28.0,
+      "heat_dissipation_w": 26.0,
+      "temp_min_c": -25,
+      "temp_max_c": 65,
+      "cost_usd": 350000,
+      "lead_time_weeks": 32,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "max_power_w": 2500.0,
+        "bus_voltage_v": 28.0,
+        "efficiency": 0.94
+      }
+    },
+    {
+      "id": "SAFT-VES180-3200",
+      "name": "Saft VES180 3.2 kWh High-Energy Smallsat Li-Ion Battery Pack",
+      "name_zh": "Saft VES180 3.2 kWh 大容量小卫星宇航级锂电池组",
+      "vendor": "Saft (TotalEnergies)",
+      "datasheet_source": "https://www.saft.com/products-solutions/products/ves180",
+      "cost_note": "Space-qualified 3.2 kWh Li-ion battery estimate",
+      "subsystem": "battery",
+      "mission_types": [],
+      "dimensions_m": [
+        0.39,
+        0.27,
+        0.22
+      ],
+      "mass_kg": 31.0,
+      "power_nom_w": 5.0,
+      "power_peak_w": 9.0,
+      "heat_dissipation_w": 14.0,
+      "temp_min_c": 0,
+      "temp_max_c": 40,
+      "cost_usd": 380000,
+      "lead_time_weeks": 30,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "capacity_wh": 3200.0,
+        "max_dod": 0.3,
+        "nominal_v": 28.8
+      }
+    },
+    {
+      "id": "GSYUASA-LSE190-2000",
+      "name": "GS Yuasa Space LSE190 2.0 kWh Flight-Proven Li-Ion Battery",
+      "name_zh": "GS Yuasa LSE190 2.0 kWh 宇航级小卫星锂电池组",
+      "vendor": "GS Yuasa Space",
+      "datasheet_source": "https://www.gs-yuasa.com/en/products/space.php",
+      "cost_note": "Space-qualified 2.0 kWh Li-ion battery estimate",
+      "subsystem": "battery",
+      "mission_types": [],
+      "dimensions_m": [
+        0.35,
+        0.25,
+        0.2
+      ],
+      "mass_kg": 21.5,
+      "power_nom_w": 4.0,
+      "power_peak_w": 7.5,
+      "heat_dissipation_w": 11.0,
+      "temp_min_c": 0,
+      "temp_max_c": 40,
+      "cost_usd": 295000,
+      "lead_time_weeks": 28,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "capacity_wh": 2000.0,
+        "max_dod": 0.3,
+        "nominal_v": 28.8
+      }
+    },
+    {
+      "id": "AEROJET-1200W-HALL",
+      "name": "L3Harris / Aerojet 1.2 kW Smallsat Hall Thruster + PPU + Tank",
+      "name_zh": "L3Harris / Aerojet 1.2 kW 大功率小卫星霍尔电推系统",
+      "vendor": "L3Harris / Aerojet Rocketdyne",
+      "datasheet_source": "https://www.l3harris.com/all-capabilities/electric-propulsion",
+      "cost_note": "Smallsat 1.2 kW Hall thruster system estimate",
+      "subsystem": "propulsion",
+      "mission_types": [],
+      "dimensions_m": [
+        0.36,
+        0.29,
+        0.25
+      ],
+      "mass_kg": 19.5,
+      "power_nom_w": 16.0,
+      "power_peak_w": 1250.0,
+      "heat_dissipation_w": 85.0,
+      "temp_min_c": -15,
+      "temp_max_c": 55,
+      "cost_usd": 620000,
+      "lead_time_weeks": 34,
+      "trl": 9,
+      "mount_face": "-X",
+      "fov_deg": 25.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "isp_s": 1650.0,
+        "thrust_mn": 75.0,
+        "propellant": "Xenon"
+      }
+    },
+    {
+      "id": "ARIANE-S10-BIPROP",
+      "name": "ArianeGroup S10-21 10N Bipropellant Orbit-Transfer Module",
+      "name_zh": "ArianeGroup S10-21 10N 双组元化学变轨推进模块",
+      "vendor": "ArianeGroup",
+      "datasheet_source": "https://www.ariane.group/en/equipment-and-services/orbital-propulsion/",
+      "cost_note": "Smallsat 10N chemical bipropellant module estimate",
+      "subsystem": "propulsion",
+      "mission_types": [],
+      "dimensions_m": [
+        0.34,
+        0.28,
+        0.26
+      ],
+      "mass_kg": 16.2,
+      "power_nom_w": 8.0,
+      "power_peak_w": 38.0,
+      "heat_dissipation_w": 12.0,
+      "temp_min_c": 5,
+      "temp_max_c": 50,
+      "cost_usd": 440000,
+      "lead_time_weeks": 32,
+      "trl": 9,
+      "mount_face": "-X",
+      "fov_deg": 30.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "isp_s": 292.0,
+        "thrust_mn": 10000.0,
+        "propellant": "MMH/MON"
+      }
+    },
+    {
+      "id": "GDM-KA-1200M-TX",
+      "name": "General Dynamics 1.2 Gbps High-Rate Ka-Band Downlink Transmitter",
+      "name_zh": "General Dynamics 1.2 Gbps Ka 波段高速数传发射机",
+      "vendor": "General Dynamics Mission Systems",
+      "datasheet_source": "https://gdmissionsystems.com/space/spaceborne-radios",
+      "cost_note": "Smallsat 1.2 Gbps Ka-band downlink estimate",
+      "subsystem": "comms",
+      "mission_types": [],
+      "dimensions_m": [
+        0.22,
+        0.17,
+        0.095
+      ],
+      "mass_kg": 4.2,
+      "power_nom_w": 36.0,
+      "power_peak_w": 95.0,
+      "heat_dissipation_w": 38.0,
+      "temp_min_c": -20,
+      "temp_max_c": 60,
+      "cost_usd": 310000,
+      "lead_time_weeks": 26,
+      "trl": 9,
+      "mount_face": "+Z",
+      "fov_deg": 25.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "freq_ghz": 26.5,
+        "rf_power_w": 18.0,
+        "max_rate_mbps": 1200.0,
+        "ant_gain_dbi": 24.0
+      }
+    },
+    {
+      "id": "AIRBUS-TTCP-SX",
+      "name": "Airbus S/X-Band Coherent Smallsat TT&C & Ranging Transponder",
+      "name_zh": "Airbus S/X 双频段相干测距小卫星测控应答机",
+      "vendor": "Airbus Defence & Space",
+      "datasheet_source": "https://www.airbus.com/en/products-services/space/space-equipment",
+      "cost_note": "Smallsat coherent S/X-band transponder estimate",
+      "subsystem": "ttc",
+      "mission_types": [],
+      "dimensions_m": [
+        0.21,
+        0.165,
+        0.085
+      ],
+      "mass_kg": 2.6,
+      "power_nom_w": 13.0,
+      "power_peak_w": 32.0,
+      "heat_dissipation_w": 13.0,
+      "temp_min_c": -25,
+      "temp_max_c": 65,
+      "cost_usd": 245000,
+      "lead_time_weeks": 28,
+      "trl": 9,
+      "mount_face": "-Z",
+      "fov_deg": 120.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "freq_ghz": 2.25,
+        "rf_power_w": 6.0,
+        "max_rate_mbps": 12.0
+      }
+    },
+    {
+      "id": "BEYONDGRAV-OBC-1TB",
+      "name": "Beyond Gravity LEON4FT Smallsat OBC + 1 TB Solid-State Mass Memory",
+      "name_zh": "Beyond Gravity LEON4FT 小卫星星务机 + 1 TB 固存",
+      "vendor": "Beyond Gravity",
+      "datasheet_source": "https://www.beyondgravity.com/en/products/satellites/computers",
+      "cost_note": "Smallsat OBC + 1 TB mass memory estimate",
+      "subsystem": "obdh",
+      "mission_types": [],
+      "dimensions_m": [
+        0.24,
+        0.19,
+        0.125
+      ],
+      "mass_kg": 4.1,
+      "power_nom_w": 18.0,
+      "power_peak_w": 28.0,
+      "heat_dissipation_w": 18.0,
+      "temp_min_c": -30,
+      "temp_max_c": 65,
+      "cost_usd": 410000,
+      "lead_time_weeks": 32,
+      "trl": 9,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "storage_tb": 1.0,
+        "rad_krad": 300,
+        "tops": 0.0
+      }
+    },
+    {
+      "id": "VPX-SPACE-EDGE-100T",
+      "name": "Space-Qualified 4U VPX Edge AI Payload Processing Server (100 TOPS)",
+      "name_zh": "宇航级 4U VPX 星载智能计算与在轨处理服务器 (100 TOPS)",
+      "vendor": "Aitech / Unibap Smallsat Class Ref",
+      "datasheet_source": "https://aitechsystems.com/product-category/space/ (VPX Space Server Ref)",
+      "cost_note": "Smallsat 4U VPX 100-TOPS edge AI server estimate",
+      "subsystem": "obdh",
+      "mission_types": [],
+      "dimensions_m": [
+        0.23,
+        0.18,
+        0.13
+      ],
+      "mass_kg": 3.8,
+      "power_nom_w": 42.0,
+      "power_peak_w": 75.0,
+      "heat_dissipation_w": 42.0,
+      "temp_min_c": -20,
+      "temp_max_c": 60,
+      "cost_usd": 285000,
+      "lead_time_weeks": 24,
+      "trl": 8,
+      "mount_face": "internal",
+      "fov_deg": 0.0,
+      "specs": {
+        "bus_class": "smallsat",
+        "tops": 100.0,
+        "storage_tb": 2.0
+      }
     }
   ]
 }
