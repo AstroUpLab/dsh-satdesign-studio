@@ -861,10 +861,91 @@
       background: rgba(255, 255, 255, 0.08);
       font-size: 18px;
     }
-    .modal-img-stage { aspect-ratio: 16 / 10; background: #060b08; overflow: hidden; }
-    .modal-img-stage img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-img-stage {
+      position: relative;
+      aspect-ratio: 16 / 9.5;
+      background: #060b08;
+      overflow: hidden;
+    }
+    .modal-img-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #060b08;
+    }
+    .modal-live-pill {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(7, 19, 13, 0.72);
+      border: 1px solid rgba(0, 214, 106, 0.35);
+      backdrop-filter: blur(8px);
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.88);
+      pointer-events: none;
+    }
+    .modal-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--emerald-neon);
+      box-shadow: 0 0 8px var(--emerald-neon);
+    }
+    .player-controls {
+      padding: 10px 20px 6px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #0a120e;
+    }
+    .player-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--emerald);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .player-btn:hover { background: var(--emerald-hover); }
+    .player-scrub {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .player-scrub-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #049d55, #00d66a);
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+    .player-time {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.60);
+      font-variant-numeric: tabular-nums;
+      min-width: 78px;
+      text-align: right;
+    }
     .modal-foot {
-      padding: 14px 20px;
+      padding: 8px 20px 14px;
+      background: #0a120e;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -942,7 +1023,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
         </span>
       </button>
-      <div class="play-caption" data-i18n="heroPlayCap">点击查看 8K PBR 三维装星 / 16×16 热控云图 / Walker 星座实景</div>
+      <div class="play-caption" data-i18n="heroPlayCap">点击播放 60 FPS 实时 3D 演示（支持鼠标直接拖拽旋转与切换热云图/星座）</div>
     </div>
   </header>
 
@@ -1477,23 +1558,35 @@
     </div>
   </footer>
 
-  <!-- ======================== PREVIEW MODAL ======================== -->
-  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-label="Workbench Preview">
+  <!-- ======================== LIVE 60 FPS 3D DEMO PLAYER MODAL ======================== -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-label="Live 3D Demo Player">
     <div class="modal-box">
       <div class="modal-bar">
         <div class="modal-tabs" id="modalTabs">
-          <button type="button" class="modal-tab active" data-tab="0" data-src="/images/hero_pbr_8k.png" data-i18n="mTab0">8K PBR 三维装星</button>
-          <button type="button" class="modal-tab" data-tab="1" data-src="/images/thermal_cae_16x16.png" data-i18n="mTab1">16×16 热控云图</button>
-          <button type="button" class="modal-tab" data-tab="2" data-src="/images/constellation_8k.png" data-i18n="mTab2">Walker 星座仿真</button>
+          <button type="button" class="modal-tab active" data-tab="0" data-i18n="mTab0">01 写实 PBR 半剖视</button>
+          <button type="button" class="modal-tab" data-tab="1" data-i18n="mTab1">02 16×16 热控云图</button>
+          <button type="button" class="modal-tab" data-tab="2" data-i18n="mTab2">03 Walker 3D 星座</button>
+          <button type="button" class="modal-tab" data-tab="3" data-i18n="mTab3">04 全包覆金箔与视场锥</button>
         </div>
         <button type="button" class="modal-close" id="closePreviewBtn" aria-label="Close">×</button>
       </div>
       <div class="modal-img-stage">
-        <img id="modalImg" src="/images/hero_pbr_8k.png" alt="SatDesign Studio Preview" />
+        <div class="modal-live-pill">
+          <span class="modal-live-dot"></span>
+          <span data-i18n="mLiveBadge">60 FPS 实时 WebGL · 可鼠标拖拽旋转</span>
+        </div>
+        <iframe id="demoFrame" src="about:blank" title="SatDesign Live 3D Demo"></iframe>
+      </div>
+      <div class="player-controls">
+        <button type="button" class="player-btn" id="demoPlayPauseBtn" aria-label="Play or Pause">❚❚</button>
+        <div class="player-scrub" id="demoScrub">
+          <div class="player-scrub-fill" id="demoScrubFill"></div>
+        </div>
+        <span class="player-time" id="demoTime">00:00 / 00:18</span>
       </div>
       <div class="modal-foot">
         <span id="modalCap">8K NASA Blue Marble 离线地球 + 金属铝蜂窝隔板与开源飞行单机 STL 实机 PBR 渲染</span>
-        <a class="btn-nav-green" href="/" data-i18n="mCta">进入实时 3D 工作台 →</a>
+        <a class="btn-nav-green" href="/" data-i18n="mCta">进入完整 3D 工作台 →</a>
       </div>
     </div>
   </div>
@@ -1539,14 +1632,16 @@
     // 3. Complete ZH / EN Bilingual Engine (100% coverage)
     const MODAL_CAPS = {
       zh: [
-        "8K NASA Blue Marble 离线地球 + 金属铝蜂窝隔板与开源飞行单机 STL 实机 PBR 渲染",
-        "ECSS 集总热网络 + 16×16 表面 2D-FDM 热云图，实时显示高温/低温工况与 OSR 散热余量",
-        "Walker Delta 星座轨道面相位可视化与平均重访周期分析"
+        "实时 60 FPS WebGL：8K NASA 地球 + 12 mm 铝蜂窝隔板半剖视与开源飞行单机 STL 自动旋转演示",
+        "实时 60 FPS WebGL：ECSS 集总热网络 + 16×16 表面 2D-FDM 热云图，实时查看高温热斑与 OSR 散热面",
+        "实时 60 FPS WebGL：Walker Delta 星座多轨道面相位与地球覆盖实时旋转演示",
+        "实时 60 FPS WebGL：整星金色 Kapton MLI 包覆构型与光学/星敏视场锥实时校验"
       ],
       en: [
-        "Offline 8K NASA Blue Marble Earth + 12 mm aluminum honeycomb decks and open-source flight STL PBR render",
-        "ECSS lumped thermal network + 16×16 surface 2D-FDM thermal map showing WCH/WCC temperatures and OSR margins",
-        "Walker Delta constellation plane phasing visualization and mean ground-target revisit analysis"
+        "Live 60 FPS WebGL: Offline 8K NASA Earth + 12 mm aluminum honeycomb cutaway & flight STL turntable",
+        "Live 60 FPS WebGL: ECSS lumped thermal network + 16×16 surface 2D-FDM thermal map rotating in real time",
+        "Live 60 FPS WebGL: Walker Delta multi-plane constellation phasing over 8K NASA Earth",
+        "Live 60 FPS WebGL: Full gold Kapton MLI spacecraft cladding with optical & star-tracker FOV cones"
       ]
     };
 
@@ -1560,7 +1655,7 @@
       heroEyebrow: "AI · SPACECRAFT DESIGN PLATFORM",
       heroH1: "Spacecraft design, one step faster.",
       heroSub: "Orbit & link closure · Multi-scale COTS selection · Collision-free 3D layout & thermal CAE<br/>Drive Phase 0/A satellite sizing in natural language — export engineering files in 150 ms.",
-      heroPlayCap: "Preview 8K PBR 3D Layout / 16×16 Thermal Map / Walker Constellation",
+      heroPlayCap: "Play live 60 FPS 3D WebGL demo (drag to orbit or switch thermal & constellation scenes)",
       capH2: "Redefining spacecraft sizing",
       capSub: "We unify mission clarification, multidisciplinary budgets, 69 flight-proven COTS units, 3D packaging, and thermal/structural gates into one deterministic workflow.",
       pill1: "Mission insight & closure",
@@ -1664,10 +1759,12 @@
       fl8: "Download Review Bundle (.zip)",
       fl9: "77-Satellite Dataset Builder",
       fl10: "GCAT Spacecraft Catalog",
-      mTab0: "8K PBR 3D Layout",
-      mTab1: "16×16 Thermal Map",
-      mTab2: "Walker Constellation",
-      mCta: "Launch Live 3D Studio →"
+      mTab0: "01 PBR Cutaway",
+      mTab1: "02 16×16 Thermal",
+      mTab2: "03 Walker 3D",
+      mTab3: "04 Gold MLI & FOV",
+      mLiveBadge: "Live 60 FPS WebGL · Drag to orbit",
+      mCta: "Launch Full 3D Studio →"
     };
 
     const I18N_ZH = {};
@@ -1700,28 +1797,111 @@
     document.getElementById("topLangBtn").addEventListener("click", toggleLanguage);
     document.getElementById("footerLangBtn").addEventListener("click", toggleLanguage);
 
-    // 4. Hero Preview Modal
+    // 4. Live 60 FPS WebGL Cinema Demo Player
     const modal = document.getElementById("previewModal");
     const openBtn = document.getElementById("openPreviewBtn");
     const closeBtn = document.getElementById("closePreviewBtn");
-    const modalImg = document.getElementById("modalImg");
+    const demoFrame = document.getElementById("demoFrame");
+    const playPauseBtn = document.getElementById("demoPlayPauseBtn");
+    const scrubBar = document.getElementById("demoScrub");
+    const scrubFill = document.getElementById("demoScrubFill");
+    const demoTimeEl = document.getElementById("demoTime");
 
-    function closeModal() { modal.classList.remove("open"); }
-    openBtn.addEventListener("click", () => {
+    const SCENE_DURATION = 4.5;
+    const TOTAL_DURATION = SCENE_DURATION * 4;
+    let demoElapsed = 0;
+    let demoPlaying = true;
+    let demoTimer = null;
+
+    function fmtSec(s) {
+      const n = Math.max(0, Math.floor(s));
+      return "00:" + String(n).padStart(2, "0");
+    }
+
+    function sendDemoMsg(payload) {
+      if (demoFrame && demoFrame.contentWindow) {
+        demoFrame.contentWindow.postMessage({ type: "satdesign-demo", ...payload }, "*");
+      }
+    }
+
+    function setDemoScene(idx, resetClock) {
+      activeModalTab = idx;
+      document.querySelectorAll(".modal-tab").forEach((t) => {
+        t.classList.toggle("active", Number(t.dataset.tab) === idx);
+      });
+      if (resetClock) demoElapsed = idx * SCENE_DURATION;
       updateModalCaption();
+      sendDemoMsg({ action: "scene", scene: idx });
+    }
+
+    function updateScrubUI() {
+      const pct = Math.min(100, (demoElapsed / TOTAL_DURATION) * 100);
+      scrubFill.style.width = pct.toFixed(1) + "%";
+      demoTimeEl.textContent = fmtSec(demoElapsed) + " / " + fmtSec(TOTAL_DURATION);
+    }
+
+    function startDemoClock() {
+      stopDemoClock();
+      demoTimer = setInterval(() => {
+        if (!demoPlaying) return;
+        demoElapsed += 0.1;
+        if (demoElapsed >= TOTAL_DURATION) demoElapsed = 0;
+        const targetScene = Math.min(3, Math.floor(demoElapsed / SCENE_DURATION));
+        if (targetScene !== activeModalTab) {
+          setDemoScene(targetScene, false);
+        }
+        updateScrubUI();
+      }, 100);
+    }
+
+    function stopDemoClock() {
+      if (demoTimer) { clearInterval(demoTimer); demoTimer = null; }
+    }
+
+    function openModal() {
+      demoElapsed = 0;
+      activeModalTab = 0;
+      demoPlaying = true;
+      playPauseBtn.textContent = "❚❚";
+      document.querySelectorAll(".modal-tab").forEach((t) => t.classList.toggle("active", Number(t.dataset.tab) === 0));
+      updateModalCaption();
+      updateScrubUI();
+      demoFrame.src = "/?embed=dsh&demo=1";
       modal.classList.add("open");
       closeBtn.focus();
-    });
+      startDemoClock();
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      stopDemoClock();
+      demoFrame.src = "about:blank";
+    }
+
+    openBtn.addEventListener("click", openModal);
     closeBtn.addEventListener("click", closeModal);
     modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
     window.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+
+    playPauseBtn.addEventListener("click", () => {
+      demoPlaying = !demoPlaying;
+      playPauseBtn.textContent = demoPlaying ? "❚❚" : "▶";
+      sendDemoMsg({ action: demoPlaying ? "play" : "pause" });
+    });
+
+    scrubBar.addEventListener("click", (e) => {
+      const rect = scrubBar.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width));
+      demoElapsed = frac * TOTAL_DURATION;
+      const targetScene = Math.min(3, Math.floor(demoElapsed / SCENE_DURATION));
+      setDemoScene(targetScene, false);
+      updateScrubUI();
+    });
+
     document.querySelectorAll(".modal-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        document.querySelectorAll(".modal-tab").forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        activeModalTab = Number(tab.dataset.tab || 0);
-        modalImg.src = tab.dataset.src;
-        updateModalCaption();
+        setDemoScene(Number(tab.dataset.tab || 0), true);
+        updateScrubUI();
       });
     });
   </script>

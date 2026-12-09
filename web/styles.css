@@ -1010,3 +1010,17 @@ body.embed-dsh .dsh-right-slot {
   width: 100% !important;
   flex: 1 1 100% !important;
 }
+/* Pure full-bleed 60 FPS WebGL cinema showcase mode (?embed=dsh&demo=1) */
+body.demo-cinema .wb-header,
+body.demo-cinema .stage-overlay-top,
+body.demo-cinema .stage-overlay-bottom,
+body.demo-cinema .kpi-footer {
+  display: none !important;
+}
+body.demo-cinema .wb-body,
+body.demo-cinema .wb-view,
+body.demo-cinema .stage-3d {
+  height: 100vh !important;
+  min-height: 100vh !important;
+  border-radius: 0 !important;
+}

@@ -2766,9 +2766,13 @@ const URL_MISSION_PRESETS = {
 (async function init() {
   const params = new URLSearchParams(window.location.search);
   const isEmbedDsh = params.get("embed") === "dsh";
+  const isDemoCinema = params.get("demo") === "1";
   const presetKey = (params.get("preset") || "").trim().toLowerCase();
   if (isEmbedDsh) {
     document.body.classList.add("embed-dsh");
+  }
+  if (isDemoCinema) {
+    document.body.classList.add("demo-cinema");
   }
   initChatWelcome();
   setViewMode("pbr");
@@ -2789,6 +2793,67 @@ const URL_MISSION_PRESETS = {
     data = await resp.json();
   }
   applyDesignData(data);
+
+  // Live 60 FPS auto-orbiting showcase driver (?demo=1) controlled by /home cinema player
+  if (isDemoCinema) {
+    let demoPlaying = true;
+    let demoUserInteracting = false;
+    let demoT = 0;
+
+    const applyDemoScene = (sceneIdx) => {
+      if (sceneIdx === 0) {
+        pbrCutaway = true;
+        showFov = true;
+        showHarness = true;
+        camZoom = 1.04;
+        setViewMode("pbr");
+      } else if (sceneIdx === 1) {
+        pbrCutaway = true;
+        camZoom = 1.06;
+        setViewMode("thermal");
+      } else if (sceneIdx === 2) {
+        camZoom = 1.0;
+        setViewMode("orbit");
+      } else if (sceneIdx === 3) {
+        pbrCutaway = false;
+        showFov = true;
+        camZoom = 1.02;
+        setViewMode("pbr");
+      }
+    };
+
+    window.addEventListener("message", (ev) => {
+      const msg = ev.data;
+      if (!msg || msg.type !== "satdesign-demo") return;
+      if (msg.action === "scene") {
+        applyDemoScene(Number(msg.scene || 0));
+      } else if (msg.action === "pause") {
+        demoPlaying = false;
+      } else if (msg.action === "play") {
+        demoPlaying = true;
+        demoUserInteracting = false;
+      }
+    });
+
+    [canvas, pbrCanvas].forEach((cv) => {
+      cv.addEventListener("mousedown", () => { demoUserInteracting = true; });
+    });
+
+    applyDemoScene(0);
+    let lastTs = performance.now();
+    const tickDemo = (now) => {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      if (demoPlaying && !demoUserInteracting && !isDragging && currentDesign) {
+        demoT += dt;
+        camYaw += dt * 0.42;
+        camPitch = 0.34 + 0.11 * Math.sin(demoT * 0.48);
+        render3D();
+      }
+      requestAnimationFrame(tickDemo);
+    };
+    requestAnimationFrame(tickDemo);
+  }
   if (!isEmbedDsh && Array.isArray(data.chat_history) && data.chat_history.length > 0) {
     data.chat_history.forEach((h) => {
       if (h && h.role && h.content) appendChatBubble(h.role, h.content);
