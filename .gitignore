@@ -29,3 +29,6 @@ Thumbs.db
 
 # Separate standalone benchmark GitHub repository (if kept side-by-side locally)
 satdesign-bench/
+
+# Large rendered demo videos (served locally via /demo.mp4)
+docs/*.mp4

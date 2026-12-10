@@ -292,6 +292,50 @@ class SatDesignHandler(BaseHTTPRequestHandler):
     def _send_file(self, path: Path, content_type: str, download_name: Optional[str] = None) -> None:
         self._send_bytes(path.read_bytes(), content_type, download_name=download_name)
 
+    def _send_media_file(self, path: Path, content_type: str) -> None:
+        file_size = path.stat().st_size
+        range_hdr = self.headers.get("Range")
+        if range_hdr and range_hdr.startswith("bytes="):
+            spec = range_hdr[len("bytes="):].split(",", 1)[0].strip()
+            s_str, _, e_str = spec.partition("-")
+            try:
+                start = int(s_str) if s_str else 0
+                end = int(e_str) if e_str else file_size - 1
+            except ValueError:
+                start, end = 0, file_size - 1
+            start = max(0, min(start, file_size - 1))
+            end = max(start, min(end, file_size - 1))
+            length = end - start + 1
+            self.send_response(HTTPStatus.PARTIAL_CONTENT)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Range", f"bytes {start}-{end}/{file_size}")
+            self.send_header("Content-Length", str(length))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            with path.open("rb") as fh:
+                fh.seek(start)
+                remaining = length
+                while remaining > 0:
+                    chunk = fh.read(min(262144, remaining))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    remaining -= len(chunk)
+            return
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(file_size))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        with path.open("rb") as fh:
+            while True:
+                chunk = fh.read(262144)
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
         path = parsed.path
@@ -311,6 +355,14 @@ class SatDesignHandler(BaseHTTPRequestHandler):
         if path == "/briefing" or path == "/briefing/":
             self._send_file(ROOT_DIR / "docs" / "briefing.html", "text/html; charset=utf-8")
             return
+        if path == "/demo" or path == "/demo/":
+            self._send_file(ROOT_DIR / "docs" / "demo.html", "text/html; charset=utf-8")
+            return
+        if path == "/demo.mp4":
+            mp4_fp = ROOT_DIR / "docs" / "SatDesign_Studio_Demo_ZH.mp4"
+            if mp4_fp.is_file():
+                self._send_media_file(mp4_fp, "video/mp4")
+                return
         if path == "/briefing.pptx":
             pptx_fp = ROOT_DIR / "docs" / "SatDesign_Studio_Executive_Briefing.pptx"
             if pptx_fp.is_file():

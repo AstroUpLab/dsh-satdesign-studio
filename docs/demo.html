@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SatDesign Studio — 1080p 真实运行配音介绍视频</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0c1933;
+      color: #f8fafc;
+      font-family: "Noto Sans CJK SC", "PingFang SC", -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      height: 58px;
+      padding: 0 24px;
+      border-bottom: 1px solid rgba(96, 165, 250, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(12, 25, 51, 0.94);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .tag { font-family: monospace; font-size: 11px; color: #93c5fd; border: 1px solid rgba(96,165,250,0.4); padding: 2px 8px; border-radius: 3px; }
+    .nav-btns { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 4px; font-size: 12.5px; font-weight: 600;
+      text-decoration: none; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.35);
+      background: rgba(255,255,255,0.06);
+    }
+    .btn:hover { background: rgba(255,255,255,0.14); }
+    .btn-primary { background: #1d4ed8; border-color: #3b82f6; color: #ffffff; }
+    .btn-primary:hover { background: #2563eb; }
+    main {
+      max-width: 1180px;
+      width: 100%;
+      margin: 26px auto;
+      padding: 0 24px 36px;
+      flex: 1;
+    }
+    .video-shell {
+      background: #060d1b;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #000; }
+    .chapters {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .chap-btn {
+      text-align: left;
+      background: #132344;
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      border-radius: 5px;
+      padding: 10px 12px;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .chap-btn:hover { border-color: #60a5fa; background: #1a305d; }
+    .chap-t { font-family: monospace; font-size: 11px; color: #60a5fa; font-weight: 700; }
+    .chap-n { font-size: 12.5px; font-weight: 600; margin-top: 3px; }
+    .meta {
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>SatDesign Studio</span>
+      <span class="tag">1080P LIVE DEMO · 配音实录 (2m16s)</span>
+    </div>
+    <div class="nav-btns">
+      <a class="btn" href="/briefing">← 战略汇报页</a>
+      <a class="btn" href="/home">官网主页</a>
+      <a class="btn" href="/demo.mp4" download="SatDesign_Studio_Demo_ZH.mp4">↓ 下载 MP4</a>
+      <a class="btn btn-primary" href="/?preset=eo-500">打开实时 3D 工作台 →</a>
+    </div>
+  </header>
+  <main>
+    <div class="video-shell">
+      <video id="demoVideo" controls playsinline preload="metadata" src="/demo.mp4"></video>
+    </div>
+    <div class="chapters">
+      <button class="chap-btn" onclick="jumpTo(2.5)"><div class="chap-t">00:02</div><div class="chap-n">01 蓝图↔3D 对比</div></button>
+      <button class="chap-btn" onclick="jumpTo(18.5)"><div class="chap-t">00:18</div><div class="chap-n">02 152ms 实时求解</div></button>
+      <button class="chap-btn" onclick="jumpTo(39.6)"><div class="chap-t">00:39</div><div class="chap-n">03 半剖/热云图/星座</div></button>
+      <button class="chap-btn" onclick="jumpTo(61.5)"><div class="chap-t">01:01</div><div class="chap-n">04 24h CONOPS/离轨</div></button>
+      <button class="chap-btn" onclick="jumpTo(85.0)"><div class="chap-t">01:25</div><div class="chap-n">05 160 COTS 查二供</div></button>
+      <button class="chap-btn" onclick="jumpTo(100.9)"><div class="chap-t">01:40</div><div class="chap-n">06 8文件导出 &amp; 77星</div></button>
+      <button class="chap-btn" onclick="jumpTo(117.8)"><div class="chap-t">01:57</div><div class="chap-n">07 航天界 ARM 愿景</div></button>
+    </div>
+    <div class="meta">
+      <span>1920×1080 · 30 FPS H.264 · 中文神经网络配音 + 同步字幕 · 100% 真实软件运行录制</span>
+      <span>点击上方任意章节可直接跳转播放</span>
+    </div>
+  </main>
+  <script>
+    const v = document.getElementById("demoVideo");
+    function jumpTo(sec) { v.currentTime = sec; v.play(); }
+  </script>
+</body>
+</html>
