@@ -188,6 +188,26 @@
             </div>
 
             <div id="selectedHud" class="selected-hud" style="display:none;"></div>
+            <div id="assemblyHud" class="assembly-hud" style="display:none;"></div>
+            <div id="standbyOverlay" class="standby-overlay" style="display:none;">
+              <div class="standby-card">
+                <div class="standby-reticle">
+                  <div class="reticle-ring r1"></div>
+                  <div class="reticle-ring r2"></div>
+                  <div class="reticle-core"></div>
+                </div>
+                <div class="standby-tag" id="standbyTag">STANDBY // ORBITAL DESIGN ENGINE READY</div>
+                <div class="standby-title" id="standbyTitle">等待左侧输入自然语言任务指令</div>
+                <div class="standby-sub" id="standbySub">AI 总师将先追问澄清轨道、载荷与约束边界，再触发 152 ms 物理引擎闭环求解并现场 3D 装星</div>
+                <div class="standby-steps">
+                  <div class="st-step active" id="stStep1"><span>01</span>自然语言输入</div>
+                  <div class="st-arrow">→</div>
+                  <div class="st-step" id="stStep2"><span>02</span>追问明确需求</div>
+                  <div class="st-arrow">→</div>
+                  <div class="st-step" id="stStep3"><span>03</span>求解与 3D 装星</div>
+                </div>
+              </div>
+            </div>
             <div id="hudInfo" class="hud-caption">正在初始化星体模型...</div>
             <div id="thermalLegend" class="thermal-legend cae-vertical" style="display:none;">
               <div class="cae-cbar-title">TEMP (°C)</div>

@@ -1027,3 +1027,138 @@ body.demo-cinema .stage-3d {
   min-height: 100vh !important;
   border-radius: 0 !important;
 }
+
+/* Mission Standby Orbital HUD & Live 3D Assembly Progress Pill */
+.standby-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 48%, rgba(12, 25, 51, 0.36) 0%, rgba(6, 12, 24, 0.62) 100%);
+}
+.standby-card {
+  width: min(520px, 86%);
+  background: rgba(10, 19, 38, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(96, 165, 250, 0.34);
+  border-radius: 12px;
+  padding: 28px 30px 24px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.standby-reticle {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 16px;
+}
+.reticle-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(96, 165, 250, 0.55);
+  animation: reticleSpin 16s linear infinite;
+}
+.reticle-ring.r2 {
+  inset: 12px;
+  border-style: solid;
+  border-color: rgba(56, 189, 248, 0.75) transparent rgba(52, 211, 153, 0.65) transparent;
+  animation: reticleSpin 7s linear infinite reverse;
+}
+.reticle-core {
+  position: absolute;
+  inset: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #60a5fa 0%, rgba(37, 99, 235, 0.15) 75%);
+  box-shadow: 0 0 18px rgba(96, 165, 250, 0.85);
+}
+@keyframes reticleSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.standby-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #60a5fa;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.standby-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 8px;
+}
+.standby-sub {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #94a3b8;
+  margin-bottom: 20px;
+}
+.standby-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.st-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.65);
+  transition: all 0.25s ease;
+}
+.st-step span {
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  color: #64748b;
+}
+.st-step.active {
+  color: #ffffff;
+  border-color: #60a5fa;
+  background: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.45);
+}
+.st-step.active span { color: #93c5fd; }
+.st-step.done {
+  color: #86efac;
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(6, 78, 59, 0.45);
+}
+.st-step.done span { color: #34d399; }
+.st-arrow { color: #475569; font-size: 12px; }
+
+.assembly-hud {
+  position: absolute;
+  top: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 22;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(10, 21, 44, 0.88);
+  border: 1px solid rgba(96, 165, 250, 0.65);
+  color: #e0f2fe;
+  font-family: ui-monospace, "Noto Sans CJK SC", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.assembly-hud.done {
+  border-color: rgba(52, 211, 153, 0.8);
+  color: #a7f3d0;
+  background: rgba(6, 78, 59, 0.86);
+}

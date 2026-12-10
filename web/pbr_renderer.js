@@ -496,6 +496,24 @@
   function mat4Identity() {
     return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
   }
+  function mat4Translate(tx, ty, tz) {
+    return new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, tx, ty, tz, 1]);
+  }
+  function mat4RotateZ(rad) {
+    const c = Math.cos(rad), s = Math.sin(rad);
+    return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+  }
+  function mat4RotateAroundZPivot(px, py, rad) {
+    return mat4Mul(mat4Translate(px, py, 0), mat4Mul(mat4RotateZ(rad), mat4Translate(-px, -py, 0)));
+  }
+  function easeOutCubic(x) {
+    const t = Math.max(0, Math.min(1, x));
+    return 1 - Math.pow(1 - t, 3);
+  }
+  function easeInOutCubic(x) {
+    const t = Math.max(0, Math.min(1, x));
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
   function mat4Mul(a, b) {
     const out = new Float32Array(16);
     for (let c = 0; c < 4; c++) {
@@ -1501,10 +1519,62 @@
       return true;
     }
 
-    render(design, candIdx, camYaw, camPitch, camZoom, showFairing, cutaway, selectedCompId, showHarness = true) {
+    renderStandbyEarth(camYaw, camPitch) {
+      if (!this.supported) return;
+      const gl = this.gl;
+      const w = this.canvas.width;
+      const h = this.canvas.height;
+      const aspect = Math.max(0.5, w / Math.max(1, h));
+      gl.viewport(0, 0, w, h);
+
+      const baseDist = 2.6;
+      const cp = Math.cos(camPitch), sp = Math.sin(camPitch);
+      const cy = Math.cos(camYaw), sy = Math.sin(camYaw);
+      const camPos = new Float32Array([baseDist * cp * sy, -baseDist * cp * cy, baseDist * sp]);
+      const fovRad = Math.PI / 4.2;
+      const view = mat4LookAt(camPos, [0, 0, 0], [0, 0, 1]);
+      const camRight = new Float32Array([view[0], view[4], view[8]]);
+      const camUp = new Float32Array([view[1], view[5], view[9]]);
+      const camFwd = new Float32Array([-view[2], -view[6], -view[10]]);
+
+      gl.disable(gl.DEPTH_TEST);
+      gl.disable(gl.BLEND);
+      gl.useProgram(this.skyProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.skyBuf);
+      gl.enableVertexAttribArray(this.skyLoc.aPos);
+      gl.vertexAttribPointer(this.skyLoc.aPos, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform2f(this.skyLoc.uCam, camYaw, camPitch);
+      gl.uniform1f(this.skyLoc.uAspect, aspect);
+      gl.uniform1f(this.skyLoc.uFovTan, Math.tan(fovRad * 0.5));
+      gl.uniform3fv(this.skyLoc.uCamFwd, camFwd);
+      gl.uniform3fv(this.skyLoc.uCamRight, camRight);
+      gl.uniform3fv(this.skyLoc.uCamUp, camUp);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, this.earthTextures.day);
+      gl.uniform1i(this.skyLoc.uEarthTex, 0);
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, this.earthTextures.clouds);
+      gl.uniform1i(this.skyLoc.uCloudTex, 1);
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, this.earthTextures.night);
+      gl.uniform1i(this.skyLoc.uNightTex, 2);
+      gl.activeTexture(gl.TEXTURE3);
+      gl.bindTexture(gl.TEXTURE_2D, this.earthTextures.spec);
+      gl.uniform1i(this.skyLoc.uSpecTex, 3);
+      gl.uniform1f(this.skyLoc.uEarthReady, this.earthFlags.day ? 1.0 : 0.0);
+      gl.uniform1f(this.skyLoc.uCloudsReady, this.earthFlags.clouds ? 1.0 : 0.0);
+      gl.uniform1f(this.skyLoc.uNightReady, this.earthFlags.night ? 1.0 : 0.0);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    }
+
+    render(design, candIdx, camYaw, camPitch, camZoom, showFairing, cutaway, selectedCompId, showHarness = true, assemblyProgress = 1.0) {
       if (!this.supported || !design) return;
       this.lastRenderMode = "pbr";
-      this.lastRenderArgs = [design, candIdx, camYaw, camPitch, camZoom, showFairing, cutaway, selectedCompId, showHarness];
+      this.lastRenderArgs = [design, candIdx, camYaw, camPitch, camZoom, showFairing, cutaway, selectedCompId, showHarness, assemblyProgress];
+      const ap = Math.max(0, Math.min(1, typeof assemblyProgress === "number" ? assemblyProgress : 1.0));
+      const isAssembling = ap < 0.999;
+      const frameT = isAssembling ? easeOutCubic(ap / 0.28) : 1.0;
+      const frameDz = (1.0 - frameT) * -0.45;
       const gl = this.gl;
       const w = this.canvas.width;
       const h = this.canvas.height;
@@ -1576,26 +1646,37 @@
 
       const t = this.textures;
       const wt = b.wall_thickness_m;
+      const mvpBus = isAssembling ? mat4Mul(mvp, mat4Translate(0, 0, frameDz)) : mvp;
 
-      // 3. Draw Solar Array Wings (Real GaAs Photovoltaic Texture + Metallic Root Yokes)
+      // 3. Draw Solar Array Wings (Real GaAs Photovoltaic Texture + Animated Accordion Hinge Deployment!)
       const wingArea = b.solar_array_area_m2 / 2.0;
       const wingW = Math.min(1.0, Math.max(0.45, lz * 0.92));
       const wingL = Math.max(0.55, wingArea / wingW);
       const solarMat = { tex: t.solarGaAs, tint: [1.05, 1.08, 1.15], metal: 0.72, rough: 0.22, alpha: 1.0, uvScale: 2.0 };
       const yokeMat = { tex: t.brushedMetal, tint: [0.85, 0.90, 0.95], metal: 0.85, rough: 0.30, alpha: 1.0, uvScale: 1.0 };
 
-      if (showFairing) {
-        const stowedH = Math.min(lz * 0.94, wingW);
-        const stowedW = Math.min(ly * 0.92, 0.62);
-        this.drawGeom(buildBoxGeometry([lx / 2 + 0.032, 0, 0], [0.036, stowedW, stowedH]), solarMat, mvp, camPos);
-        this.drawGeom(buildBoxGeometry([-(lx / 2 + 0.032), 0, 0], [0.036, stowedW, stowedH]), solarMat, mvp, camPos);
-      } else {
-        const segL = wingL * 0.485;
-        [1, -1].forEach((s) => {
-          this.drawGeom(buildBoxGeometry([s * (lx / 2 + 0.042), 0, 0], [0.084, 0.034, 0.034]), yokeMat, mvp, camPos);
-          this.drawGeom(buildBoxGeometry([s * (lx / 2 + 0.08 + segL * 0.5), 0, 0], [segL, 0.016, wingW]), solarMat, mvp, camPos);
-          this.drawGeom(buildBoxGeometry([s * (lx / 2 + 0.098 + segL * 1.5), 0, 0], [segL, 0.016, wingW]), solarMat, mvp, camPos);
-        });
+      const wingAppear = !isAssembling || ap >= 0.56;
+      const wingDeployT = isAssembling ? easeInOutCubic((ap - 0.62) / 0.34) : 1.0;
+      if (wingAppear) {
+        if (showFairing) {
+          const stowedH = Math.min(lz * 0.94, wingW);
+          const stowedW = Math.min(ly * 0.92, 0.62);
+          this.drawGeom(buildBoxGeometry([lx / 2 + 0.032, 0, 0], [0.036, stowedW, stowedH]), solarMat, mvpBus, camPos);
+          this.drawGeom(buildBoxGeometry([-(lx / 2 + 0.032), 0, 0], [0.036, stowedW, stowedH]), solarMat, mvpBus, camPos);
+        } else {
+          const segL = wingL * 0.485;
+          [1, -1].forEach((s) => {
+            const rootPivotX = s * (lx / 2 + 0.055);
+            const innerAngle = isAssembling ? (s * Math.PI * 0.49 * (1.0 - wingDeployT)) : 0.0;
+            const mvpInner = isAssembling ? mat4Mul(mvpBus, mat4RotateAroundZPivot(rootPivotX, 0, innerAngle)) : mvpBus;
+            this.drawGeom(buildBoxGeometry([s * (lx / 2 + 0.042), 0, 0], [0.084, 0.034, 0.034]), yokeMat, mvpBus, camPos);
+            this.drawGeom(buildBoxGeometry([s * (lx / 2 + 0.08 + segL * 0.5), 0, 0], [segL, 0.016, wingW]), solarMat, mvpInner, camPos);
+            const midPivotX = s * (lx / 2 + 0.089 + segL);
+            const outerFoldAngle = isAssembling ? (-s * Math.PI * 0.94 * (1.0 - wingDeployT)) : 0.0;
+            const mvpOuter = isAssembling ? mat4Mul(mvpInner, mat4RotateAroundZPivot(midPivotX, 0, outerFoldAngle)) : mvpBus;
+            this.drawGeom(buildBoxGeometry([s * (lx / 2 + 0.098 + segL * 1.5), 0, 0], [segL, 0.016, wingW]), solarMat, mvpOuter, camPos);
+          });
+        }
       }
 
       // 4. Draw Structural Spacecraft Load-Bearing Skeleton (Corner Longerons + Edge Frame + Launch Adapter Ring)
@@ -1603,21 +1684,21 @@
       const ringMat = { tex: t.brushedMetal, tint: [0.84, 0.88, 0.92], metal: 0.92, rough: 0.22, alpha: 1.0, uvScale: 1.4 };
       // 4 corner longerons
       [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy]) => {
-        this.drawGeom(buildBoxGeometry([sx * (lx * 0.5 - 0.011), sy * (ly * 0.5 - 0.011), 0], [0.022, 0.022, lz]), frameMat, mvp, camPos);
+        this.drawGeom(buildBoxGeometry([sx * (lx * 0.5 - 0.011), sy * (ly * 0.5 - 0.011), 0], [0.022, 0.022, lz]), frameMat, mvpBus, camPos);
       });
       // Top & bottom perimeter frame rails
       [-1, 1].forEach((sz) => {
         const zRail = sz * (lz * 0.5 - 0.010);
-        this.drawGeom(buildBoxGeometry([0, -ly * 0.5 + 0.010, zRail], [lx, 0.018, 0.018]), frameMat, mvp, camPos);
-        this.drawGeom(buildBoxGeometry([0, ly * 0.5 - 0.010, zRail], [lx, 0.018, 0.018]), frameMat, mvp, camPos);
-        this.drawGeom(buildBoxGeometry([-lx * 0.5 + 0.010, 0, zRail], [0.018, ly, 0.018]), frameMat, mvp, camPos);
-        this.drawGeom(buildBoxGeometry([lx * 0.5 - 0.010, 0, zRail], [0.018, ly, 0.018]), frameMat, mvp, camPos);
+        this.drawGeom(buildBoxGeometry([0, -ly * 0.5 + 0.010, zRail], [lx, 0.018, 0.018]), frameMat, mvpBus, camPos);
+        this.drawGeom(buildBoxGeometry([0, ly * 0.5 - 0.010, zRail], [lx, 0.018, 0.018]), frameMat, mvpBus, camPos);
+        this.drawGeom(buildBoxGeometry([-lx * 0.5 + 0.010, 0, zRail], [0.018, ly, 0.018]), frameMat, mvpBus, camPos);
+        this.drawGeom(buildBoxGeometry([lx * 0.5 - 0.010, 0, zRail], [0.018, ly, 0.018]), frameMat, mvpBus, camPos);
       });
 
       // 4a. Bottom Launch Vehicle Separation Ring (PAF / Lightband Interface Ring underneath -Z deck)
       const pafR = Math.min(lx, ly) * 0.34;
-      this.drawGeom(buildRingGeometry([0, 0, -lz * 0.5 - 0.022], pafR * 0.84, pafR, 0.044, 24), ringMat, mvp, camPos);
-      this.drawGeom(buildRingGeometry([0, 0, -lz * 0.5 - 0.042], pafR * 0.82, pafR * 1.07, 0.010, 24), ringMat, mvp, camPos);
+      this.drawGeom(buildRingGeometry([0, 0, -lz * 0.5 - 0.022], pafR * 0.84, pafR, 0.044, 24), ringMat, mvpBus, camPos);
+      this.drawGeom(buildRingGeometry([0, 0, -lz * 0.5 - 0.042], pafR * 0.82, pafR * 1.07, 0.010, 24), ringMat, mvpBus, camPos);
 
       // 4b. Exact Single-Source-of-Truth Solid Aluminum Honeycomb Mid-Avionics Deck (cand.mid_deck_z_m)
       if (typeof cand.mid_deck_z_m === "number") {
@@ -1625,17 +1706,17 @@
         const deckMat = { tex: t.brushedMetal, tint: [0.66, 0.72, 0.78], metal: 0.80, rough: 0.32, alpha: 1.0, uvScale: 1.8 };
         const railMat = { tex: t.brushedMetal, tint: [0.80, 0.85, 0.90], metal: 0.90, rough: 0.24, alpha: 1.0, uvScale: 1.2 };
         // Main 12 mm aluminum honeycomb equipment plate
-        this.drawGeom(buildBoxGeometry([0, 0, zm], [lx - 2.1 * wt, ly - 2.1 * wt, 0.012]), deckMat, mvp, camPos);
+        this.drawGeom(buildBoxGeometry([0, 0, zm], [lx - 2.1 * wt, ly - 2.1 * wt, 0.012]), deckMat, mvpBus, camPos);
         // Perimeter edge C-channel stiffening rails on mid-deck
-        this.drawGeom(buildBoxGeometry([0, -ly * 0.5 + wt + 0.008, zm], [lx - 2 * wt, 0.014, 0.018]), railMat, mvp, camPos);
-        this.drawGeom(buildBoxGeometry([0, ly * 0.5 - wt - 0.008, zm], [lx - 2 * wt, 0.014, 0.018]), railMat, mvp, camPos);
-        this.drawGeom(buildBoxGeometry([-lx * 0.5 + wt + 0.008, 0, zm], [0.014, ly - 2 * wt, 0.018]), railMat, mvp, camPos);
-        this.drawGeom(buildBoxGeometry([lx * 0.5 - wt - 0.008, 0, zm], [0.014, ly - 2 * wt, 0.018]), railMat, mvp, camPos);
+        this.drawGeom(buildBoxGeometry([0, -ly * 0.5 + wt + 0.008, zm], [lx - 2 * wt, 0.014, 0.018]), railMat, mvpBus, camPos);
+        this.drawGeom(buildBoxGeometry([0, ly * 0.5 - wt - 0.008, zm], [lx - 2 * wt, 0.014, 0.018]), railMat, mvpBus, camPos);
+        this.drawGeom(buildBoxGeometry([-lx * 0.5 + wt + 0.008, 0, zm], [0.014, ly - 2 * wt, 0.018]), railMat, mvpBus, camPos);
+        this.drawGeom(buildBoxGeometry([lx * 0.5 - wt - 0.008, 0, zm], [0.014, ly - 2 * wt, 0.018]), railMat, mvpBus, camPos);
         // 4 mid-edge vertical shear stiffener struts transferring load from mid-deck to bottom deck
         const postH = Math.max(0.04, zm - (-lz * 0.5 + wt));
         const postZ = -lz * 0.5 + wt + postH * 0.5;
         [[0, -ly * 0.5 + wt + 0.008], [0, ly * 0.5 - wt - 0.008], [-lx * 0.5 + wt + 0.008, 0], [lx * 0.5 - wt - 0.008, 0]].forEach(([px, py]) => {
-          this.drawGeom(buildBoxGeometry([px, py, postZ], [0.014, 0.014, postH]), railMat, mvp, camPos);
+          this.drawGeom(buildBoxGeometry([px, py, postZ], [0.014, 0.014, postH]), railMat, mvpBus, camPos);
         });
       }
 
@@ -1643,12 +1724,12 @@
       cand.placements.forEach((p) => {
         if (p.mount_face === "+Z_EXTERNAL") {
           const rOuter = Math.min(lx, ly, p.dimensions_m[0], p.dimensions_m[1]) * 0.40;
-          this.drawGeom(buildRingGeometry([p.center_m[0], p.center_m[1], lz * 0.5 + 0.007], rOuter * 0.84, rOuter, 0.018, 24), ringMat, mvp, camPos);
+          this.drawGeom(buildRingGeometry([p.center_m[0], p.center_m[1], lz * 0.5 + 0.007], rOuter * 0.84, rOuter, 0.018, 24), ringMat, mvpBus, camPos);
         }
       });
 
-      // 4d. Real 3D Bundled Aerospace Wiring Harness (Kapton-wrapped power/data bundles from 3D A* routing)
-      if (showHarness && cand.spatial && cand.spatial.harness && Array.isArray(cand.spatial.harness.routes)) {
+      // 4d. Real 3D Bundled Aerospace Wiring Harness (appears smoothly once components seat)
+      if (showHarness && (!isAssembling || ap >= 0.56) && cand.spatial && cand.spatial.harness && Array.isArray(cand.spatial.harness.routes)) {
         const routes = cand.spatial.harness.routes;
         const pwrRoutes = routes.filter((r) => r.kind === "power");
         const dataRoutes = routes.filter((r) => r.kind !== "power");
@@ -1659,21 +1740,35 @@
           }
           if (gPwr.count > 0) {
             const pwrMat = { tex: t.mliGold, tint: [1.10, 0.72, 0.25], metal: 0.65, rough: 0.38, alpha: 1.0, uvScale: 1.0 };
-            this.drawGeom(gPwr, pwrMat, mvp, camPos);
+            this.drawGeom(gPwr, pwrMat, mvpBus, camPos);
           }
         }
         if (dataRoutes.length > 0) {
           const gData = buildHarnessGeometry(dataRoutes, 0.0035);
           if (gData.count > 0) {
             const dataMat = { tex: t.brushedMetal, tint: [0.45, 0.82, 1.05], metal: 0.72, rough: 0.34, alpha: 1.0, uvScale: 1.0 };
-            this.drawGeom(gData, dataMat, mvp, camPos);
+            this.drawGeom(gData, dataMat, mvpBus, camPos);
           }
         }
       }
 
-      // 5. Draw Real 3D STL Hardware Meshes at 100% EXACT Single-Source-of-Truth Coordinates!
-      // (Identical physical coordinates in Cutaway, Full-Shell, Subsystem, Thermal & STEP export!)
-      cand.placements.forEach((p) => {
+      // 5. Draw Real 3D STL Hardware Meshes (Staggered COTS Precision Drop-In Assembly!)
+      const nComp = Math.max(1, cand.placements.length);
+      cand.placements.forEach((p, idx) => {
+        let mvpComp = mvpBus;
+        if (isAssembling) {
+          const cStart = 0.20 + (idx / nComp) * 0.34;
+          const cDur = 0.16;
+          if (ap < cStart) return;
+          const ct = easeOutCubic((ap - cStart) / cDur);
+          const rem = 1.0 - ct;
+          // Payload descends cleanly from +Z top; internal units slide radially/front-inward into their exact deck slots
+          const isPayload = p.subsystem === "payload" || p.mount_face === "+Z_EXTERNAL";
+          const dx = isPayload ? 0 : (p.center_m[0] >= 0 ? 0.30 : -0.30) * rem;
+          const dy = isPayload ? 0 : -0.26 * rem;
+          const dz = isPayload ? 0.48 * rem : 0.18 * rem;
+          mvpComp = mat4Mul(mvpBus, mat4Translate(dx, dy, dz));
+        }
         const isSel = selectedCompId === p.id;
         const mat = this.pickComponentMaterial(p, isSel);
         let geom;
@@ -1686,7 +1781,7 @@
         } else {
           geom = buildBoxGeometry(p.center_m, p.dimensions_m);
         }
-        this.drawGeom(geom, mat, mvp, camPos);
+        this.drawGeom(geom, mat, mvpComp, camPos);
       });
 
       // 6. Draw Exterior Spacecraft Cladding (Gold Kapton MLI + OSR White Radiator Decks)
@@ -1695,33 +1790,52 @@
 
       // Bottom (-Z) inner aluminum baseplate + outer Gold MLI deck, Rear (+Y) OSR radiator panel
       const basePlateMat = { tex: t.brushedMetal, tint: [0.64, 0.70, 0.76], metal: 0.78, rough: 0.34, alpha: 1.0, uvScale: 1.8 };
-      this.drawGeom(buildBoxGeometry([0, 0, -lz * 0.5 + wt * 0.55], [lx - 0.008, ly - 0.008, wt * 0.6]), basePlateMat, mvp, camPos);
-      this.drawGeom(buildBoxGeometry([0, 0, -lz * 0.5 + wt * 0.15], [lx, ly, wt * 0.3]), mliMat, mvp, camPos);
-      this.drawGeom(buildBoxGeometry([0, ly * 0.5 - wt * 0.45, 0], [lx - 2 * wt, wt * 0.8, lz - 2 * wt]), osrMat, mvp, camPos);
+      this.drawGeom(buildBoxGeometry([0, 0, -lz * 0.5 + wt * 0.55], [lx - 0.008, ly - 0.008, wt * 0.6]), basePlateMat, mvpBus, camPos);
+      this.drawGeom(buildBoxGeometry([0, 0, -lz * 0.5 + wt * 0.15], [lx, ly, wt * 0.3]), mliMat, mvpBus, camPos);
+      if (!isAssembling || ap >= 0.45) {
+        this.drawGeom(buildBoxGeometry([0, ly * 0.5 - wt * 0.45, 0], [lx - 2 * wt, wt * 0.8, lz - 2 * wt]), osrMat, mvpBus, camPos);
+      }
       // Top (+Z) deck sits cleanly beneath any externally mounted +Z_EXTERNAL re-entry capsule
       const hasExtTop = cand.placements.some((p) => p.mount_face === "+Z_EXTERNAL");
-      if (hasExtTop || !cutaway) {
-        this.drawGeom(buildBoxGeometry([0, 0, lz * 0.5 - wt * 0.45], [lx, ly, wt * 0.8]), mliMat, mvp, camPos);
+      if ((hasExtTop || !cutaway) && (!isAssembling || ap >= 0.68)) {
+        this.drawGeom(buildBoxGeometry([0, 0, lz * 0.5 - wt * 0.45], [lx, ly, wt * 0.8]), mliMat, mvpBus, camPos);
       }
 
+      const cladT = isAssembling ? easeOutCubic((ap - 0.66) / 0.28) : 1.0;
       if (!cutaway) {
-        // Full External On-Orbit Cladding: OSR Side Radiators + Gold MLI Front Panel
-        this.drawGeom(buildBoxGeometry([lx * 0.5 - wt * 0.45, 0, 0], [wt * 0.8, ly, lz - 2 * wt]), osrMat, mvp, camPos);
-        this.drawGeom(buildBoxGeometry([-lx * 0.5 + wt * 0.45, 0, 0], [wt * 0.8, ly, lz - 2 * wt]), osrMat, mvp, camPos);
-        this.drawGeom(buildBoxGeometry([0, -ly * 0.5 + wt * 0.45, 0], [lx - 2 * wt, wt * 0.8, lz - 2 * wt]), mliMat, mvp, camPos);
-      } else {
-        // Cutaway Inspection Mode: Ultra-clean subtle glass cladding so tiered decks & mounted avionics pop crisply
+        if (cladT > 0.05) {
+          this.drawGeom(buildBoxGeometry([lx * 0.5 - wt * 0.45, 0, 0], [wt * 0.8, ly, lz - 2 * wt]), osrMat, mvpBus, camPos);
+          this.drawGeom(buildBoxGeometry([-lx * 0.5 + wt * 0.45, 0, 0], [wt * 0.8, ly, lz - 2 * wt]), osrMat, mvpBus, camPos);
+          this.drawGeom(buildBoxGeometry([0, -ly * 0.5 + wt * 0.45, 0], [lx - 2 * wt, wt * 0.8, lz - 2 * wt]), mliMat, mvpBus, camPos);
+        }
+      } else if (cladT > 0.02) {
+        // Cutaway Inspection Mode: Ultra-clean subtle glass cladding fading in smoothly
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
         gl.depthMask(false);
-        const osrGlass = { ...osrMat, alpha: 0.14 };
-        const mliGlass = { ...mliMat, alpha: 0.13 };
-        this.drawGeom(buildBoxGeometry([lx * 0.5 - wt * 0.45, 0, 0], [wt * 0.8, ly, lz - 2 * wt]), osrGlass, mvp, camPos);
-        this.drawGeom(buildBoxGeometry([-lx * 0.5 + wt * 0.45, 0, 0], [wt * 0.8, ly, lz - 2 * wt]), osrGlass, mvp, camPos);
-        this.drawGeom(buildBoxGeometry([0, -ly * 0.5 + wt * 0.45, 0], [lx - 2 * wt, wt * 0.8, lz - 2 * wt]), mliGlass, mvp, camPos);
+        const osrGlass = { ...osrMat, alpha: 0.14 * cladT };
+        const mliGlass = { ...mliMat, alpha: 0.13 * cladT };
+        this.drawGeom(buildBoxGeometry([lx * 0.5 - wt * 0.45, 0, 0], [wt * 0.8, ly, lz - 2 * wt]), osrGlass, mvpBus, camPos);
+        this.drawGeom(buildBoxGeometry([-lx * 0.5 + wt * 0.45, 0, 0], [wt * 0.8, ly, lz - 2 * wt]), osrGlass, mvpBus, camPos);
+        this.drawGeom(buildBoxGeometry([0, -ly * 0.5 + wt * 0.45, 0], [lx - 2 * wt, wt * 0.8, lz - 2 * wt]), mliGlass, mvpBus, camPos);
         if (!hasExtTop) {
-          this.drawGeom(buildBoxGeometry([0, 0, lz * 0.5 - wt * 0.45], [lx, ly, wt * 0.8]), mliGlass, mvp, camPos);
+          this.drawGeom(buildBoxGeometry([0, 0, lz * 0.5 - wt * 0.45], [lx, ly, wt * 0.8]), mliGlass, mvpBus, camPos);
         }
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+      }
+
+      // Holographic cyan CAD scan-ring sweeping vertically across the spacecraft during early assembly!
+      if (isAssembling && ap < 0.72) {
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        const scanU = Math.min(1.0, ap / 0.72);
+        const scanZ = -lz * 0.52 + scanU * (lz * 1.15);
+        const scanR = Math.hypot(lx, ly) * 0.62;
+        const scanAlpha = Math.sin(scanU * Math.PI) * 0.55;
+        const scanMat = { tex: t.brushedMetal, tint: [0.22, 0.76, 1.35], metal: 0.2, rough: 0.1, alpha: scanAlpha, uvScale: 1.0 };
+        this.drawGeom(buildRingGeometry([0, 0, scanZ], scanR * 0.94, scanR, 0.014, 40), scanMat, mvpBus, camPos);
         gl.depthMask(true);
         gl.disable(gl.BLEND);
       }
