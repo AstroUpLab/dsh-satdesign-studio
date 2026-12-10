@@ -202,9 +202,35 @@
                 <div class="standby-steps">
                   <div class="st-step active" id="stStep1"><span>01</span>自然语言输入</div>
                   <div class="st-arrow">→</div>
-                  <div class="st-step" id="stStep2"><span>02</span>追问明确需求</div>
+                  <div class="st-step" id="stStep2"><span>02</span>交互确认需求</div>
                   <div class="st-arrow">→</div>
                   <div class="st-step" id="stStep3"><span>03</span>求解与 3D 装星</div>
+                </div>
+                <div class="clarify-picker" id="clarifyPicker" style="display:none;">
+                  <div class="cp-row" data-group="payload">
+                    <span class="cp-label">① 载荷与模式</span>
+                    <div class="cp-opts">
+                      <button type="button" class="cp-opt" data-val="0.8m 亚米光学+热红外火情监测">0.8m 光学 + 红外火情</button>
+                      <button type="button" class="cp-opt" data-val="X波段 SAR 全天候监测">X波段 SAR 雷达</button>
+                      <button type="button" class="cp-opt" data-val="宽幅热红外高频火情普查">宽幅红外普查</button>
+                    </div>
+                  </div>
+                  <div class="cp-row" data-group="orbit">
+                    <span class="cp-label">② 轨道与寿命</span>
+                    <div class="cp-opts">
+                      <button type="button" class="cp-opt" data-val="500km SSO 太阳同步轨道、寿命 5 年">500km SSO · 5 年</button>
+                      <button type="button" class="cp-opt" data-val="420km LEO 低轨、寿命 3 年">420km LEO · 3 年</button>
+                      <button type="button" class="cp-opt" data-val="550km SSO、寿命 3 年">550km SSO · 3 年</button>
+                    </div>
+                  </div>
+                  <div class="cp-row" data-group="constraint">
+                    <span class="cp-label">③ 约束与智能</span>
+                    <div class="cp-opts">
+                      <button type="button" class="cp-opt" data-val="湿重上限 120kg、预算 250 万美元、搭载星上 AI 实时火点识别">湿重 ≤120kg · 星上 AI</button>
+                      <button type="button" class="cp-opt" data-val="湿重上限 200kg、成本优先">≤200kg · 成本优先</button>
+                    </div>
+                  </div>
+                  <button type="button" class="cp-confirm-btn" id="btnConfirmClarify">确认需求边界 · 启动 152 ms 求解并 3D 装星 →</button>
                 </div>
               </div>
             </div>

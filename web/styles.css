@@ -1040,14 +1040,15 @@ body.demo-cinema .stage-3d {
   background: radial-gradient(circle at 50% 48%, rgba(12, 25, 51, 0.36) 0%, rgba(6, 12, 24, 0.62) 100%);
 }
 .standby-card {
-  width: min(520px, 86%);
-  background: rgba(10, 19, 38, 0.78);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(96, 165, 250, 0.34);
+  width: min(580px, 90%);
+  background: rgba(10, 19, 38, 0.84);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(96, 165, 250, 0.36);
   border-radius: 12px;
-  padding: 28px 30px 24px;
+  padding: 24px 28px 22px;
   text-align: center;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  pointer-events: auto;
 }
 .standby-reticle {
   position: relative;
@@ -1162,3 +1163,74 @@ body.demo-cinema .stage-3d {
   color: #a7f3d0;
   background: rgba(6, 78, 59, 0.86);
 }
+
+/* Interactive Requirement Clarification Picker inside Standby HUD */
+.clarify-picker {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(96, 165, 250, 0.22);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.cp-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cp-label {
+  width: 92px;
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #93c5fd;
+}
+.cp-opts {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+.cp-opt {
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(15, 29, 58, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.cp-opt:hover {
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+.cp-opt.selected {
+  background: rgba(37, 99, 235, 0.42);
+  border-color: #60a5fa;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.45);
+}
+.cp-opt.selected::before {
+  content: "✓ ";
+  color: #34d399;
+  font-weight: 700;
+}
+.cp-confirm-btn {
+  margin-top: 6px;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 7px;
+  border: 1px solid #60a5fa;
+  background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.cp-confirm-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }

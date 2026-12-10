@@ -56,18 +56,21 @@ function setStandbyState(state) {
   const s1 = document.getElementById("stStep1");
   const s2 = document.getElementById("stStep2");
   const s3 = document.getElementById("stStep3");
+  const picker = document.getElementById("clarifyPicker");
   const hud = document.getElementById("hudInfo");
 
   if (state === "off") {
     standbyMode = false;
     if (standbyRafId) { cancelAnimationFrame(standbyRafId); standbyRafId = null; }
     if (ov) ov.style.display = "none";
+    if (picker) picker.style.display = "none";
     return;
   }
 
   standbyMode = true;
   if (ov) ov.style.display = "flex";
   [s1, s2, s3].forEach((el) => { if (el) el.className = "st-step"; });
+  if (picker) picker.style.display = state === "clarifying" ? "flex" : "none";
 
   if (state === "idle") {
     if (tag) tag.textContent = "STANDBY // ORBITAL DESIGN ENGINE READY";
@@ -76,12 +79,12 @@ function setStandbyState(state) {
     if (s1) s1.classList.add("active");
     if (hud) hud.textContent = "轨道物理引擎待命 · 请在左侧输入自然语言任务需求";
   } else if (state === "clarifying") {
-    if (tag) tag.textContent = "PHASE 0 · CLARIFYING // 正在对齐任务指标与约束边界";
-    if (title) title.textContent = "需求澄清中：请确认轨道、分辨率与约束偏好";
-    if (sub) sub.textContent = "拒绝拍脑袋猜数——明确关键指标后，立即启动确定性多学科物理闭环求解与三维装星";
+    if (tag) tag.textContent = "PHASE 0 · CLARIFYING // 请点选确认三项关键总体指标";
+    if (title) title.textContent = "交互式需求澄清：锁定载荷、轨道与约束红线";
+    if (sub) sub.textContent = "拒绝拍脑袋猜数——请依次点选下方三项核心任务边界，确认后立即启动确定性求解与三维装星";
     if (s1) s1.classList.add("done");
     if (s2) s2.classList.add("active");
-    if (hud) hud.textContent = "需求澄清阶段 · 等待确认任务边界约束";
+    if (hud) hud.textContent = "需求澄清阶段 · 请在中央面板点选确认载荷、轨道与约束红线";
   } else if (state === "solving") {
     if (tag) tag.textContent = "PHASE A · SOLVING // 152 ms 多学科耦合求解中";
     if (title) title.textContent = "正在执行轨道 / 链路 / 能源 / 装星 / 热控闭环求解...";
@@ -109,20 +112,50 @@ function setStandbyState(state) {
   }
 }
 
-function playAssemblyAnimation(durationMs = 3600) {
+function initClarifyPicker() {
+  const picker = document.getElementById("clarifyPicker");
+  if (!picker || picker.dataset.bound === "1") return;
+  picker.dataset.bound = "1";
+  picker.querySelectorAll(".cp-row").forEach((row) => {
+    row.querySelectorAll(".cp-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        row.querySelectorAll(".cp-opt").forEach((b) => b.classList.remove("selected"));
+        btn.classList.add("selected");
+      });
+    });
+  });
+  const confirmBtn = document.getElementById("btnConfirmClarify");
+  if (confirmBtn) {
+    confirmBtn.addEventListener("click", () => {
+      const picks = [];
+      picker.querySelectorAll(".cp-row").forEach((row) => {
+        const sel = row.querySelector(".cp-opt.selected") || row.querySelector(".cp-opt");
+        if (sel && sel.dataset.val) picks.push(sel.dataset.val);
+      });
+      const promptMsg = "请按全新卫星重新设计：" + picks.join("，");
+      sendChatMessage(promptMsg);
+    });
+  }
+}
+
+function playAssemblyAnimation(durationMs = 6800) {
   if (assemblyRafId) { cancelAnimationFrame(assemblyRafId); assemblyRafId = null; }
   if (assemblyHideTimer) { clearTimeout(assemblyHideTimer); assemblyHideTimer = null; }
   setStandbyState("off");
   if (viewMode !== "pbr") setViewMode("pbr");
 
+  const params = new URLSearchParams(window.location.search);
+  const customDur = parseInt(params.get("anim") || "", 10);
+  const finalDur = (!isNaN(customDur) && customDur >= 1500) ? customDur : durationMs;
+
   const hud = document.getElementById("assemblyHud");
-  const startYaw = camYaw - 0.34;
+  const startYaw = camYaw - 0.42;
   const targetYaw = camYaw;
   const t0 = performance.now();
   assemblyProgress = 0.0;
 
   const step = (now) => {
-    const p = Math.min(1.0, (now - t0) / durationMs);
+    const p = Math.min(1.0, (now - t0) / finalDur);
     assemblyProgress = p;
     const easeCam = 1 - Math.pow(1 - p, 3);
     camYaw = startYaw + (targetYaw - startYaw) * easeCam;
@@ -133,9 +166,9 @@ function playAssemblyAnimation(durationMs = 3600) {
       const nUnits = currentDesign && currentDesign.pareto_candidates && currentDesign.pareto_candidates[activeCandidateIdx]
         ? currentDesign.pareto_candidates[activeCandidateIdx].placements.length : 9;
       if (p < 0.28) {
-        hud.textContent = "[1/3] 构建 12 mm 铝蜂窝承力构型与分离环...";
+        hud.textContent = "[1/3] 构建 12 mm 铝蜂窝承力构型与钛合金分离环...";
       } else if (p < 0.64) {
-        hud.textContent = `[2/3] ${nUnits} 款 COTS 飞行单机无干涉落位与 3D 避障布线 (0.0 cm³)...`;
+        hud.textContent = `[2/3] ${nUnits} 款 COTS 飞行单机依次无干涉落位与 3D 避障布线 (0.0 cm³)...`;
       } else if (p < 0.96) {
         hud.textContent = "[3/3] 展开 GaAs 双太阳翼铰链与 OSR 散热包覆...";
       } else {
@@ -154,7 +187,7 @@ function playAssemblyAnimation(durationMs = 3600) {
       render3D();
       assemblyHideTimer = setTimeout(() => {
         if (hud) hud.style.display = "none";
-      }, 2000);
+      }, 2600);
     }
   };
   assemblyRafId = requestAnimationFrame(step);
@@ -2530,7 +2563,7 @@ async function sendChatMessage(overrideText) {
     if (res.action === "clarify") {
       if (wasStandby) setStandbyState("clarifying");
     } else if (res.design) {
-      applyDesignData(res.design, { animateAssembly: true, durationMs: 3600 });
+      applyDesignData(res.design, { animateAssembly: true, durationMs: 6800 });
     } else if (wasStandby) {
       setStandbyState("idle");
     }
@@ -3009,6 +3042,7 @@ const URL_MISSION_PRESETS = {
     document.body.classList.add("demo-cinema");
   }
   initChatWelcome();
+  initClarifyPicker();
   setViewMode("pbr");
   resizeCanvas();
   if (isFreshStandby) {
