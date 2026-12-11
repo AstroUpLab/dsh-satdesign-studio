@@ -47,6 +47,84 @@ let standbyRafId = null;
 let assemblyProgress = 1.0;
 let assemblyRafId = null;
 let assemblyHideTimer = null;
+let lastStandbyUserText = "";
+
+const CLARIFY_PRESETS = {
+  bio: [
+    {
+      group: "payload",
+      label: "① 实验载荷与回收",
+      opts: [
+        { label: "返回式生物/晶体舱 (PICA防热)", val: "返回式微重力生物制药与蛋白晶体实验舱（含PICA防热大底与伞舱）" },
+        { label: "在轨显微培养舱 (不返回)", val: "在轨密封生物培养与荧光显微实验舱（不返回）" },
+        { label: "紧凑 4U 蛋白晶体舱", val: "紧凑 4U 微重力蛋白晶体实验舱" },
+      ],
+    },
+    {
+      group: "orbit",
+      label: "② 轨道与实验周期",
+      opts: [
+        { label: "450km LEO · 在轨 90 天", val: "450km LEO 低轨、在轨实验周期 90 天" },
+        { label: "500km LEO · 在轨 180 天", val: "500km LEO 低轨、在轨实验周期 180 天" },
+        { label: "400km LEO · 在轨 30 天", val: "400km LEO 低轨、在轨实验周期 30 天" },
+      ],
+    },
+    {
+      group: "constraint",
+      label: "③ 微重力与温控红线",
+      opts: [
+        { label: "湿重 ≤180kg · 微重力 · 星上AI", val: "湿重上限 180kg、预算 300 万美元、搭载星上 AI 原位显微监测与 15–35℃ 恒温控制" },
+        { label: "湿重 ≤120kg · 成本优先", val: "湿重上限 120kg、预算 220 万美元、成本优先" },
+      ],
+    },
+  ],
+  eo: [
+    {
+      group: "payload",
+      label: "① 载荷与模式",
+      opts: [
+        { label: "0.8m 光学 + 红外火情", val: "0.8m 亚米光学+热红外火情监测" },
+        { label: "X波段 SAR 雷达", val: "X波段 SAR 全天候监测" },
+        { label: "宽幅红外普查", val: "宽幅热红外高频火情普查" },
+      ],
+    },
+    {
+      group: "orbit",
+      label: "② 轨道与寿命",
+      opts: [
+        { label: "500km SSO · 5 年", val: "500km SSO 太阳同步轨道、寿命 5 年" },
+        { label: "420km LEO · 3 年", val: "420km LEO 低轨、寿命 3 年" },
+        { label: "550km SSO · 3 年", val: "550km SSO、寿命 3 年" },
+      ],
+    },
+    {
+      group: "constraint",
+      label: "③ 约束与智能",
+      opts: [
+        { label: "湿重 ≤120kg · 星上 AI", val: "湿重上限 120kg、预算 250 万美元、搭载星上 AI 实时火点识别" },
+        { label: "≤200kg · 成本优先", val: "湿重上限 200kg、成本优先" },
+      ],
+    },
+  ],
+};
+
+function populateClarifyPicker(userText) {
+  const picker = document.getElementById("clarifyPicker");
+  if (!picker) return;
+  const isBio = /生物|制药|晶体|材料|微重力|返回|蛋白|实验/.test(userText || "");
+  const rows = isBio ? CLARIFY_PRESETS.bio : CLARIFY_PRESETS.eo;
+  const rowsHtml = rows.map((r) => `
+    <div class="cp-row" data-group="${r.group}">
+      <span class="cp-label">${r.label}</span>
+      <div class="cp-opts">
+        ${r.opts.map((o) => `<button type="button" class="cp-opt" data-val="${o.val}">${o.label}</button>`).join("")}
+      </div>
+    </div>
+  `).join("");
+  picker.innerHTML = rowsHtml + `<button type="button" class="cp-confirm-btn" id="btnConfirmClarify">确认需求边界 · 启动 152 ms 求解并 3D 装星 →</button>`;
+  picker.dataset.bound = "0";
+  initClarifyPicker();
+}
 
 function setStandbyState(state) {
   const ov = document.getElementById("standbyOverlay");
@@ -79,6 +157,7 @@ function setStandbyState(state) {
     if (s1) s1.classList.add("active");
     if (hud) hud.textContent = "轨道物理引擎待命 · 请在左侧输入自然语言任务需求";
   } else if (state === "clarifying") {
+    populateClarifyPicker(lastStandbyUserText);
     if (tag) tag.textContent = "PHASE 0 · CLARIFYING // 请点选确认三项关键总体指标";
     if (title) title.textContent = "交互式需求澄清：锁定载荷、轨道与约束红线";
     if (sub) sub.textContent = "拒绝拍脑袋猜数——请依次点选下方三项核心任务边界，确认后立即启动确定性求解与三维装星";
@@ -2544,6 +2623,7 @@ async function sendChatMessage(overrideText) {
   sendBtn.disabled = true;
   const wasStandby = standbyMode;
   if (wasStandby) {
+    lastStandbyUserText = text;
     setStandbyState("solving");
   }
   const thinkingBubble = appendChatBubble("assistant", "⏳ 正在由 DeepSeek 解析意图并联合求解器核验...");
