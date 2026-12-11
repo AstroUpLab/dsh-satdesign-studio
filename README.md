@@ -194,12 +194,21 @@ npm run check
 
 ---
 
-## 🗺️ Roadmap & Ecosystem
+## 🗺️ Roadmap & Astroup Lab Ecosystem
 
 - [x] **v1.0**: Zero-dep Phase 0/A MDO, ECSS/Gilmore 16×16 WebGL thermal, 8K NASA Earth PBR, 24h EOL timeline, ICD audit, WYSIWYG STEP/STL/CalculiX/OEM, DSH 1-click plugin
-- [x] **Companion Benchmark**: [`AstroUpLab/satdesign-bench`](https://github.com/AstroUpLab/satdesign-bench) (4-tier V&V + 18-sat calibration + L4 Agent Eval)
+- [x] **Companion Benchmark**: [`AstroUpLab/satdesign-bench`](https://github.com/AstroUpLab/satdesign-bench) (4-tier V&V + 77-sat calibration + L4 Agent Eval)
 - [ ] **v1.1**: Verified 3U/6U/12U CubeSat & 300 kg COTS bus families to cut cross-scale L2 MAPE
 - [ ] **v1.2**: Automated CalculiX 3D shell FEA & Monte Carlo 3D radiation view-factor bridge
+
+### 🌐 Astroup Lab Open-Source Projects ([astroup.com](https://astroup.com))
+
+| Project | Domain | Highlights & Paper | Stars |
+| :--- | :--- | :--- | :---: |
+| **[SatDesign Studio](https://github.com/AstroUpLab/dsh-satdesign-studio)** *(this repo)* | Spacecraft Conceptual Design | Zero-dependency Python + 60 FPS WebGL Phase 0/A smallsat workbench & `dsh` plugin (MDO, 16×16 thermal CAE, 8K Earth, STEP/STL) | [![Stars](https://img.shields.io/github/stars/AstroUpLab/dsh-satdesign-studio?style=flat-square)](https://github.com/AstroUpLab/dsh-satdesign-studio) |
+| **[SatDesign-Bench](https://github.com/AstroUpLab/satdesign-bench)** | AI4S Spacecraft Benchmark | Open 4-tier (`L1–L4`) benchmark for spacecraft MDO & AI4S co-design agents across 77 real orbiting satellites | [![Stars](https://img.shields.io/github/stars/AstroUpLab/satdesign-bench?style=flat-square)](https://github.com/AstroUpLab/satdesign-bench) |
+| **[CoMo-WM](https://github.com/AstroUpLab/CoMo-WM)** | Orbital Manipulation & World Models | Conservation-structured $SE(3)\times\mathfrak{se}(3)^*$ hybrid world model, label-free IC-CLS & $>1\,\text{kHz}$ `CoMo-GJM` ([arXiv:2612.14830](https://arxiv.org/abs/2612.14830)) | [![Stars](https://img.shields.io/github/stars/AstroUpLab/CoMo-WM?style=flat-square)](https://github.com/AstroUpLab/CoMo-WM) |
+| **[AstroBench](https://github.com/AstroUpLab/AstroBench)** | Space Manipulation Benchmark | Free-floating capture & ISS cabin manipulation benchmark (8,414 objects, 5 cabins, MELFI & RRM workcells; [arXiv:2610.31064](https://arxiv.org/abs/2610.31064)) | [![Stars](https://img.shields.io/github/stars/AstroUpLab/AstroBench?style=flat-square)](https://github.com/AstroUpLab/AstroBench) |
 
 ---
 

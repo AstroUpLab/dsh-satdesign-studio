@@ -173,6 +173,19 @@ flowchart LR
 
 ---
 
+## 🌐 Astroup Lab（向上跃升）开源生态
+
+欢迎浏览我们在 **AI 航天器总体设计、太空具身智能与在轨操控** 方向的完整开源矩阵（[astroup.com](https://astroup.com)）：
+
+| 项目 | 方向 | 核心亮点与论文 | Stars |
+| :--- | :--- | :--- | :---: |
+| **[SatDesign Studio](https://github.com/AstroUpLab/dsh-satdesign-studio)** *(当前仓库)* | 小卫星总体概念设计 | 零第三方依赖 Python + 60 FPS WebGL Phase 0/A 卫星设计工作台与 `dsh` 插件（MDO、16×16 热控 CAE、8K 地球、STEP/STL） | [![Stars](https://img.shields.io/github/stars/AstroUpLab/dsh-satdesign-studio?style=flat-square)](https://github.com/AstroUpLab/dsh-satdesign-studio) |
+| **[SatDesign-Bench](https://github.com/AstroUpLab/satdesign-bench)** | AI4S 航天器设计评测 | 覆盖 77 颗真实在轨卫星的开源 4 层（`L1–L4`）航天器总体设计与 AI4S 智能体评测基准 | [![Stars](https://img.shields.io/github/stars/AstroUpLab/satdesign-bench?style=flat-square)](https://github.com/AstroUpLab/satdesign-bench) |
+| **[CoMo-WM](https://github.com/AstroUpLab/CoMo-WM)** | 动量守恒世界模型与操控 | $SE(3)\times\mathfrak{se}(3)^*$ 守恒结构混合世界模型、无标签 IC-CLS 惯量辨识与 $>1\,\text{kHz}$ `CoMo-GJM` 控制器（[arXiv:2612.14830](https://arxiv.org/abs/2612.14830)） | [![Stars](https://img.shields.io/github/stars/AstroUpLab/CoMo-WM?style=flat-square)](https://github.com/AstroUpLab/CoMo-WM) |
+| **[AstroBench](https://github.com/AstroUpLab/AstroBench)** | 空间操作基准 | 失重自由漂浮捕获与舱内操作基准（8,414 个物体、5 大舱段、MELFI & RRM 工位；[arXiv:2610.31064](https://arxiv.org/abs/2610.31064)） | [![Stars](https://img.shields.io/github/stars/AstroUpLab/AstroBench?style=flat-square)](https://github.com/AstroUpLab/AstroBench) |
+
+---
+
 ## 📖 引用与 Star History
 
 ```bibtex
