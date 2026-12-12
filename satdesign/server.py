@@ -292,7 +292,7 @@ class SatDesignHandler(BaseHTTPRequestHandler):
     def _send_file(self, path: Path, content_type: str, download_name: Optional[str] = None) -> None:
         self._send_bytes(path.read_bytes(), content_type, download_name=download_name)
 
-    def _send_media_file(self, path: Path, content_type: str) -> None:
+    def _send_media_file(self, path: Path, content_type: str, download_name: Optional[str] = None) -> None:
         file_size = path.stat().st_size
         range_hdr = self.headers.get("Range")
         if range_hdr and range_hdr.startswith("bytes="):
@@ -312,6 +312,8 @@ class SatDesignHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Range", f"bytes {start}-{end}/{file_size}")
             self.send_header("Content-Length", str(length))
             self.send_header("Cache-Control", "no-store")
+            if download_name:
+                self.send_header("Content-Disposition", f'attachment; filename="{download_name}"')
             self.end_headers()
             with path.open("rb") as fh:
                 fh.seek(start)
@@ -328,6 +330,8 @@ class SatDesignHandler(BaseHTTPRequestHandler):
         self.send_header("Accept-Ranges", "bytes")
         self.send_header("Content-Length", str(file_size))
         self.send_header("Cache-Control", "no-store")
+        if download_name:
+            self.send_header("Content-Disposition", f'attachment; filename="{download_name}"')
         self.end_headers()
         with path.open("rb") as fh:
             while True:
@@ -369,6 +373,15 @@ class SatDesignHandler(BaseHTTPRequestHandler):
                 self._send_file(
                     pptx_fp,
                     "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                )
+                return
+        if path == "/media-kit.zip":
+            kit_fp = ROOT_DIR / "docs" / "SatDesign_Studio_Website_Media_Kit_v1.6.zip"
+            if kit_fp.is_file():
+                self._send_media_file(
+                    kit_fp,
+                    "application/zip",
+                    download_name="SatDesign_Studio_Website_Media_Kit_v1.6.zip",
                 )
                 return
         if path.startswith("/showcase/images/") or path.startswith("/images/"):
